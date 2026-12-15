@@ -1,0 +1,433 @@
+{
+  "meta": {
+    "title": "Populate policyEndDate in output metadata",
+    "workItem": "12345",
+    "taskType": "feature",
+    "oddTaskDoc": "odd/tasks/populate-policyenddate-in-output-metadata.md",
+    "linearRefs": [
+      "TEAM-123"
+    ],
+    "status": "Proposed",
+    "complexity": "M",
+    "author": "Example author",
+    "date": "2026-12-09",
+    "summary": "Wire a new dynamic OutputMetaData field so stored documents carry the policy end date received in source message.",
+    "tags": [
+      "output-renderer",
+      "output-metadata",
+      "package-a"
+    ]
+  },
+  "business": {
+    "problem": "Stored documents cannot be searched by policy end date; the output team fills it in manually.",
+    "goal": "Every stored document carries the policy end date taken from the incoming message.",
+    "userStory": "As an output operator, I want the policy end date on every stored document so that I can find expired policies without manual work.",
+    "before": [
+      "policyEndDate is always an empty string in the output store",
+      "Manual correction after archiving"
+    ],
+    "after": [
+      "policyEndDate holds the source message end date (YYYYMMDD)",
+      "No manual correction needed"
+    ],
+    "acceptanceCriteria": [
+      "The OutputMetaData field policyEndDate contains the end date from source message",
+      "When source message has no end date the field stays an empty string",
+      "Existing XML baselines only change in the policyEndDate value"
+    ]
+  },
+  "architecture": {
+    "layers": [
+      {
+        "name": "Contract",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Controller",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Application",
+        "impact": "modified",
+        "components": [
+          {
+            "name": "DocumentSectionBuilderService",
+            "change": "modified",
+            "note": "Maps meta.Name 'policyEndDate' to state"
+          },
+          {
+            "name": "RequestContextService",
+            "change": "modified",
+            "note": "Reads end date from source message"
+          }
+        ]
+      },
+      {
+        "name": "Domain",
+        "impact": "modified",
+        "components": [
+          {
+            "name": "MessageState",
+            "change": "modified",
+            "note": "New policyEndDate field, default ''"
+          }
+        ]
+      },
+      {
+        "name": "Infrastructure",
+        "impact": "none",
+        "components": []
+      }
+    ],
+    "notes": "No new dependencies between layers; the change follows the existing output metadata pattern."
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "MessageController",
+        "label": "MessageController",
+        "module": "message",
+        "layer": "Controller",
+        "change": "none"
+      },
+      {
+        "id": "CreateMessageUseCase",
+        "label": "CreateMessageUseCase",
+        "module": "message",
+        "layer": "Application",
+        "change": "none"
+      },
+      {
+        "id": "RequestContextService",
+        "label": "RequestContextService",
+        "module": "message",
+        "layer": "Application",
+        "change": "modified",
+        "note": "Reads end date from source message",
+        "files": [
+          "src/components/message/shared/request-context.service.ts"
+        ]
+      },
+      {
+        "id": "DocumentSectionBuilderService",
+        "label": "DocumentSectionBuilderService",
+        "module": "output-xml",
+        "layer": "Application",
+        "change": "modified",
+        "note": "Maps policyEndDate",
+        "files": [
+          "src/components/message/application/services/output-xml/document-section-builder.service.ts"
+        ],
+        "riskIds": [
+          "R1",
+          "R2"
+        ]
+      },
+      {
+        "id": "MessageState",
+        "label": "MessageState",
+        "module": "message",
+        "layer": "Domain",
+        "change": "modified",
+        "note": "New policyEndDate field",
+        "files": [
+          "src/components/message/types/message-state.type.ts"
+        ],
+        "riskIds": [
+          "R2",
+          "R3"
+        ]
+      },
+      {
+        "id": "DocumentSetConfigService",
+        "label": "DocumentSetConfigService",
+        "module": "document-set",
+        "layer": "Infrastructure",
+        "change": "none"
+      },
+      {
+        "id": "termination.json",
+        "label": "termination document set",
+        "module": "document-set",
+        "layer": "Assets",
+        "change": "modified",
+        "note": "New OutputMetaData entry",
+        "files": [
+          "src/assets/documentsets/processes/termination/example.json"
+        ],
+        "riskIds": [
+          "R1"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "MessageController",
+        "to": "CreateMessageUseCase",
+        "change": "none"
+      },
+      {
+        "from": "CreateMessageUseCase",
+        "to": "RequestContextService",
+        "change": "none"
+      },
+      {
+        "from": "RequestContextService",
+        "to": "MessageState",
+        "change": "modified",
+        "label": "sets policyEndDate"
+      },
+      {
+        "from": "CreateMessageUseCase",
+        "to": "DocumentSectionBuilderService",
+        "change": "none"
+      },
+      {
+        "from": "DocumentSectionBuilderService",
+        "to": "MessageState",
+        "change": "added",
+        "label": "reads policyEndDate"
+      },
+      {
+        "from": "DocumentSectionBuilderService",
+        "to": "DocumentSetConfigService",
+        "change": "none"
+      },
+      {
+        "from": "DocumentSetConfigService",
+        "to": "termination.json",
+        "change": "none",
+        "label": "loads"
+      }
+    ]
+  },
+  "dataFlow": {
+    "stages": [
+      {
+        "name": "source message request",
+        "impact": "none",
+        "description": "End date already present"
+      },
+      {
+        "name": "Validation",
+        "impact": "none",
+        "description": "Zod schema unchanged"
+      },
+      {
+        "name": "Request context",
+        "impact": "modified",
+        "description": "Store end date in MessageState"
+      },
+      {
+        "name": "Document set",
+        "impact": "modified",
+        "description": "New OutputMetaData entry"
+      },
+      {
+        "name": "output XML",
+        "impact": "modified",
+        "description": "Value written to output store block"
+      },
+      {
+        "name": "API gateway",
+        "impact": "none",
+        "description": "Transport unchanged"
+      }
+    ],
+    "fields": [
+      {
+        "name": "policyEndDate",
+        "from": "source message end date",
+        "to": "OutputMetaData.policyEndDate",
+        "transform": "Copied as YYYYMMDD",
+        "change": "added"
+      }
+    ]
+  },
+  "contract": {
+    "changes": [],
+    "notes": "The public API contract does not change."
+  },
+  "files": [
+    {
+      "path": "src/components/message/types/message-state.type.ts",
+      "change": "modified",
+      "lines": 4,
+      "reason": "Add field and default"
+    },
+    {
+      "path": "src/components/message/shared/request-context.service.ts",
+      "change": "modified",
+      "lines": 8,
+      "reason": "Populate from source message"
+    },
+    {
+      "path": "src/components/message/application/services/output-xml/document-section-builder.service.ts",
+      "change": "modified",
+      "lines": 6,
+      "reason": "Map output store field"
+    },
+    {
+      "path": "src/assets/documentsets/processes/termination/example.json",
+      "change": "modified",
+      "lines": 4,
+      "reason": "Declare the MetaData entry"
+    },
+    {
+      "path": "src/components/message/application/services/output-xml/document-section-builder.service.spec.ts",
+      "change": "modified",
+      "lines": 40,
+      "reason": "Regression tests"
+    }
+  ],
+  "risks": {
+    "items": [
+      {
+        "id": "R1",
+        "title": "Baselines change for every process using the document set",
+        "likelihood": 3,
+        "impact": 1,
+        "mitigation": "Review baseline diffs: only policyEndDate may differ",
+        "category": "Regression"
+      },
+      {
+        "id": "R2",
+        "title": "Wrong date format reaches the output store",
+        "likelihood": 1,
+        "impact": 3,
+        "mitigation": "Unit test asserts YYYYMMDD",
+        "category": "Data quality"
+      },
+      {
+        "id": "R3",
+        "title": "Package B flow picks up the new metadata by accident",
+        "category": "Regression",
+        "likelihood": 1,
+        "impact": 2,
+        "mitigation": "Package B baselines must stay unchanged"
+      }
+    ],
+    "rollback": "Revert the commit; the field falls back to an empty string, which is today's behaviour."
+  },
+  "infra": {
+    "items": [],
+    "notes": "No AWS, CDK, pipeline or configuration change."
+  },
+  "plan": {
+    "unit": "h",
+    "tasks": [
+      {
+        "id": "T1",
+        "title": "Add field to MessageState and populate it",
+        "specs": [
+          "S1",
+          "S2"
+        ],
+        "effort": 2,
+        "dependsOn": [],
+        "ref": "TEAM-123",
+        "url": "https://tracker.example/issues/TEAM-123"
+      },
+      {
+        "id": "T2",
+        "title": "Map field in DocumentSectionBuilderService",
+        "specs": [
+          "S1"
+        ],
+        "effort": 2,
+        "dependsOn": [
+          "T1"
+        ],
+        "ref": "TEAM-123"
+      },
+      {
+        "id": "T3",
+        "title": "Update document set and XML baselines",
+        "specs": [
+          "S3"
+        ],
+        "effort": 3,
+        "dependsOn": [
+          "T2"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "items": [
+      {
+        "question": "Should the end date also be sent for Package B?",
+        "owner": "Product owner",
+        "blocking": true,
+        "proposal": "Only Package A for now"
+      },
+      {
+        "question": "Does the output store need a different date format?",
+        "owner": "Output team",
+        "blocking": false
+      }
+    ]
+  },
+  "evidence": {
+    "traceability": [
+      {
+        "spec": "S1",
+        "text": "OutputMetaData policyEndDate contains the source message end date",
+        "code": "covered",
+        "test": "covered",
+        "snapshot": "partial",
+        "docs": "na",
+        "proof": {
+          "code": [
+            "document-section-builder.service.ts",
+            "request-context.service.ts"
+          ],
+          "test": [
+            "document-section-builder.service.spec.ts"
+          ],
+          "snapshot": [
+            "Only termination baselines regenerated so far"
+          ]
+        }
+      },
+      {
+        "spec": "S2",
+        "text": "Empty string when source message has no end date",
+        "code": "covered",
+        "test": "missing",
+        "snapshot": "na",
+        "docs": "na",
+        "proof": {
+          "code": [
+            "message-state.type.ts (default '')"
+          ]
+        }
+      },
+      {
+        "spec": "S3",
+        "text": "Baselines only change in the policyEndDate value",
+        "code": "na",
+        "test": "na",
+        "snapshot": "missing",
+        "docs": "na"
+      }
+    ],
+    "verification": {
+      "commit": "(not committed yet)",
+      "checks": [
+        {
+          "name": "build",
+          "status": "pending",
+          "detail": "Not run"
+        },
+        {
+          "name": "test",
+          "status": "pending",
+          "detail": "Not run"
+        }
+      ]
+    }
+  }
+}

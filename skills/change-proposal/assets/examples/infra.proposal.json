@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "title": "Prod deploy fails on terms-conditions PDF S3 sync (KMS AccessDenied)",
+    "taskType": "infra",
+    "status": "Fix in CDK key policy — Prod verification pending",
+    "complexity": "S",
+    "author": "Example (build 550747)",
+    "date": "2026-09-21",
+    "summary": "Build 550747 'Deploy to Prod' failed at the terms-conditions PDF S3 sync with AccessDenied on kms:GenerateDataKey for the Prod bucket's SSE-KMS key. staging and staging succeeded. Fix: grant the Azure DevOps deploy role on the bucket key policy in CDK.",
+    "tags": [
+      "pipeline",
+      "cdk",
+      "kms",
+      "s3",
+      "prod"
+    ]
+  },
+  "business": {
+    "problem": "The Prod deploy stops before the terms-conditions PDFs reach S3, so Prod can serve outdated condition PDFs and the release is blocked.",
+    "goal": "Every deploy syncs the terms-conditions PDFs to the Prod bucket with SSE-KMS.",
+    "userStory": "As a release manager, I want the Prod deploy to finish, so that the condition PDFs in Prod match the release.",
+    "before": [
+      "'Sync terms-conditions PDFs to S3' fails in Prod: AccessDenied on kms:GenerateDataKey",
+      "staging passes"
+    ],
+    "after": [
+      "The bucket key policy allows the deploy role (deploy-role, session CI session) to encrypt",
+      "Prod sync expected to pass (pending verification)"
+    ],
+    "acceptanceCriteria": [
+      "The next 'Deploy to Prod' run passes the S3 sync step",
+      "No other principal gains KMS permissions"
+    ]
+  },
+  "architecture": {
+    "layers": [
+      {
+        "name": "Contract",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Controller",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Application",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Domain",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Infrastructure",
+        "impact": "modified",
+        "components": [
+          {
+            "name": "S3BucketStack bucketKey policy",
+            "change": "modified",
+            "note": "AllowPipelineDeployRoleEncrypt statement"
+          }
+        ]
+      }
+    ],
+    "notes": "Infrastructure-only change; the API runtime is not touched."
+  },
+  "dataFlow": {
+    "stages": [
+      {
+        "name": "CD pipeline",
+        "impact": "none",
+        "description": "deploy-steps.yml: aws s3 sync --sse aws:kms --sse-kms-key-id"
+      },
+      {
+        "name": "KMS key policy",
+        "impact": "modified",
+        "description": "Deploy role may encrypt"
+      },
+      {
+        "name": "S3 bucket",
+        "impact": "none",
+        "description": "output-bucket-prod"
+      }
+    ],
+    "fields": []
+  },
+  "contract": {
+    "changes": [],
+    "notes": "No API contract change."
+  },
+  "files": [
+    {
+      "path": "infrastructure/src/stacks/s3-bucket.stack.ts",
+      "change": "modified",
+      "lines": 19,
+      "reason": "Key policy statement for the deploy role"
+    }
+  ],
+  "risks": {
+    "items": [
+      {
+        "title": "Grant is broader than needed",
+        "category": "Security",
+        "likelihood": 1,
+        "impact": 2,
+        "mitigation": "Only the deploy role principal; actions limited to encrypt / data key / describe"
+      },
+      {
+        "title": "Prod still fails for another reason",
+        "category": "Delivery",
+        "likelihood": 2,
+        "impact": 2,
+        "mitigation": "Verify the next Prod run before closing"
+      }
+    ],
+    "rollback": "Remove the policy statement and redeploy the stack."
+  },
+  "infra": {
+    "items": [
+      {
+        "area": "cdk",
+        "change": "modified",
+        "environments": [
+          "prod"
+        ],
+        "description": "KMS key policy on the Prod bucket key grants the AzDo deploy role encrypt permissions.",
+        "impact": "Deploy can upload SSE-KMS objects"
+      },
+      {
+        "area": "pipeline",
+        "change": "none",
+        "environments": [
+          "dev",
+          "staging",
+          "prod"
+        ],
+        "description": "'Sync terms-conditions PDFs to S3' step unchanged."
+      }
+    ]
+  },
+  "plan": {
+    "unit": "h",
+    "tasks": [
+      {
+        "id": "T1",
+        "title": "Read build 550747 log and confirm the failing KMS action",
+        "specs": [
+          "S1"
+        ],
+        "effort": 0.5,
+        "dependsOn": []
+      },
+      {
+        "id": "T2",
+        "title": "Add key policy statement in CDK",
+        "specs": [
+          "S1"
+        ],
+        "effort": 1,
+        "dependsOn": [
+          "T1"
+        ]
+      },
+      {
+        "id": "T3",
+        "title": "Deploy and verify the Prod sync",
+        "specs": [
+          "S2"
+        ],
+        "effort": 1,
+        "dependsOn": [
+          "T2"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "items": [
+      {
+        "question": "Why does staging succeed without this statement — does its key policy already cover the deploy role?",
+        "owner": "Platform team",
+        "blocking": false
+      }
+    ]
+  },
+  "evidence": {
+    "environments": {
+      "steps": [
+        {
+          "name": "Sync terms-conditions PDFs to S3",
+          "status": {
+            "staging": "pass",
+            "prod": "fail"
+          },
+          "detail": {
+            "prod": "Build 550747: AccessDenied on kms:GenerateDataKey (bucket output-bucket-prod)"
+          }
+        },
+        {
+          "name": "Sync after the key policy fix",
+          "status": {
+            "prod": "pending"
+          },
+          "detail": {
+            "prod": "Prod verification pending"
+          }
+        }
+      ],
+      "permissions": [
+        {
+          "principal": "deploy-role (CI session)",
+          "action": "kms:Encrypt, kms:GenerateDataKey*, kms:DescribeKey",
+          "resource": "Prod bucket SSE-KMS key (bucketKey)",
+          "change": "added"
+        }
+      ]
+    },
+    "verification": {
+      "checks": [
+        {
+          "name": "Deploy to Prod (build 550747)",
+          "status": "fail",
+          "detail": "AccessDenied on kms:GenerateDataKey"
+        },
+        {
+          "name": "Deploy to Prod after fix",
+          "status": "pending",
+          "detail": "Not run yet"
+        }
+      ]
+    }
+  }
+}

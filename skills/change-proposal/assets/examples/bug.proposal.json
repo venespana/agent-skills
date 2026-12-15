@@ -1,0 +1,415 @@
+{
+  "meta": {
+    "title": "zSolarPanelsMountingMethodDesc missing in PACKAGE_A output XML",
+    "workItem": "425851",
+    "taskType": "bug",
+    "status": "Fixed — commit e6492f50 (PR 93752)",
+    "complexity": "S",
+    "author": "Example (work item 425851)",
+    "date": "2026-09-08",
+    "summary": "A PACKAGE_A message with SRC_MOUNTING_METHOD set returns 201 PROCESSED, but the output XML has no zSolarPanelsMountingMethodDesc element. Root cause: no extraction/enrichment config for the field.",
+    "tags": [
+      "package-a",
+      "package_a",
+      "field-mapping",
+      "output-renderer"
+    ]
+  },
+  "business": {
+    "problem": "The solar panel mounting method sent in source message (SRC_MOUNTING_METHOD) never reaches the PACKAGE_A document, so the customer document misses this building detail.",
+    "goal": "Every PACKAGE_A message that carries SRC_MOUNTING_METHOD writes it to zSolarPanelsMountingMethodDesc in the output XML.",
+    "userStory": "As a PACKAGE_A policy holder, I want my documents to show how my solar panels are mounted, so that the policy describes my building correctly.",
+    "before": [
+      "HTTP 201 PROCESSED, but zSolarPanelsMountingMethodDesc is absent from the final XML"
+    ],
+    "after": [
+      "<zSolarPanelsMountingMethodDesc>On the roof</zSolarPanelsMountingMethodDesc> is written after numberOfSolarPanels"
+    ],
+    "acceptanceCriteria": [
+      "The 'IGHE TC006.txt' source message from the work item (PP_PRODUCT=PACKAGE_A, SRC_MOUNTING_METHOD=\"On the roof\") produces <zSolarPanelsMountingMethodDesc>On the roof</zSolarPanelsMountingMethodDesc>",
+      "Only PACKAGE_A building entries get the field",
+      "Package A baselines change only by the new element"
+    ]
+  },
+  "architecture": {
+    "layers": [
+      {
+        "name": "Contract",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Controller",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Application",
+        "impact": "none",
+        "components": [
+          {
+            "name": "DataEnrichmentService",
+            "change": "none",
+            "note": "Config-driven; no code change"
+          }
+        ]
+      },
+      {
+        "name": "Domain",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Assets",
+        "impact": "modified",
+        "components": [
+          {
+            "name": "extraction_configs.json",
+            "change": "modified",
+            "note": "extractedPackageASolarPanelsMountingMethodDesc from PK.PP.BA.SRC_MOUNTING_METHOD (filter_PACKAGE_A)"
+          },
+          {
+            "name": "enrichment_configs.json",
+            "change": "modified",
+            "note": "zSolarPanelsMountingMethodDesc after numberOfSolarPanels (building, PACKAGE_A)"
+          }
+        ]
+      }
+    ],
+    "notes": "Fix is configuration only: the source-to-output pipeline already supports the field once it is extracted and enriched."
+  },
+  "dataFlow": {
+    "stages": [
+      {
+        "name": "source message request",
+        "impact": "none",
+        "description": "SRC_MOUNTING_METHOD already present"
+      },
+      {
+        "name": "Validation",
+        "impact": "none",
+        "description": "Unchanged"
+      },
+      {
+        "name": "Extraction",
+        "impact": "added",
+        "description": "New extraction config entry"
+      },
+      {
+        "name": "Enrichment",
+        "impact": "added",
+        "description": "New enrichment config entry"
+      },
+      {
+        "name": "output XML",
+        "impact": "modified",
+        "description": "New element in the building policy block"
+      }
+    ],
+    "fields": [
+      {
+        "name": "zSolarPanelsMountingMethodDesc",
+        "from": "PK.PP.BA.SRC_MOUNTING_METHOD (PACKAGE_A)",
+        "to": "masterAgreement[0].policy building → zSolarPanelsMountingMethodDesc",
+        "transform": "Copied as is, inserted after numberOfSolarPanels",
+        "change": "added"
+      }
+    ]
+  },
+  "contract": {
+    "changes": [],
+    "notes": "SRC_MOUNTING_METHOD already exists in the source message contract; no Contract schema change."
+  },
+  "files": [
+    {
+      "path": "src/assets/configs/extraction_configs.json",
+      "change": "modified",
+      "lines": 10,
+      "reason": "Extract SRC_MOUNTING_METHOD for PACKAGE_A"
+    },
+    {
+      "path": "src/assets/configs/enrichment_configs.json",
+      "change": "modified",
+      "lines": 9,
+      "reason": "Enrich zSolarPanelsMountingMethodDesc"
+    },
+    {
+      "path": "tests/api/messages/package-a/new/digital/all_products.json",
+      "change": "modified",
+      "lines": 3,
+      "reason": "Fixture carries SRC_MOUNTING_METHOD"
+    },
+    {
+      "path": "tests/api/messages/package-a/new/customer-part/all_products.json",
+      "change": "modified",
+      "lines": 3,
+      "reason": "Fixture carries SRC_MOUNTING_METHOD"
+    },
+    {
+      "path": "tests/api/messages/package-a/offer/intermediary-part/all_products.json",
+      "change": "modified",
+      "lines": 3,
+      "reason": "Fixture carries SRC_MOUNTING_METHOD"
+    },
+    {
+      "path": "tests/api/messages/package-a/indication/intermediary-part/all_products.json",
+      "change": "modified",
+      "lines": 3,
+      "reason": "Fixture carries SRC_MOUNTING_METHOD"
+    },
+    {
+      "path": "tests/api/baseline/package-a/new/digital/all_products.xml",
+      "change": "modified",
+      "lines": 2,
+      "reason": "Baseline gains the element"
+    },
+    {
+      "path": "tests/api/baseline/package-a/new/digital/with_green_card.xml",
+      "change": "modified",
+      "lines": 2,
+      "reason": "Baseline gains the element"
+    },
+    {
+      "path": "tests/api/baseline/package-a/new/customer-part/all_products.xml",
+      "change": "modified",
+      "lines": 2,
+      "reason": "Baseline gains the element"
+    },
+    {
+      "path": "tests/api/baseline/package-a/new/customer-part/with_green_card.xml",
+      "change": "modified",
+      "lines": 2,
+      "reason": "Baseline gains the element"
+    },
+    {
+      "path": "tests/api/baseline/package-a/offer/intermediary-part/all_products.xml",
+      "change": "modified",
+      "lines": 2,
+      "reason": "Baseline gains the element"
+    },
+    {
+      "path": "tests/api/baseline/package-a/indication/intermediary-part/all_products.xml",
+      "change": "modified",
+      "lines": 2,
+      "reason": "Baseline gains the element"
+    }
+  ],
+  "risks": {
+    "items": [
+      {
+        "id": "R1",
+        "title": "Field leaks into other Package A products",
+        "category": "Regression",
+        "likelihood": 1,
+        "impact": 2,
+        "mitigation": "Extraction uses filter_PACKAGE_A and enrichment policyProductCode PACKAGE_A"
+      }
+    ],
+    "rollback": "Revert the two config entries; the element disappears again, which is the old behaviour."
+  },
+  "infra": {
+    "items": [],
+    "notes": "No AWS, CDK, pipeline or configuration change."
+  },
+  "plan": {
+    "unit": "h",
+    "tasks": [
+      {
+        "id": "T1",
+        "title": "Reproduce in local Docker with the work item source message",
+        "specs": [
+          "S1"
+        ],
+        "effort": 1,
+        "dependsOn": []
+      },
+      {
+        "id": "T2",
+        "title": "Add extraction and enrichment config",
+        "specs": [
+          "S1",
+          "S2"
+        ],
+        "effort": 1,
+        "dependsOn": [
+          "T1"
+        ],
+        "ref": "TEAM-123",
+        "url": "https://tracker.example/issues/TEAM-123"
+      },
+      {
+        "id": "T3",
+        "title": "Update fixtures and baselines, re-verify in Docker",
+        "specs": [
+          "S3"
+        ],
+        "effort": 1,
+        "dependsOn": [
+          "T2"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "items": [
+      {
+        "question": "Which PACKAGE_A process/test combinations beyond the four updated fixtures should carry SRC_MOUNTING_METHOD?",
+        "owner": "QA",
+        "blocking": false
+      }
+    ]
+  },
+  "evidence": {
+    "bug": {
+      "workItem": "425851",
+      "chain": [
+        {
+          "step": "symptom",
+          "text": "zSolarPanelsMountingMethodDesc missing in PACKAGE_A output XML"
+        },
+        {
+          "step": "reproduced",
+          "text": "Local Docker: POST localhost:9999/v1/messages with 'IGHE TC006.txt' → 201 PROCESSED, element absent (final XML from the 'Final XML (base64)' log line)"
+        },
+        {
+          "step": "rootCause",
+          "text": "No extraction/enrichment config for SRC_MOUNTING_METHOD → zSolarPanelsMountingMethodDesc"
+        },
+        {
+          "step": "fix",
+          "text": "extraction_configs.json + enrichment_configs.json entries for PACKAGE_A"
+        },
+        {
+          "step": "verified",
+          "text": "Same request: element present with 'On the roof'"
+        }
+      ],
+      "expected": "<numberOfSolarPanels>…</numberOfSolarPanels>\n<zSolarPanelsMountingMethodDesc>On the roof</zSolarPanelsMountingMethodDesc>",
+      "before": "<numberOfSolarPanels>…</numberOfSolarPanels>\n(no zSolarPanelsMountingMethodDesc element)",
+      "after": "<numberOfSolarPanels>…</numberOfSolarPanels>\n<zSolarPanelsMountingMethodDesc>On the roof</zSolarPanelsMountingMethodDesc>",
+      "highlight": "<zSolarPanelsMountingMethodDesc>On the roof</zSolarPanelsMountingMethodDesc>"
+    },
+    "verification": {
+      "commit": "e6492f50",
+      "checks": [
+        {
+          "name": "Docker run (before fix)",
+          "status": "fail",
+          "detail": "201 PROCESSED, element absent"
+        },
+        {
+          "name": "Docker run (after fix)",
+          "status": "pass",
+          "detail": "Element present: On the roof"
+        }
+      ]
+    },
+    "fieldTrace": {
+      "layers": [
+        "Source input",
+        "Extract/enrich",
+        "XML",
+        "Fixtures"
+      ],
+      "fields": [
+        {
+          "name": "zSolarPanelsMountingMethodDesc",
+          "cells": {
+            "Source input": "na",
+            "Extract/enrich": "added",
+            "XML": "added",
+            "Fixtures": "added"
+          },
+          "note": "Source SRC_MOUNTING_METHOD already in the contract"
+        }
+      ]
+    },
+    "blastRadius": {
+      "processes": [
+        "NEW digital",
+        "NEW customer-part",
+        "OFFER intermediary-part",
+        "INDICATION intermediary-part"
+      ],
+      "products": [
+        "PACKAGE_A"
+      ],
+      "cells": [
+        {
+          "product": "PACKAGE_A",
+          "process": "NEW digital",
+          "state": "tested"
+        },
+        {
+          "product": "PACKAGE_A",
+          "process": "NEW customer-part",
+          "state": "tested"
+        },
+        {
+          "product": "PACKAGE_A",
+          "process": "OFFER intermediary-part",
+          "state": "tested"
+        },
+        {
+          "product": "PACKAGE_A",
+          "process": "INDICATION intermediary-part",
+          "state": "tested"
+        }
+      ]
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "DataEnrichmentService",
+        "label": "DataEnrichmentService",
+        "module": "message",
+        "layer": "Application",
+        "change": "none",
+        "note": "Config-driven; no code change"
+      },
+      {
+        "id": "extraction_configs.json",
+        "label": "extraction_configs.json",
+        "module": "configs",
+        "layer": "Assets",
+        "change": "modified",
+        "note": "Extract SRC_MOUNTING_METHOD for Package A",
+        "files": [
+          "src/assets/configs/extraction_configs.json"
+        ],
+        "riskIds": [
+          "R1"
+        ]
+      },
+      {
+        "id": "enrichment_configs.json",
+        "label": "enrichment_configs.json",
+        "module": "configs",
+        "layer": "Assets",
+        "change": "modified",
+        "note": "Enrich mounting method description after numberOfSolarPanels",
+        "files": [
+          "src/assets/configs/enrichment_configs.json"
+        ],
+        "riskIds": [
+          "R1"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "DataEnrichmentService",
+        "to": "extraction_configs.json",
+        "change": "modified",
+        "label": "reads extraction config"
+      },
+      {
+        "from": "DataEnrichmentService",
+        "to": "enrichment_configs.json",
+        "change": "modified",
+        "label": "reads enrichment config"
+      }
+    ]
+  }
+}

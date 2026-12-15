@@ -1,0 +1,1075 @@
+{
+  "meta": {
+    "title": "Package A document set change offer (CHANGEOFFER)",
+    "workItem": "457757",
+    "status": "Implemented — PR 115232 in review (commit 99def8bd)",
+    "complexity": "M",
+    "author": "Example (work item 457757)",
+    "date": "2026-12-10",
+    "summary": "Activate the Package A change offer process (TransmissionReason CHANGEOFFER, SRC_CODE 105 / SRC_FLAG OFF) from BA workbook Package A output-set spec C0.7. It gets its own strategy and the document set '1. Package A change offer - to intermediary' (DOC170, DOC204, DOC702). Branch feat/package-a-change-offer-docs-457757, PR 115232.",
+    "tags": [
+      "package-a",
+      "document-set",
+      "output-renderer",
+      "c0.7",
+      "changeoffer"
+    ],
+    "taskType": "docs"
+  },
+  "business": {
+    "problem": "BA workbook Package A output-set spec C0.7 adds a new 'process - change offer' tab (CHANGEOFFER), but the runtime rejected Package A SRC_CODE 105 + SRC_FLAG OFF with SRC_CODE_SRC_FLAG_INVALID_COMBINATION. No document set or strategy existed for it.",
+    "goal": "A Package A change offer (105/OFF) produces the 'change offer - to intermediary' output: an e-mail to the intermediary with the change offer and, when there are clauses, the ClauseSheet. All documents are output stored and sent to the digital mailbox.",
+    "userStory": "As an intermediary (VA), I want to receive a change offer for a Package A package by e-mail and in my digital mailbox, so that I can discuss the proposed change with the customer.",
+    "before": [
+      "Package A 105/OFF rejected with SRC_CODE_SRC_FLAG_INVALID_COMBINATION",
+      "No CHANGEOFFER TransmissionReason, strategy or document set",
+      "DOC170 and DOC204 (new in C0.7 DocumentModels) unknown to the runtime"
+    ],
+    "after": [
+      "Package A 105/OFF maps to CHANGEOFFER; every other Package A 105 combination and Package B 105/OFF are still rejected",
+      "ChangeOfferProcessStrategy always selects '1. Package A change offer - to intermediary'",
+      "DOC170 e-mail goes to the recipient address (with a fallback address); DOC204 and DOC702 are attachments named 'change offer'",
+      "output header: EventKey CHANGEOFFER, PriorityLevel High"
+    ],
+    "acceptanceCriteria": [
+      "Package A SRC_CODE 105 + SRC_FLAG OFF returns 201 and builds output XML with EventKey CHANGEOFFER",
+      "The set has DOC170, DOC204 and DOC702 in that order: DocumentId/SequenceNumber 1–3, sequence numbers 172–174, digital only",
+      "DOC702 is included only when hasClauses == 'Ja' and shares DOC204's DocumentTrigger",
+      "DOC170 subject is 'Change request for package <packageNumber>'",
+      "Field values follow the precedence rule: DocumentModels default, overridden by non-empty process-sheet fields",
+      "Existing Package B/Package A routes and baselines are unchanged"
+    ]
+  },
+  "architecture": {
+    "layers": [
+      {
+        "name": "Contract",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Controller",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Application",
+        "impact": "modified",
+        "components": [
+          {
+            "name": "MessageValidationService",
+            "change": "modified",
+            "note": "PACKAGE_A_COMBINATIONS['105'] = { OFF: 'CHANGEOFFER' }"
+          },
+          {
+            "name": "DocumentSectionBuilderService",
+            "change": "modified",
+            "note": "DOC170 added to the contact-person (recipientEmail) recipient variants"
+          },
+          {
+            "name": "SubjectLookupService",
+            "change": "modified",
+            "note": "DOC170 e-mail subject using pkNummer"
+          },
+          {
+            "name": "DocumentXmlBuilderService",
+            "change": "modified",
+            "note": "PROCESS_TRIGGER_ANCHOR_MAP: CHANGEOFFER DOC702 -> DOC204"
+          }
+        ]
+      },
+      {
+        "name": "Domain",
+        "impact": "modified",
+        "components": [
+          {
+            "name": "TransmissionReason",
+            "change": "modified",
+            "note": "New enum value CHANGEOFFER"
+          },
+          {
+            "name": "ChangeOfferProcessStrategy",
+            "change": "added",
+            "note": "Plain domain class (no @Injectable), returns one set"
+          }
+        ]
+      },
+      {
+        "name": "Infrastructure",
+        "impact": "modified",
+        "components": [
+          {
+            "name": "DocumentSetConfigService",
+            "change": "modified",
+            "note": "New getPackageAChangeOfferSet + packageAChangeOffer file mapping"
+          }
+        ]
+      },
+      {
+        "name": "Module wiring",
+        "impact": "modified",
+        "components": [
+          {
+            "name": "PROCESS_STRATEGY_CLASSES (process-strategies.provider.ts)",
+            "change": "modified",
+            "note": "ChangeOfferProcessStrategy appended before PortalProcessStrategy"
+          }
+        ]
+      }
+    ],
+    "notes": "Follows the existing Package A OFFER / INDICATION pattern. No new layer dependencies. After merging main, the strategy uses the provider-based registration and the domain-purity rule."
+  },
+  "dataFlow": {
+    "stages": [
+      {
+        "name": "source message request",
+        "impact": "none",
+        "description": "source system PACKAGE_A_SOURCE, SRC_CODE 105, SRC_FLAG OFF; no new input fields"
+      },
+      {
+        "name": "Validation",
+        "impact": "modified",
+        "description": "validateOutputProcessAndEvents returns CHANGEOFFER for Package A 105/OFF"
+      },
+      {
+        "name": "Strategy selection",
+        "impact": "added",
+        "description": "ChangeOfferProcessStrategy -> '1. Package A change offer - to intermediary' (no premiumCollector or outputDispatchType branching)"
+      },
+      {
+        "name": "Document set",
+        "impact": "added",
+        "description": "package_a_change_offer/package_a_change_offer_intermediary_part.json: DOC170, DOC204, DOC702 (hasClauses)"
+      },
+      {
+        "name": "output XML",
+        "impact": "modified",
+        "description": "EventKey CHANGEOFFER, PriorityLevel High (default), DOC170 EmailTo and subject, shared DOC702 trigger"
+      },
+      {
+        "name": "API gateway / output API",
+        "impact": "none",
+        "description": "Transport unchanged (not a batch process)"
+      }
+    ],
+    "fields": [
+      {
+        "name": "TransmissionReason",
+        "from": "SRC_CODE 105 + SRC_FLAG OFF (Package A)",
+        "to": "MessageState.transmissionReason / OutputRenderer EventKey",
+        "transform": "PACKAGE_A_COMBINATIONS lookup -> 'CHANGEOFFER'",
+        "change": "added"
+      },
+      {
+        "name": "EmailTo (DOC170)",
+        "from": "recipientEmail (alContactPersonEmail), fallback fallbackEmail",
+        "to": "MailData.EmailTo",
+        "transform": "Contact-person variant rule shared with DOC168 / DOC169",
+        "change": "added"
+      },
+      {
+        "name": "EmailSubject (DOC170)",
+        "from": "packageNumber (pkNummer)",
+        "to": "MailData.EmailSubject",
+        "transform": "'Change request for package ' + packageNumber",
+        "change": "added"
+      },
+      {
+        "name": "DocumentTrigger (DOC702)",
+        "from": "DOC204 DocumentId in the same record",
+        "to": "DocumentInfo.DocumentTrigger",
+        "transform": "<referenceId>_<setId>_<DOC204 DocumentId>",
+        "change": "added"
+      },
+      {
+        "name": "SequenceNumber",
+        "from": "Static document-set JSON",
+        "to": "DigitalMailboxMetaData.SequenceNumber",
+        "transform": "DOC170=172, DOC204=173, DOC702=174 (agreed cross-PR range)",
+        "change": "added"
+      }
+    ]
+  },
+  "contract": {
+    "changes": [],
+    "notes": "No Contract schema/OpenAPI change: the contract has no TransmissionReason enum and SRC_CODE/SRC_FLAG are existing string fields. CHANGEOFFER is a runtime enum value only. Behaviour change: Package A 105/OFF goes from 4xx (SRC_CODE_SRC_FLAG_INVALID_COMBINATION) to 201."
+  },
+  "files": [
+    {
+      "path": "src/assets/documentsets/processes/package_a_change_offer/package_a_change_offer_intermediary_part.json",
+      "change": "added",
+      "lines": 703,
+      "reason": "New set with DOC170, DOC204, DOC702 (C0.7 effective values)"
+    },
+    {
+      "path": "src/components/message/application/services/message-validation.service.ts",
+      "change": "modified",
+      "lines": 10,
+      "reason": "Package A 105/OFF -> CHANGEOFFER"
+    },
+    {
+      "path": "src/components/message/domain/interfaces/document-set.interface.ts",
+      "change": "modified",
+      "lines": 1,
+      "reason": "TransmissionReason.CHANGEOFFER"
+    },
+    {
+      "path": "src/components/message/domain/process-strategies/process-strategies.ts",
+      "change": "modified",
+      "lines": 23,
+      "reason": "ChangeOfferProcessStrategy"
+    },
+    {
+      "path": "src/components/message/process-strategies.provider.ts",
+      "change": "modified",
+      "lines": 6,
+      "reason": "Register strategy in PROCESS_STRATEGY_CLASSES"
+    },
+    {
+      "path": "src/components/message/message.module.ts",
+      "change": "modified",
+      "lines": 2,
+      "reason": "Comment only (active Package A processes)"
+    },
+    {
+      "path": "src/components/message/infrastructure/filesystem/document-set-config.service.ts",
+      "change": "modified",
+      "lines": 8,
+      "reason": "packageAChangeOffer mapping + getter"
+    },
+    {
+      "path": "src/components/message/application/services/output-xml/document-section-builder.service.ts",
+      "change": "modified",
+      "lines": 11,
+      "reason": "DOC170 contact-person recipient"
+    },
+    {
+      "path": "src/components/message/application/services/output-xml/subject-lookup.service.ts",
+      "change": "modified",
+      "lines": 3,
+      "reason": "DOC170 subject"
+    },
+    {
+      "path": "src/components/message/application/services/output-xml/document-xml-builder.service.ts",
+      "change": "modified",
+      "lines": 7,
+      "reason": "DOC702 -> DOC204 trigger anchor"
+    },
+    {
+      "path": "tests/unit/package-a-change-offer.spec.ts",
+      "change": "added",
+      "lines": 360,
+      "reason": "Routing, strategy, config, XML tests"
+    },
+    {
+      "path": "tests/unit/package-a-active-sequence-uniqueness.spec.ts",
+      "change": "modified",
+      "lines": 12,
+      "reason": "Active dir list + pinned 172–174 range"
+    },
+    {
+      "path": "tests/unit/message-validation.service.spec.ts",
+      "change": "modified",
+      "lines": 1,
+      "reason": "Remove the '105/OFF retired' rejection case"
+    },
+    {
+      "path": "tests/unit/process-strategies.provider.spec.ts",
+      "change": "modified",
+      "lines": 1,
+      "reason": "Strategy order includes CHANGEOFFER"
+    },
+    {
+      "path": "tests/api/package-a-message-cases.ts",
+      "change": "modified",
+      "lines": 9,
+      "reason": "CHANGEOFFER intermediary-part API case"
+    },
+    {
+      "path": "tests/api/messages/package-a/changeoffer/intermediary-part/all_products.json",
+      "change": "added",
+      "lines": 498,
+      "reason": "source message fixture (offer fixture with SRC_CODE 105)"
+    },
+    {
+      "path": "tests/api/baseline/package-a/changeoffer/intermediary-part/all_products.xml",
+      "change": "added",
+      "lines": 1,
+      "reason": "Reviewed XML baseline"
+    },
+    {
+      "path": "tests/api/messages/package-a/README.md",
+      "change": "modified",
+      "lines": 11,
+      "reason": "Fixture table"
+    },
+    {
+      "path": "docs/document-set/README.md",
+      "change": "modified",
+      "lines": 1,
+      "reason": "CHANGEOFFER active in C0.7"
+    },
+    {
+      "path": "docs/document-set/operations.md",
+      "change": "modified",
+      "lines": 13,
+      "reason": "Getter map + Package A routing table"
+    },
+    {
+      "path": ".engram/manifest.json",
+      "change": "modified",
+      "lines": 24,
+      "reason": "Engram chunks added by the push guard"
+    }
+  ],
+  "risks": {
+    "items": [
+      {
+        "title": "Sequence-number collision with sibling C0.7 PRs (115225, 115230, 115224)",
+        "likelihood": 1,
+        "impact": 3,
+        "mitigation": "Agreed ranges (CHANGEOFFER 172–174) pinned in package-a-active-sequence-uniqueness.spec.ts; sequence-global-uniqueness.spec.ts guards the merge"
+      },
+      {
+        "title": "Shared files conflict with sibling PRs (PACKAGE_A_COMBINATIONS['105'], strategy list, docs)",
+        "likelihood": 3,
+        "impact": 1,
+        "mitigation": "This PR merges first (115232 -> 115224 -> 115225 -> 115230); the CHANGE PR adds '' / RDC / AUC on top"
+      },
+      {
+        "title": "BA intent misread for DOC702 trigger or DOC204 output fields",
+        "likelihood": 2,
+        "impact": 2,
+        "mitigation": "Listed as open BA questions; values are isolated in the JSON and anchor map"
+      },
+      {
+        "title": "Regression in existing Package B/Package A routing through shared helpers",
+        "likelihood": 1,
+        "impact": 3,
+        "mitigation": "Regression tests for other 105 keys and Package B 105/OFF; full suite (87 files) green; existing baselines unchanged"
+      }
+    ],
+    "rollback": "Revert the PR commits. Package A 105/OFF then returns to SRC_CODE_SRC_FLAG_INVALID_COMBINATION; no persisted data or contract depends on it."
+  },
+  "infra": {
+    "items": [],
+    "notes": "No AWS, CDK, pipeline or configuration change. Dev note: the API tests and the husky pre-commit hook need STAGE_ENVIRONMENT=dev in the shell (the tracked .env leaves it empty)."
+  },
+  "plan": {
+    "unit": "h",
+    "tasks": [
+      {
+        "id": "T1",
+        "title": "Routing, enum, strategy, config getter and registration (test-first)",
+        "specs": [
+          "S1",
+          "S2",
+          "S5"
+        ],
+        "effort": 2,
+        "dependsOn": []
+      },
+      {
+        "id": "T2",
+        "title": "Map C0.7 rows to package_a_change_offer_intermediary_part.json (precedence rule, SequenceNumber)",
+        "specs": [
+          "S1",
+          "S3",
+          "S4"
+        ],
+        "effort": 2,
+        "dependsOn": [
+          "T1"
+        ]
+      },
+      {
+        "id": "T3",
+        "title": "output XML: DOC170 recipient and subject, DOC702 trigger anchor",
+        "specs": [
+          "S1"
+        ],
+        "effort": 1.5,
+        "dependsOn": [
+          "T2"
+        ]
+      },
+      {
+        "id": "T4",
+        "title": "API fixture and baseline, docs, build/lint/test",
+        "specs": [
+          "S6",
+          "S7"
+        ],
+        "effort": 2,
+        "dependsOn": [
+          "T3"
+        ]
+      },
+      {
+        "id": "T5",
+        "title": "Merge main, PR 115232, cross-PR review fix (sequence numbers 172–174)",
+        "specs": [
+          "S8"
+        ],
+        "effort": 1.5,
+        "dependsOn": [
+          "T4"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "items": [
+      {
+        "question": "DOC702 'document_trigger' says 'Same as DOC201', but DOC201 is not in this set. Should DOC702 share DOC204's trigger?",
+        "owner": "BA (output-set spec C0.7)",
+        "blocking": true,
+        "proposal": "Share DOC204's trigger (implemented)"
+      },
+      {
+        "question": "DocumentModels row 9 (DOC204) has empty output routing, detail, title, filename and language, while the process sheet says Archive = Y. Which values are correct?",
+        "owner": "BA (output-set spec C0.7)",
+        "blocking": true,
+        "proposal": "Out / PolicyOutput / change offer / change offer.pdf / Dutch, matching DOC702's override (implemented)"
+      },
+      {
+        "question": "DOC170 e-mail subject says 'Change request …' while the document is 'change offer'. Is the wording intended?",
+        "owner": "BA",
+        "blocking": false,
+        "proposal": "Keep the workbook text as written"
+      },
+      {
+        "question": "DOC204 signature follows DocumentModels (Director_Claims_Intermediary_Policy); the existing OFFER DOC202 sends an empty signature. Which one is intended?",
+        "owner": "BA / OutputRenderer team",
+        "blocking": false,
+        "proposal": "Keep the DocumentModels value"
+      },
+      {
+        "question": "ActieJN is not in the process sheet (kept 'N'); quotationNumber comes from offerCode; the S3 folder and ProcessCode use packageNumber instead of the offer number. Correct for a change offer?",
+        "owner": "BA / Digital Postbox team",
+        "blocking": false,
+        "proposal": "Keep current behaviour"
+      },
+      {
+        "question": "The C0.7 reference baseline under docs/document-set/references/ is still C0.6. When will /ingest-package-a-output-set be run?",
+        "owner": "Team",
+        "blocking": false,
+        "proposal": "Separate task (out of scope for 457757)"
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "MessageController",
+        "label": "MessageController",
+        "module": "message",
+        "layer": "Controller",
+        "change": "none",
+        "note": "POST /v1/messages"
+      },
+      {
+        "id": "MessageService",
+        "label": "MessageService",
+        "module": "message",
+        "layer": "Application",
+        "change": "none",
+        "note": "Thin facade"
+      },
+      {
+        "id": "MessageModule",
+        "label": "MessageModule",
+        "module": "message",
+        "layer": "Application",
+        "change": "modified",
+        "note": "Comment only (active Package A process list)"
+      },
+      {
+        "id": "CreateMessageUseCase",
+        "label": "CreateMessageUseCase",
+        "module": "message",
+        "layer": "Application",
+        "change": "none"
+      },
+      {
+        "id": "CreateOutputMessageUseCase",
+        "label": "CreateOutputMessageUseCase",
+        "module": "message",
+        "layer": "Application",
+        "change": "none",
+        "note": "output message endpoint; also calls validateOutputProcessAndEvents"
+      },
+      {
+        "id": "ValidateMessageUseCase",
+        "label": "ValidateMessageUseCase",
+        "module": "message",
+        "layer": "Application",
+        "change": "none"
+      },
+      {
+        "id": "MessageValidationService",
+        "label": "MessageValidationService",
+        "module": "message",
+        "layer": "Application",
+        "change": "modified",
+        "note": "PACKAGE_A_COMBINATIONS['105'] = { OFF: 'CHANGEOFFER' }"
+      },
+      {
+        "id": "SelectDocumentSetsUseCase",
+        "label": "SelectDocumentSetsUseCase",
+        "module": "message",
+        "layer": "Application",
+        "change": "none",
+        "note": "Picks strategy by processType"
+      },
+      {
+        "id": "processStrategiesProvider",
+        "label": "processStrategiesProvider (PROCESS_STRATEGIES)",
+        "module": "process-strategies",
+        "layer": "Application",
+        "change": "modified",
+        "note": "ChangeOfferProcessStrategy added to PROCESS_STRATEGY_CLASSES"
+      },
+      {
+        "id": "ChangeOfferProcessStrategy",
+        "label": "ChangeOfferProcessStrategy",
+        "module": "process-strategies",
+        "layer": "Domain",
+        "change": "added",
+        "note": "Always selects 1. Package A change offer - to intermediary"
+      },
+      {
+        "id": "OfferProcessStrategy",
+        "label": "OfferProcessStrategy",
+        "module": "process-strategies",
+        "layer": "Domain",
+        "change": "none",
+        "note": "Pattern reference (Package A OFFER)"
+      },
+      {
+        "id": "BaseProcessStrategy",
+        "label": "BaseProcessStrategy",
+        "module": "process-strategies",
+        "layer": "Domain",
+        "change": "none"
+      },
+      {
+        "id": "TransmissionReason",
+        "label": "TransmissionReason",
+        "module": "message",
+        "layer": "Domain",
+        "change": "modified",
+        "note": "New enum value CHANGEOFFER"
+      },
+      {
+        "id": "DocumentSetConfigService",
+        "label": "DocumentSetConfigService",
+        "module": "document-set",
+        "layer": "Infrastructure",
+        "change": "modified",
+        "note": "packageAChangeOffer mapping + getPackageAChangeOfferSet"
+      },
+      {
+        "id": "package_a_change_offer_intermediary_part.json",
+        "label": "package_a_change_offer_intermediary_part.json",
+        "module": "document-set",
+        "layer": "Assets",
+        "change": "added",
+        "note": "DOC170 (172), DOC204 (173), DOC702 (174, hasClauses)"
+      },
+      {
+        "id": "ProcessOutputUseCase",
+        "label": "ProcessOutputUseCase",
+        "module": "message",
+        "layer": "Application",
+        "change": "none"
+      },
+      {
+        "id": "OutputProcessService",
+        "label": "OutputProcessService",
+        "module": "output-xml",
+        "layer": "Application",
+        "change": "none"
+      },
+      {
+        "id": "OutputXmlBuilderService",
+        "label": "OutputXmlBuilderService",
+        "module": "output-xml",
+        "layer": "Application",
+        "change": "none"
+      },
+      {
+        "id": "HeaderBuilderService",
+        "label": "HeaderBuilderService",
+        "module": "output-xml",
+        "layer": "Application",
+        "change": "none",
+        "note": "EventKey CHANGEOFFER, PriorityLevel High via existing defaults"
+      },
+      {
+        "id": "DocumentXmlBuilderService",
+        "label": "DocumentXmlBuilderService",
+        "module": "output-xml",
+        "layer": "Application",
+        "change": "modified",
+        "note": "PROCESS_TRIGGER_ANCHOR_MAP: CHANGEOFFER DOC702 -> DOC204"
+      },
+      {
+        "id": "DocumentSectionBuilderService",
+        "label": "DocumentSectionBuilderService",
+        "module": "output-xml",
+        "layer": "Application",
+        "change": "modified",
+        "note": "DOC170 uses recipientEmail recipient"
+      },
+      {
+        "id": "SubjectLookupService",
+        "label": "SubjectLookupService",
+        "module": "output-xml",
+        "layer": "Application",
+        "change": "modified",
+        "note": "DOC170 subject with pkNummer"
+      },
+      {
+        "id": "RequestContextService",
+        "label": "RequestContextService",
+        "module": "message",
+        "layer": "Application",
+        "change": "none",
+        "note": "CLS message state"
+      }
+    ],
+    "edges": [
+      {
+        "from": "MessageController",
+        "to": "MessageService",
+        "change": "none",
+        "label": "constructor injection"
+      },
+      {
+        "from": "MessageService",
+        "to": "CreateMessageUseCase",
+        "change": "none"
+      },
+      {
+        "from": "MessageService",
+        "to": "CreateOutputMessageUseCase",
+        "change": "none"
+      },
+      {
+        "from": "CreateMessageUseCase",
+        "to": "ValidateMessageUseCase",
+        "change": "none"
+      },
+      {
+        "from": "CreateMessageUseCase",
+        "to": "SelectDocumentSetsUseCase",
+        "change": "none"
+      },
+      {
+        "from": "CreateMessageUseCase",
+        "to": "ProcessOutputUseCase",
+        "change": "none"
+      },
+      {
+        "from": "CreateOutputMessageUseCase",
+        "to": "MessageValidationService",
+        "change": "none",
+        "label": "validateOutputProcessAndEvents"
+      },
+      {
+        "from": "CreateOutputMessageUseCase",
+        "to": "SelectDocumentSetsUseCase",
+        "change": "none"
+      },
+      {
+        "from": "CreateOutputMessageUseCase",
+        "to": "ProcessOutputUseCase",
+        "change": "none"
+      },
+      {
+        "from": "ValidateMessageUseCase",
+        "to": "MessageValidationService",
+        "change": "none",
+        "label": "validateOutputProcessAndEvents"
+      },
+      {
+        "from": "MessageValidationService",
+        "to": "RequestContextService",
+        "change": "none",
+        "label": "receivingApplication -> Package A map"
+      },
+      {
+        "from": "SelectDocumentSetsUseCase",
+        "to": "processStrategiesProvider",
+        "change": "none",
+        "label": "@Inject(PROCESS_STRATEGIES)"
+      },
+      {
+        "from": "SelectDocumentSetsUseCase",
+        "to": "TransmissionReason",
+        "change": "none"
+      },
+      {
+        "from": "MessageModule",
+        "to": "processStrategiesProvider",
+        "change": "none",
+        "label": "providers"
+      },
+      {
+        "from": "processStrategiesProvider",
+        "to": "ChangeOfferProcessStrategy",
+        "change": "added",
+        "label": "PROCESS_STRATEGY_CLASSES"
+      },
+      {
+        "from": "processStrategiesProvider",
+        "to": "OfferProcessStrategy",
+        "change": "none",
+        "label": "PROCESS_STRATEGY_CLASSES"
+      },
+      {
+        "from": "processStrategiesProvider",
+        "to": "DocumentSetConfigService",
+        "change": "none",
+        "label": "inject"
+      },
+      {
+        "from": "ChangeOfferProcessStrategy",
+        "to": "BaseProcessStrategy",
+        "change": "added",
+        "label": "extends"
+      },
+      {
+        "from": "ChangeOfferProcessStrategy",
+        "to": "TransmissionReason",
+        "change": "added",
+        "label": "processType CHANGEOFFER"
+      },
+      {
+        "from": "ChangeOfferProcessStrategy",
+        "to": "DocumentSetConfigService",
+        "change": "added",
+        "label": "getPackageAChangeOfferSet"
+      },
+      {
+        "from": "OfferProcessStrategy",
+        "to": "BaseProcessStrategy",
+        "change": "none",
+        "label": "extends"
+      },
+      {
+        "from": "OfferProcessStrategy",
+        "to": "DocumentSetConfigService",
+        "change": "none",
+        "label": "getPackageAOfferSet"
+      },
+      {
+        "from": "DocumentSetConfigService",
+        "to": "package_a_change_offer_intermediary_part.json",
+        "change": "added",
+        "label": "loadDocumentSet (fs.readFileSync)"
+      },
+      {
+        "from": "ProcessOutputUseCase",
+        "to": "OutputProcessService",
+        "change": "none"
+      },
+      {
+        "from": "OutputProcessService",
+        "to": "OutputXmlBuilderService",
+        "change": "none"
+      },
+      {
+        "from": "OutputXmlBuilderService",
+        "to": "HeaderBuilderService",
+        "change": "none"
+      },
+      {
+        "from": "OutputXmlBuilderService",
+        "to": "DocumentXmlBuilderService",
+        "change": "none"
+      },
+      {
+        "from": "DocumentXmlBuilderService",
+        "to": "DocumentSectionBuilderService",
+        "change": "none"
+      },
+      {
+        "from": "DocumentXmlBuilderService",
+        "to": "TransmissionReason",
+        "change": "modified",
+        "label": "new CHANGEOFFER key in anchor map"
+      },
+      {
+        "from": "DocumentSectionBuilderService",
+        "to": "SubjectLookupService",
+        "change": "none",
+        "label": "getEmailSubject"
+      },
+      {
+        "from": "DocumentSectionBuilderService",
+        "to": "RequestContextService",
+        "change": "none",
+        "label": "alContactPersonEmail / vpEmail"
+      },
+      {
+        "from": "SubjectLookupService",
+        "to": "RequestContextService",
+        "change": "none",
+        "label": "pkNummer"
+      }
+    ]
+  },
+  "evidence": {
+    "traceability": [
+      {
+        "spec": "AC1",
+        "text": "Package A SRC_CODE 105 + SRC_FLAG OFF returns 201 with EventKey CHANGEOFFER",
+        "code": "covered",
+        "test": "covered",
+        "snapshot": "covered",
+        "docs": "covered",
+        "proof": {
+          "code": [
+            "message-validation.service.ts (PACKAGE_A_COMBINATIONS['105'])"
+          ],
+          "test": [
+            "package-a-change-offer.spec.ts"
+          ],
+          "snapshot": [
+            "baseline/package-a/changeoffer/intermediary-part/all_products.xml"
+          ],
+          "docs": [
+            "document-set/operations.md (Package A routing table)"
+          ]
+        }
+      },
+      {
+        "spec": "AC2",
+        "text": "Set holds DOC170, DOC204, DOC702: DocumentId/SequenceNumber 1–3, sequence numbers 172–174, digital only",
+        "code": "covered",
+        "test": "covered",
+        "snapshot": "covered",
+        "docs": "na",
+        "proof": {
+          "code": [
+            "package_a_change_offer/package_a_change_offer_intermediary_part.json"
+          ],
+          "test": [
+            "package-a-change-offer.spec.ts",
+            "package-a-active-sequence-uniqueness.spec.ts (pinned 172–174)"
+          ],
+          "snapshot": [
+            "baseline/package-a/changeoffer/intermediary-part/all_products.xml"
+          ]
+        }
+      },
+      {
+        "spec": "AC3",
+        "text": "DOC702 only when hasClauses == 'Ja' and shares DOC204's DocumentTrigger",
+        "code": "covered",
+        "test": "covered",
+        "docs": "na",
+        "proof": {
+          "code": [
+            "document-xml-builder.service.ts (PROCESS_TRIGGER_ANCHOR_MAP)"
+          ],
+          "test": [
+            "package-a-change-offer.spec.ts"
+          ]
+        }
+      },
+      {
+        "spec": "AC4",
+        "text": "DOC170 subject is 'Change request for package <packageNumber>'",
+        "code": "covered",
+        "test": "covered",
+        "snapshot": "covered",
+        "docs": "na",
+        "proof": {
+          "code": [
+            "subject-lookup.service.ts"
+          ],
+          "test": [
+            "package-a-change-offer.spec.ts"
+          ],
+          "snapshot": [
+            "baseline/package-a/changeoffer/intermediary-part/all_products.xml"
+          ]
+        }
+      },
+      {
+        "spec": "AC6",
+        "text": "Existing Package B/Package A routes and baselines are unchanged",
+        "code": "na",
+        "test": "covered",
+        "snapshot": "covered",
+        "docs": "na",
+        "proof": {
+          "test": [
+            "message-validation.service.spec.ts (other 105 keys, Package B 105/OFF)",
+            "full suite: 87 files green"
+          ],
+          "snapshot": [
+            "existing Package B/Package A baselines unchanged"
+          ]
+        }
+      }
+    ],
+    "decisionTable": {
+      "title": "TransmissionReason routing (validateOutputProcessAndEvents)",
+      "inputs": [
+        "Package",
+        "SRC_CODE",
+        "SRC_FLAG"
+      ],
+      "rows": [
+        {
+          "inputs": [
+            "Package A",
+            "105",
+            "OFF"
+          ],
+          "before": "400 SRC_CODE_SRC_FLAG_INVALID_COMBINATION",
+          "after": "201 CHANGEOFFER",
+          "beforeOk": false,
+          "afterOk": true
+        },
+        {
+          "inputs": [
+            "Package A",
+            "105",
+            "other"
+          ],
+          "before": "rejected",
+          "after": "rejected",
+          "beforeOk": false,
+          "afterOk": false
+        },
+        {
+          "inputs": [
+            "Package B",
+            "105",
+            "OFF"
+          ],
+          "before": "rejected",
+          "after": "rejected",
+          "beforeOk": false,
+          "afterOk": false
+        }
+      ]
+    },
+    "output": {
+      "sections": [
+        "Header (EventKey, PriorityLevel)",
+        "DOC170",
+        "DOC204",
+        "DOC702"
+      ],
+      "cases": [
+        {
+          "name": "package-a/changeoffer/intermediary-part/all_products",
+          "cells": [
+            "new",
+            "new",
+            "new",
+            "new"
+          ]
+        },
+        {
+          "name": "Existing Package B/Package A baselines",
+          "cells": [
+            "unchanged",
+            "unchanged",
+            "unchanged",
+            "unchanged"
+          ]
+        }
+      ],
+      "requests": [
+        {
+          "title": "POST /v1/messages — Package A, SRC_CODE 105, SRC_FLAG OFF",
+          "before": "400 SRC_CODE_SRC_FLAG_INVALID_COMBINATION",
+          "after": "201 — EventKey CHANGEOFFER, PriorityLevel High"
+        }
+      ]
+    },
+    "verification": {
+      "commit": "99def8bd",
+      "checks": [
+        {
+          "name": "test",
+          "status": "pass",
+          "detail": "Full suite: 87 files green"
+        }
+      ]
+    },
+    "sharedResources": {
+      "files": [
+        {
+          "path": "src/components/message/application/services/message-validation.service.ts",
+          "others": [
+            "PR 115230 (CHANGE adds '' / RDC / AUC to PACKAGE_A_COMBINATIONS['105'])"
+          ]
+        },
+        {
+          "path": "src/components/message/process-strategies.provider.ts",
+          "others": [
+            "Sibling C0.7 PRs (strategy list; per-PR overlap not recorded)"
+          ]
+        },
+        {
+          "path": "docs/document-set/operations.md",
+          "others": [
+            "Sibling C0.7 PRs (routing table; per-PR overlap not recorded)"
+          ]
+        }
+      ],
+      "mergeOrder": [
+        "PR 115232 CHANGEOFFER (this PR)",
+        "PR 115224 CANCEL",
+        "PR 115225 BROKERCHANGE",
+        "PR 115230 CHANGE"
+      ]
+    },
+    "blastRadius": {
+      "processes": [
+        "CHANGEOFFER (105/OFF)",
+        "Other 105 combinations",
+        "Existing processes"
+      ],
+      "products": [
+        "Package A",
+        "Package B"
+      ],
+      "cells": [
+        {
+          "product": "Package A",
+          "process": "CHANGEOFFER (105/OFF)",
+          "state": "tested"
+        },
+        {
+          "product": "Package A",
+          "process": "Other 105 combinations",
+          "state": "tested"
+        },
+        {
+          "product": "Package A",
+          "process": "Existing processes",
+          "state": "tested"
+        },
+        {
+          "product": "Package B",
+          "process": "CHANGEOFFER (105/OFF)",
+          "state": "tested"
+        },
+        {
+          "product": "Package B",
+          "process": "Existing processes",
+          "state": "tested"
+        }
+      ]
+    }
+  }
+}

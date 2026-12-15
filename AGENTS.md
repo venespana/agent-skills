@@ -28,6 +28,10 @@ odd task doc → implement per work unit → tangible evidence (screenshots,
 logs, diagrams, green check output) → user validation → commit
 ```
 
+- Every feature/change starts with a change proposal (`skills/change-proposal`),
+  then user review, then the `odd/tasks/<feature>.md` document; no
+  implementation before all three — implementing without an approved proposal
+  and its ODD document is a workflow violation.
 - Artifacts live in `odd/tasks/` and `odd/artifacts/<work-unit>/` and are
   committed to git.
 - Evidence MUST be tangible per category — a claim without an artifact is not

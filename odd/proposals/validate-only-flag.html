@@ -1,0 +1,4405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Change Proposal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+    try {
+      var t = new URLSearchParams(location.search).get('theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #e9eef6;
+        --panel: #ffffff;
+        --text: #1d232c;
+        --muted: #5b6572;
+        --line: #dde5ee;
+        --link: #2861c2;
+        --accent: #2861c2;
+        --accent-ink: #ffffff;
+        --ok-bg: #def1e2;
+        --ok-ink: #175c2e;
+        --warn-bg: #fbefd2;
+        --warn-ink: #7a4a00;
+        --bad-bg: #fae3df;
+        --bad-ink: #8c2320;
+        --none-bg: #e7edf3;
+        --none-ink: #3d4a57;
+        --info-bg: #e1ecfb;
+        --info-ink: #1d4e89;
+        --chip-bg: #eef2f7;
+        --lane-a: #f8fafc;
+        --lane-b: #eef3f9;
+        --track: #8fa3b5;
+        --edge: #3a4552;
+        --chip-dark: rgba(23, 28, 34, 0.85);
+        --on-dark: #ffffff;
+        --red: #b3261e;
+        --amber: #9a6200;
+        --green: #1e7a34;
+        --grey: #c9d2da;
+        --yellow: #fbe74b;
+        --teal: #1cc3a5;
+        --blue: #03a9f4;
+        --sky: #86c2d3;
+        --salmon: #f7896b;
+        --forest: #1f7a55;
+        --c1: #b9d2f2;
+        --c2: #d3dbe4;
+        --c3: #8fb4e8;
+        --c4: #a9c6ee;
+        --c5: #c9d6e2;
+        --c6: #dce8f5;
+        --c7: #7ea8e0;
+        --font: Geist, Inter, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+        --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #151922;
+          --panel: #1f2631;
+          --text: #eaf0f7;
+          --muted: #a9b5c3;
+          --line: #303a47;
+          --link: #93bbf5;
+          --accent: #93bbf5;
+          --accent-ink: #101725;
+          --ok-bg: #1e3626;
+          --ok-ink: #a9dfba;
+          --warn-bg: #3b3018;
+          --warn-ink: #f3d9a4;
+          --bad-bg: #3f2421;
+          --bad-ink: #f2b8ae;
+          --none-bg: #272f39;
+          --none-ink: #c6d0dc;
+          --info-bg: #1f3350;
+          --info-ink: #a9cdf5;
+          --chip-bg: #262e38;
+          --lane-a: #232a34;
+          --lane-b: #1c222b;
+          --track: #7e8fa3;
+          --edge: #c9d4e0;
+          --chip-dark: rgba(23, 28, 34, 0.85);
+          --on-dark: #ffffff;
+          --chip-dark: rgba(23, 28, 34, 0.85);
+          --on-dark: #ffffff;
+          --red: #e57373;
+          --amber: #e3b341;
+          --green: #7fc98f;
+          --grey: #5d6b7a;
+          --yellow: #e8d44d;
+          --teal: #5fd0b8;
+          --blue: #6db3f2;
+          --sky: #9fc6d8;
+          --salmon: #f2a188;
+          --forest: #6fc79b;
+          --c1: #2e5aa8;
+          --c2: #3d4a57;
+          --c3: #3f6db3;
+          --c4: #2c4a73;
+          --c5: #54687e;
+          --c6: #33547e;
+          --c7: #41649c;
+        }
+      }
+
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #151922;
+        --panel: #1f2631;
+        --text: #eaf0f7;
+        --muted: #a9b5c3;
+        --line: #303a47;
+        --link: #93bbf5;
+        --accent: #93bbf5;
+        --accent-ink: #101725;
+        --ok-bg: #1e3626;
+        --ok-ink: #a9dfba;
+        --warn-bg: #3b3018;
+        --warn-ink: #f3d9a4;
+        --bad-bg: #3f2421;
+        --bad-ink: #f2b8ae;
+        --none-bg: #272f39;
+        --none-ink: #c6d0dc;
+        --info-bg: #1f3350;
+        --info-ink: #a9cdf5;
+        --chip-bg: #262e38;
+        --lane-a: #232a34;
+        --lane-b: #1c222b;
+        --track: #7e8fa3;
+        --edge: #c9d4e0;
+        --chip-dark: rgba(23, 28, 34, 0.85);
+        --on-dark: #ffffff;
+        --red: #e57373;
+        --amber: #e3b341;
+        --green: #7fc98f;
+        --grey: #5d6b7a;
+        --yellow: #e8d44d;
+        --teal: #5fd0b8;
+        --blue: #6db3f2;
+        --sky: #9fc6d8;
+        --salmon: #f2a188;
+        --forest: #6fc79b;
+        --c1: #2e5aa8;
+        --c2: #3d4a57;
+        --c3: #3f6db3;
+        --c4: #2c4a73;
+        --c5: #54687e;
+        --c6: #33547e;
+        --c7: #41649c;
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --bg: #e9eef6;
+        --panel: #ffffff;
+        --text: #1d232c;
+        --muted: #5b6572;
+        --line: #dde5ee;
+        --link: #2861c2;
+        --accent: #2861c2;
+        --accent-ink: #ffffff;
+        --ok-bg: #def1e2;
+        --ok-ink: #175c2e;
+        --warn-bg: #fbefd2;
+        --warn-ink: #7a4a00;
+        --bad-bg: #fae3df;
+        --bad-ink: #8c2320;
+        --none-bg: #e7edf3;
+        --none-ink: #3d4a57;
+        --info-bg: #e1ecfb;
+        --info-ink: #1d4e89;
+        --chip-bg: #eef2f7;
+        --lane-a: #f8fafc;
+        --lane-b: #eef3f9;
+        --track: #8fa3b5;
+        --edge: #3a4552;
+        --chip-dark: rgba(23, 28, 34, 0.85);
+        --on-dark: #ffffff;
+        --red: #b3261e;
+        --amber: #9a6200;
+        --green: #1e7a34;
+        --grey: #c9d2da;
+        --yellow: #fbe74b;
+        --teal: #1cc3a5;
+        --blue: #03a9f4;
+        --sky: #86c2d3;
+        --salmon: #f7896b;
+        --forest: #1f7a55;
+        --c1: #b9d2f2;
+        --c2: #d3dbe4;
+        --c3: #8fb4e8;
+        --c4: #a9c6ee;
+        --c5: #c9d6e2;
+        --c6: #dce8f5;
+        --c7: #7ea8e0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 13px/1.5 var(--font);
+        font-variant-numeric: tabular-nums;
+      }
+      .page {
+        padding: 16px;
+        display: grid;
+        gap: 12px;
+        max-width: 1600px;
+        margin: 0 auto;
+      }
+      .row {
+        display: grid;
+        align-items: start;
+        gap: 12px;
+      }
+      .r-title {
+        grid-template-columns: 1fr auto;
+      }
+      .r-tiles {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 4px 0;
+      }
+      .r-4 {
+        grid-template-columns: 1.1fr 1fr 1fr 1.2fr;
+      }
+      .r-gantt {
+        grid-template-columns: 2fr 1fr;
+      }
+      .r-3 {
+        grid-template-columns: 1.3fr 1fr 1fr;
+      }
+      .box {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        position: relative;
+      }
+      .titlebar {
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 40px;
+      }
+      .titlebar h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+      }
+      .titlebar .sum {
+        color: var(--muted);
+        font-size: 12px;
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .logo {
+        padding: 6px 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .logo .mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--accent-ink);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 12px;
+      }
+      .logo .t1 {
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.03em;
+      }
+      .logo .t2 {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .tile {
+        padding: 10px 16px 12px;
+        color: var(--text);
+        border-left: 1px solid var(--line);
+        min-width: 0;
+      }
+      .tile:first-child {
+        border-left: 0;
+      }
+      .tile .tl {
+        font-weight: 500;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .tile .tv {
+        font-size: 28px;
+        font-weight: 600;
+        text-align: left;
+        line-height: 1.2;
+        margin-top: 2px;
+        font-variant-numeric: tabular-nums;
+      }
+      .tile .tv small {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+        margin-left: 2px;
+      }
+      .tile.dark-text {
+        color: var(--text);
+      }
+      .panel {
+        padding: 10px 12px 14px;
+        min-width: 0;
+      }
+      .panel h3 {
+        margin: 0 0 10px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .mono {
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+      .empty {
+        color: var(--muted);
+        padding: 18px 4px;
+        text-align: center;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 14px;
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .legend i {
+        display: inline-block;
+        width: 18px;
+        height: 8px;
+        margin-right: 5px;
+        vertical-align: middle;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border: 1px solid currentColor;
+        border-radius: 12px;
+        padding: 1px 8px 1px 3px;
+        font-size: 11px;
+        white-space: nowrap;
+        background: var(--panel);
+      }
+      .pill::before {
+        content: '';
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .p-added {
+        color: var(--green);
+      }
+      .p-modified {
+        color: var(--amber);
+      }
+      .p-removed {
+        color: var(--red);
+      }
+      .p-none {
+        color: var(--track);
+      }
+      .p-high {
+        color: var(--red);
+      }
+      .p-medium {
+        color: var(--amber);
+      }
+      .p-low {
+        color: var(--green);
+      }
+      .p-info {
+        color: var(--c1);
+      }
+      .p-added,
+      .p-modified,
+      .p-removed,
+      .p-none,
+      .p-high,
+      .p-medium,
+      .p-low,
+      .p-info {
+      }
+      .pill span {
+        color: var(--text);
+      }
+      /* architecture */
+      .arch {
+        display: grid;
+        gap: 4px;
+      }
+      .arch-row {
+        display: grid;
+        grid-template-columns: 86px 1fr;
+        gap: 6px;
+        align-items: center;
+      }
+      .arch-row .ln {
+        font-size: 11px;
+        color: var(--muted);
+        text-align: right;
+      }
+      .arch-row .lc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+        min-height: 24px;
+        align-items: center;
+        background: var(--none-bg);
+        border-radius: 3px;
+        padding: 3px;
+        border-left: 4px solid var(--grey);
+      }
+      .arch-row.added .lc {
+        border-left-color: var(--green);
+      }
+      .arch-row.modified .lc {
+        border-left-color: var(--amber);
+      }
+      .arch-row.removed .lc {
+        border-left-color: var(--red);
+      }
+      .chip {
+        font-family: var(--mono);
+        font-size: 11px;
+        padding: 2px 6px;
+        border-radius: 3px;
+        color: var(--none-ink);
+        background: var(--none-bg);
+      }
+      .chip.added {
+        background: var(--ok-bg);
+        color: var(--ok-ink);
+      }
+      .chip.modified {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+      }
+      .chip.removed {
+        background: var(--bad-bg);
+        color: var(--bad-ink);
+        text-decoration: line-through;
+      }
+      /* donut */
+      .donut {
+        display: flex;
+        justify-content: center;
+      }
+      /* size (finance-like) */
+      .fin {
+        display: grid;
+        gap: 12px;
+        padding-top: 4px;
+      }
+      .fin .fl {
+        color: var(--link);
+        font-size: 11px;
+        margin-bottom: 3px;
+      }
+      .fin .fr {
+        display: grid;
+        grid-template-columns: 1fr 90px;
+        align-items: center;
+        gap: 10px;
+      }
+      .fin .fv {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .stackbar {
+        display: flex;
+        height: 13px;
+        background: var(--panel);
+        border: 1px solid var(--track);
+      }
+      .stackbar i {
+        display: block;
+        height: 100%;
+      }
+      /* health */
+      .health {
+        display: grid;
+        gap: 6px;
+        padding-top: 2px;
+      }
+      .hrow {
+        display: grid;
+        grid-template-columns: 74px 1fr;
+        gap: 6px;
+        align-items: end;
+      }
+      .hrow .hl {
+        font-size: 11px;
+        color: var(--muted);
+        text-align: right;
+        padding-bottom: 1px;
+      }
+      .hbar {
+        display: flex;
+        height: 9px;
+      }
+      .hseg {
+        position: relative;
+        height: 100%;
+      }
+      .hseg b {
+        position: absolute;
+        top: -13px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 11px;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .hwrap {
+        padding-top: 12px;
+      }
+      /* business */
+      .biz {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.4fr 1.3fr;
+        gap: 16px;
+      }
+      .biz .k {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 4px;
+      }
+      .story {
+        font-style: italic;
+        border-left: 3px solid var(--teal);
+        padding-left: 8px;
+        margin-top: 8px;
+      }
+      .ba {
+        display: grid;
+        grid-template-columns: 1fr 22px 1fr;
+        gap: 4px;
+        align-items: stretch;
+      }
+      .ba > div {
+        border-radius: 3px;
+        padding: 6px 8px;
+      }
+      .ba .b {
+        background: var(--bad-bg);
+      }
+      .ba .a {
+        background: var(--ok-bg);
+      }
+      .ba .arr {
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font-size: 16px;
+        padding: 0;
+      }
+      .ba ul,
+      .ac {
+        margin: 0;
+        padding-left: 16px;
+      }
+      .ac {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 4px;
+      }
+      /* tables */
+      .tw {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        text-align: left;
+        font-weight: 700;
+        font-size: 11px;
+        padding: 6px 8px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      td {
+        padding: 7px 8px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+        font-size: 11px;
+      }
+      td.num,
+      th.num {
+        text-align: right;
+      }
+      td .lnk {
+        color: var(--link);
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+      .prog {
+        height: 12px;
+        background: var(--chip-bg);
+        border-radius: 2px;
+        min-width: 120px;
+      }
+      .prog i {
+        display: block;
+        height: 100%;
+        border-radius: 2px;
+      }
+      /* pipeline */
+      .pipe {
+        display: flex;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .stage {
+        flex: 1 0 130px;
+        padding: 8px 18px 8px 22px;
+        color: var(--text);
+        clip-path: polygon(
+          0 0,
+          calc(100% - 12px) 0,
+          100% 50%,
+          calc(100% - 12px) 100%,
+          0 100%,
+          12px 50%
+        );
+        margin-right: -6px;
+        min-height: 58px;
+      }
+      .stage:last-child {
+        margin-right: 0;
+      }
+      .stage:first-child {
+        clip-path: polygon(
+          0 0,
+          calc(100% - 12px) 0,
+          100% 50%,
+          calc(100% - 12px) 100%,
+          0 100%
+        );
+        padding-left: 12px;
+      }
+      .stage .sn {
+        font-weight: 700;
+        font-size: 12px;
+      }
+      .stage .sd {
+        font-size: 11px;
+        opacity: 0.92;
+      }
+      .stage.none {
+        background: var(--none-bg);
+        color: var(--none-ink);
+      }
+      .stage.added {
+        background: var(--ok-bg);
+        color: var(--ok-ink);
+      }
+      .stage.modified {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+      }
+      .stage.removed {
+        background: var(--bad-bg);
+        color: var(--bad-ink);
+      }
+      .tlist {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-bottom: 10px;
+      }
+      .trow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        font-size: 12px;
+      }
+      .trow a {
+        color: var(--link);
+        font-weight: 600;
+      }
+      /* gantt */
+      .gantt {
+        display: grid;
+        grid-template-columns: minmax(150px, 34%) 1fr;
+        row-gap: 8px;
+        align-items: center;
+      }
+      .gname {
+        font-size: 11px;
+        text-align: right;
+        padding-right: 8px;
+        color: var(--muted);
+      }
+      .gname b {
+        color: var(--text);
+        margin-right: 4px;
+      }
+      .gtrack {
+        position: relative;
+        height: 22px;
+        border-left: 1px solid var(--track);
+      }
+      .gbar {
+        position: absolute;
+        top: 2px;
+        height: 18px;
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        padding: 0 6px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .gaxis {
+        position: relative;
+        height: 16px;
+        border-top: 1px solid var(--track);
+      }
+      .gaxis span {
+        position: absolute;
+        top: 2px;
+        transform: translateX(-50%);
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .ggrid {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        border-left: 1px dashed var(--chip-bg);
+      }
+      /* vertical bars */
+      .vbars {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        height: 160px;
+        padding: 14px 6px 0;
+        border-bottom: 1px solid var(--track);
+      }
+      .vb {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        height: 100%;
+      }
+      .vb b {
+        font-size: 11px;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .vb i {
+        display: block;
+        width: 100%;
+        max-width: 42px;
+      }
+      .vlabels {
+        display: flex;
+        gap: 10px;
+        padding: 4px 6px 0;
+      }
+      .vlabels span {
+        flex: 1;
+        font-size: 11px;
+        color: var(--muted);
+        text-align: center;
+        word-break: break-word;
+      }
+      .rollback {
+        margin-top: 10px;
+        padding: 6px 8px;
+        background: var(--info-bg);
+        border-left: 3px solid var(--blue);
+        font-size: 11px;
+      }
+      .rlist {
+        margin-top: 8px;
+        display: grid;
+        gap: 4px;
+        font-size: 11px;
+      }
+      /* contract / infra / questions */
+      .item {
+        padding: 7px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .item:last-child {
+        border-bottom: 0;
+      }
+      .ih {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .ih .nm {
+        font-weight: 700;
+      }
+      .diff {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        margin-top: 5px;
+      }
+      .diff pre {
+        margin: 0;
+        padding: 5px 7px;
+        font: 10px/1.4 var(--mono);
+        white-space: pre-wrap;
+        word-break: break-word;
+        border-radius: 2px;
+      }
+      .diff .o {
+        background: var(--bad-bg);
+      }
+      .diff .n {
+        background: var(--ok-bg);
+      }
+      .tag {
+        font-size: 11px;
+        padding: 1px 6px;
+        border-radius: 2px;
+        background: var(--chip-bg);
+        color: var(--muted);
+      }
+      .tag.brk {
+        background: var(--bad-bg);
+        color: var(--bad-ink);
+      }
+      .note {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 11px;
+        padding: 4px 0 10px;
+      }
+      @media (max-width: 1100px) {
+        .r-tiles {
+          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+        .r-4,
+        .biz {
+          grid-template-columns: 1fr 1fr;
+        }
+        .r-gantt,
+        .r-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .r-title,
+        .r-4,
+        .biz {
+          grid-template-columns: 1fr;
+        }
+        .r-tiles {
+          grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        }
+        .tile .tv {
+          font-size: 26px;
+        }
+        .titlebar {
+          flex-wrap: wrap;
+        }
+        .titlebar .sum {
+          display: none;
+        }
+      }
+      @media print {
+        body {
+          background: var(--panel);
+        }
+        .box {
+          border: 1px solid #ddd;
+        }
+        .row {
+          break-inside: avoid;
+        }
+      }
+      /* No horizontal scroll: every cell can shrink, long text wraps instead of overflowing. */
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      .row > *,
+      .biz > *,
+      .ba > *,
+      .gantt > *,
+      .arch-row > *,
+      .fin .fr > *,
+      .hrow > *,
+      .diff > * {
+        min-width: 0;
+      }
+      .panel,
+      .titlebar h1 {
+        overflow-wrap: anywhere;
+      }
+      .chip {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+      .pipe {
+        flex-wrap: wrap;
+        row-gap: 6px;
+        overflow: visible;
+      }
+      .stage {
+        flex: 1 1 140px;
+        min-width: 0;
+      }
+      .tw {
+        overflow-x: visible;
+      }
+      table {
+        table-layout: fixed;
+      }
+      th {
+        white-space: normal;
+      }
+      td {
+        overflow-wrap: anywhere;
+      }
+      .prog {
+        min-width: 0;
+      }
+      .gbar {
+        min-width: 0;
+      }
+      .pill {
+        white-space: normal;
+      }
+      .files-table th:nth-child(1) {
+        width: 20%;
+      }
+      .files-table th:nth-child(2) {
+        width: 30%;
+      }
+      .files-table th:nth-child(3) {
+        width: 96px;
+      }
+      .files-table th:nth-child(4) {
+        width: 56px;
+      }
+      .files-table th:nth-child(5) {
+        width: 12%;
+      }
+      .fields-table th:nth-child(5) {
+        width: 96px;
+      }
+      @media (max-width: 640px) {
+        .files-table th:nth-child(2),
+        .files-table td:nth-child(2),
+        .files-table th:nth-child(5),
+        .files-table td:nth-child(5) {
+          display: none;
+        }
+        .files-table th:nth-child(1) {
+          width: auto;
+        }
+      }
+      /* module graph */
+      .r-graph {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      }
+      .graph-wrap {
+        display: flex;
+        justify-content: center;
+      }
+      .graph {
+        width: 100%;
+        height: auto;
+        display: block;
+        font-family: var(--font);
+      }
+      .graph .gn,
+      .graph .ge {
+        transition: opacity 0.15s;
+      }
+      .graph.dim .gn:not(.hl),
+      .graph.dim .ge:not(.hl) {
+        opacity: 0.12;
+      }
+      .graph .gn {
+        cursor: pointer;
+      }
+      .graph-legend .edge-sw {
+        display: inline-block;
+        width: 22px;
+        height: 0;
+        border-top: 2px solid;
+        margin-right: 5px;
+        vertical-align: middle;
+      }
+      /* treemap */
+      .treemap {
+        position: relative;
+        height: 320px;
+        border-radius: 3px;
+        overflow: hidden;
+        margin-right: 26px;
+        background: var(--panel);
+      }
+      .tm-mod {
+        position: absolute;
+        border: 2px solid var(--panel);
+        box-sizing: border-box;
+      }
+      .tm-file {
+        position: absolute;
+        border: 1px solid var(--panel);
+        box-sizing: border-box;
+        overflow: hidden;
+        padding: 16px 4px 2px;
+        font-size: 11px;
+        line-height: 1.2;
+        color: var(--text);
+        overflow-wrap: anywhere;
+      }
+      .tm-file.added {
+        background: var(--ok-bg);
+      }
+      .tm-file.modified {
+        background: var(--warn-bg);
+      }
+      .tm-file.removed {
+        background: var(--bad-bg);
+      }
+      .tm-file.none {
+        background: #cfd8dc;
+      }
+      .tm-label {
+        position: absolute;
+        left: 2px;
+        top: 2px;
+        max-width: calc(100% - 4px);
+        background: var(--chip-dark);
+        color: var(--on-dark);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 1px 5px;
+        border-radius: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        z-index: 1;
+        pointer-events: none;
+      }
+      @media (max-width: 1100px) {
+        .r-graph {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 640px) {
+        .treemap {
+          height: 260px;
+        }
+      }
+      /* ---------- Evidence panels (optional) ---------- */
+      .r-ev2 {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .r-ev-lead {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      }
+      .r-ev1 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .tt {
+        background: var(--accent);
+        color: var(--accent-ink);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 11px;
+        margin: -6px 0 8px;
+      }
+      .ev-table td,
+      .ev-table th {
+        padding: 5px 6px;
+      }
+      .ev-table th {
+        font-size: 11px;
+      }
+      .ev-table td.st {
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        border: 2px solid var(--panel);
+        border-radius: 3px;
+      }
+      .ev-table td.st small {
+        display: block;
+        font-weight: 400;
+        font-size: 11px;
+        opacity: 0.85;
+      }
+      .ev-table th.c {
+        text-align: center;
+      }
+      .ev-table td.lbl {
+        font-weight: 700;
+      }
+      .ev-table td.lbl small {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .ev-table .w-spec {
+        width: 44px;
+      }
+      .ev-table .w-name {
+        width: 26%;
+      }
+      .ev-table .w-out {
+        width: 22%;
+      }
+      .st-good {
+        background: var(--ok-bg);
+        color: var(--ok-ink);
+      }
+      .st-warn {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+      }
+      .st-bad {
+        background: var(--bad-bg);
+        color: var(--bad-ink);
+      }
+      .st-na {
+        background: var(--none-bg);
+        color: var(--none-ink);
+      }
+      .st-blank {
+        background: var(--none-bg);
+        color: var(--muted);
+      }
+      .st-info {
+        background: var(--info-bg);
+        color: var(--info-ink);
+      }
+      .st-strike {
+        text-decoration: line-through;
+      }
+      .st-italic {
+        font-style: italic;
+      }
+      td.st[title] {
+        cursor: help;
+      }
+      .flag {
+        display: inline-block;
+        margin-left: 4px;
+        padding: 0 4px;
+        border-radius: 2px;
+        background: var(--bad-bg);
+        color: var(--bad-ink);
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .legend .sw {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 2px;
+        margin-right: 5px;
+        vertical-align: middle;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+      }
+      tr.chg td {
+        background: var(--warn-bg);
+      }
+      tr.chg td:first-child {
+        border-left: 3px solid var(--amber);
+      }
+      /* heatmap */
+      .heat {
+        display: grid;
+        gap: 2px;
+        font-size: 11px;
+      }
+      .heat > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        padding: 4px;
+        border-radius: 2px;
+      }
+      .heat .hh {
+        font-weight: 700;
+        color: var(--muted);
+        text-align: center;
+        padding: 2px;
+      }
+      .heat .hn {
+        font-weight: 700;
+      }
+      .heat .hc {
+        text-align: center;
+        min-height: 22px;
+      }
+      .req {
+        margin-top: 10px;
+      }
+      .req .rt {
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .snip {
+        margin: 0;
+        padding: 6px 8px;
+        font: 10px/1.45 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        border-radius: 3px;
+        min-height: 28px;
+      }
+      .snip.o {
+        background: var(--bad-bg);
+      }
+      .snip.n {
+        background: var(--ok-bg);
+      }
+      .snip.x {
+        background: var(--info-bg);
+      }
+      .snip mark {
+        background: #ffeb3b;
+        color: var(--text);
+        border-radius: 2px;
+        padding: 0 1px;
+      }
+      .snip .absent {
+        color: var(--muted);
+        font-style: italic;
+        font-family: var(--font);
+      }
+      /* status chevrons (verification / bug chain) */
+      .stage.st-pass,
+      .stage.step-verified {
+        background: var(--ok-bg);
+        color: var(--ok-ink);
+      }
+      .stage.st-fail,
+      .stage.step-symptom {
+        background: var(--bad-bg);
+        color: var(--bad-ink);
+      }
+      .stage.st-pending {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+      }
+      .stage.st-skipped {
+        background: var(--none-bg);
+        color: var(--none-ink);
+      }
+      .stage.step-reproduced {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+      }
+      .stage.step-rootCause {
+        background: #e3e7ec;
+        color: #171b20;
+      }
+      .stage.step-fix {
+        background: var(--info-bg);
+        color: var(--info-ink);
+      }
+      .commit {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 11px;
+        background: var(--chip-bg);
+        border-radius: 3px;
+        padding: 1px 6px;
+        margin-bottom: 8px;
+      }
+      .rg {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr);
+        gap: 4px;
+        align-items: stretch;
+        margin-top: 4px;
+      }
+      .rg > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        padding: 4px 6px;
+        border-radius: 2px;
+        font-size: 11px;
+      }
+      .rg .rk {
+        font-weight: 700;
+        padding-left: 0;
+      }
+      .rg .red {
+        background: var(--bad-bg);
+        border-left: 4px solid var(--red);
+      }
+      .rg .green {
+        background: var(--ok-bg);
+        border-left: 4px solid var(--green);
+      }
+      .rg b {
+        margin-right: 4px;
+      }
+      .sec-t {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin: 12px 0 4px;
+      }
+      /* sequence diagram */
+      .seq {
+        width: 100%;
+        height: auto;
+        display: block;
+        font-family: var(--font);
+      }
+      @media (max-width: 1100px) {
+        .r-ev2,
+        .r-ev-lead {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 640px) {
+        .ev-table td.st small {
+          display: none;
+        }
+        .ev-table .w-name {
+          width: 34%;
+        }
+        .rg {
+          grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .nl {
+          grid-template-columns: minmax(50px, 32%) minmax(0, 1fr);
+        }
+      }
+      a:focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 2px;
+      }
+      @media (max-width: 1100px) {
+        .r-title {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .titlebar h1 {
+          font-size: 20px;
+        }
+      }
+      .st {
+        white-space: nowrap;
+      }
+      @media print {
+        :root {
+          color-scheme: light;
+          --bg: #e9eef6;
+          --panel: #ffffff;
+          --text: #1d232c;
+          --muted: #5b6572;
+          --line: #dde5ee;
+          --link: #2861c2;
+          --accent: #2861c2;
+          --accent-ink: #ffffff;
+          --ok-bg: #def1e2;
+          --ok-ink: #175c2e;
+          --warn-bg: #fbefd2;
+          --warn-ink: #7a4a00;
+          --bad-bg: #fae3df;
+          --bad-ink: #8c2320;
+          --none-bg: #e7edf3;
+          --none-ink: #3d4a57;
+          --info-bg: #e1ecfb;
+          --info-ink: #1d4e89;
+          --chip-bg: #eef2f7;
+          --lane-a: #f8fafc;
+          --lane-b: #eef3f9;
+          --track: #8fa3b5;
+          --edge: #3a4552;
+        }
+      }
+    
+.box {
+  border-radius: 12px;
+}
+.titlebar h1 {
+  font-size: 26px;
+}
+.tile .tv {
+  font-size: 30px;
+}
+.panel {
+  padding: 14px 16px 16px;
+}
+.page {
+  gap: 14px;
+  padding: 20px;
+}
+.row {
+  gap: 14px;
+}
+.panel h3 {
+  letter-spacing: 0.01em;
+}
+@media (max-width: 640px) {
+  .titlebar h1 {
+    font-size: 20px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <script type="application/json" id="proposal-data">
+      {"meta":{"title":"Add --validate-only flag to render-proposal.mjs","taskType":"feature","status":"Proposed","complexity":"S","author":"Pilot run (change-proposal skill)","date":"2026-12-15","summary":"Add a --validate-only flag that validates the proposal JSON and prints ok or the exact validation errors, exiting 0/1 with no HTML render and no browser open.","tags":["cli","validation","render-proposal"]},"business":{"problem":"render-proposal.mjs always renders HTML (and opens a browser unless --no-open is passed), so there is no cheap validate-only path for CI or pre-flight checks; today the only way to validate is a full render.","goal":"A validate-only mode reuses the existing validator: print ok and exit 0 for a valid proposal, print the exact validation errors and exit 1 for an invalid one, writing no HTML and opening no browser.","userStory":"As a maintainer, I want to validate proposal JSON in CI without rendering HTML or opening a browser, so invalid proposals fail fast with the exact field path.","before":["Validation requires a full render (HTML written, browser opened unless --no-open)"],"after":["--validate-only prints ok / validation errors and exits 0/1 with no HTML and no browser"],"acceptanceCriteria":["With --validate-only, a valid proposal prints ok and exits 0","With --validate-only, an invalid proposal prints the exact validation error (same message as today) and exits 1","With --validate-only, no HTML file is written and no browser is opened, even without --no-open","Without the flag, behavior is unchanged (existing 30 tests pass)"]},"architecture":{"layers":[{"name":"Contract","impact":"none","components":[]},{"name":"Controller","impact":"none","components":[]},{"name":"Application","impact":"modified","components":[{"name":"render-proposal.mjs (CLI entry)","change":"modified","note":"parseArgs gains --validate-only; main flow exits right after validate() when set"}]},{"name":"Domain","impact":"none","components":[]},{"name":"Infrastructure","impact":"none","components":[]}],"notes":"Change is confined to the CLI script: parseArgs plus an early exit right after validate(data); validator rules, template and renderer are untouched."},"dataFlow":{"stages":[{"name":"CLI args","description":"--validate-only parsed alongside --no-open / --out","impact":"modified"},{"name":"Read JSON","description":"Unchanged","impact":"none"},{"name":"Validate","description":"Existing validate() including evidence and graph rules","impact":"none"},{"name":"Exit (new)","description":"Print ok or errors, exit 0/1, no render","impact":"added"},{"name":"Render + write HTML","description":"Skipped in validate-only mode","impact":"modified"},{"name":"Open browser","description":"Skipped in validate-only mode","impact":"modified"}],"fields":[{"name":"--validate-only","from":"CLI argv","to":"args.validateOnly","change":"added","transform":"Boolean flag, default false"},{"name":"exit code","from":"validate() result","to":"process exit","change":"modified","transform":"0 when valid; 1 via the existing fail() path when invalid"}]},"contract":{"changes":[{"name":"--validate-only (CLI flag)","kind":"cli","change":"added","breaking":false,"before":"(absent)","after":"Validate-only mode: print ok or the exact errors, exit 0/1, no HTML written, no browser opened","description":"New optional flag on render-proposal.mjs; the existing exit-code contract (0 ok / 1 validation failure via fail()) is preserved."}],"notes":"Usage line in the script header and in parseArgs gain [--validate-only]. No proposal JSON schema change."},"files":[{"path":"skills/change-proposal/scripts/render-proposal.mjs","change":"modified","lines":12,"reason":"Parse --validate-only; exit after validate() printing ok/errors with codes 0/1, before template read and render"},{"path":"skills/change-proposal/scripts/render-proposal.test.mjs","change":"modified","lines":40,"reason":"Tests: valid+flag exits 0 printing ok with no HTML; invalid+flag exits 1 with exact stderr and no HTML; flag without --no-open still opens no browser"}],"graph":{"nodes":[{"id":"CliEntry","label":"CLI entry (parseArgs + main)","module":"scripts","layer":"Application","change":"modified","note":"Owns flag parsing and the validate-only early exit"},{"id":"Validator","label":"validate() + validateEvidence()","module":"scripts","layer":"Application","change":"none","note":"Existing rules reused unchanged; fail() exits 1 with the exact path"},{"id":"HtmlRenderer","label":"Template render + HTML write","module":"scripts","layer":"Infrastructure","change":"modified","note":"Skipped when --validate-only is set"},{"id":"BrowserOpen","label":"openInBrowser()","module":"scripts","layer":"Infrastructure","change":"modified","note":"Never reached in validate-only mode"}],"edges":[{"from":"CliEntry","to":"Validator","change":"modified","label":"validate(data)"},{"from":"Validator","to":"HtmlRenderer","change":"modified","label":"skipped with --validate-only"},{"from":"CliEntry","to":"BrowserOpen","change":"modified","label":"skipped with --validate-only"}]},"infra":{"items":[],"notes":"No AWS, CDK, pipeline or configuration change in this repo; the flag enables future CI use of the validator without a browser."},"evidence":{"traceability":[{"spec":"S1","text":"Valid proposal: prints ok, exits 0, writes no HTML, opens no browser","code":"missing","test":"missing","snapshot":"na","docs":"na","proof":{"code":["scripts/render-proposal.mjs parseArgs() has no --validate-only flag (observed)"],"test":["scripts/render-proposal.test.mjs (no validate-only cases yet)"]}},{"spec":"S2","text":"Invalid proposal: prints the exact validation error, exits 1, writes no HTML","code":"missing","test":"missing","snapshot":"na","docs":"na","proof":{"code":["scripts/render-proposal.mjs fail() writes 'render-proposal: \u003cpath> ...' to stderr and exits 1 (observed)"],"test":["scripts/render-proposal.test.mjs assertFails pattern (status 1 + stderr match)"]}}],"verification":{"commit":"(not committed yet)","checks":[{"name":"node --test skills/change-proposal/scripts/render-proposal.test.mjs (baseline)","status":"pass","detail":"Observed during proposal exploration before any implementation: 30 pass / 0 fail"}]}},"plan":{"unit":"h","tasks":[{"id":"T1","specs":["S1","S2"],"title":"Add --validate-only to parseArgs and exit right after validate() in render-proposal.mjs","effort":2,"dependsOn":[]},{"id":"T2","specs":["S1","S2"],"title":"Add tests: valid+flag exits 0 printing ok with no HTML; invalid+flag exits 1 with exact stderr and no HTML","effort":2,"dependsOn":["T1"]},{"id":"T3","specs":["S1","S2"],"title":"Run node --test (expect 32 pass) and smoke-render the base example without the flag to confirm unchanged behavior","effort":1,"dependsOn":["T2"]}]},"questions":{"items":[{"question":"Should --validate-only combined with --out be an error, or does the flag win and --out get ignored (no file written)?","owner":"Maintainer","blocking":true,"proposal":"Flag wins: validate, print, exit; --out is ignored and the precedence is documented in the usage text"},{"question":"Exact success output: 'ok' alone, or a fuller line such as 'ok: \u003cfile> is valid'?","owner":"Maintainer","blocking":false,"proposal":"Print exactly 'ok' so CI output stays trivially greppable"}]},"risks":{"items":[{"title":"Early exit placed after template read/render, so --validate-only still writes HTML","likelihood":1,"impact":3,"category":"Regression","mitigation":"Exit immediately after validate(data), before the template read; T2 asserts no output file exists after a flagged run"},{"title":"Errors printed to stdout instead of stderr, breaking existing CI capture","likelihood":1,"impact":2,"category":"Contract","mitigation":"Reuse fail() unchanged (stderr + exit 1); T2 asserts the exact stderr message"},{"title":"Flag combined with --out silently writes a file, surprising CI users","likelihood":2,"impact":1,"category":"Usability","mitigation":"Resolve in blocking question Q1 before implementation; usage text documents the precedence"}],"rollback":"Revert the flag commit; the renderer returns to always-render behavior and no data or schema depends on the flag."}}
+    </script>
+    <div class="page" id="app"></div>
+    <script>
+      (function () {
+        'use strict';
+        var data = JSON.parse(
+          document.getElementById('proposal-data').textContent,
+        );
+
+        // Safe DOM builder: user text always goes through text nodes, never innerHTML.
+        function h(tag, attrs, children) {
+          var el = document.createElement(tag);
+          if (attrs)
+            Object.keys(attrs).forEach(function (k) {
+              var v = attrs[k];
+              if (v === undefined || v === null || v === false) return;
+              if (k === 'class') el.className = v;
+              else el.setAttribute(k, v);
+            });
+          []
+            .concat(children === undefined ? [] : children)
+            .forEach(function (c) {
+              if (c === null || c === undefined || c === false) return;
+              el.appendChild(
+                typeof c === 'string' || typeof c === 'number'
+                  ? document.createTextNode(String(c))
+                  : c,
+              );
+            });
+          return el;
+        }
+        function arr(v) {
+          return Array.isArray(v) ? v : [];
+        }
+        function num(v, d) {
+          var n = Number(v);
+          return isFinite(n) && n > 0 ? n : d;
+        }
+        function change(v) {
+          return ['added', 'modified', 'removed'].indexOf(v) >= 0 ? v : 'none';
+        }
+        var LABEL = {
+          added: 'Added',
+          modified: 'Modified',
+          removed: 'Removed',
+          none: 'No change',
+          high: 'High',
+          medium: 'Medium',
+          low: 'Low',
+        };
+        var COLOR = {
+          added: 'var(--green)',
+          modified: 'var(--amber)',
+          removed: 'var(--red)',
+          none: 'var(--grey)',
+          high: 'var(--red)',
+          medium: 'var(--amber)',
+          low: 'var(--green)',
+        };
+        var SERIES = [
+          'var(--c1)',
+          'var(--c2)',
+          'var(--c3)',
+          'var(--c4)',
+          'var(--c5)',
+          'var(--c6)',
+          'var(--c7)',
+        ];
+        function pill(kind, text) {
+          return h(
+            'span',
+            { class: 'pill p-' + kind },
+            h('span', null, text || LABEL[kind] || kind),
+          );
+        }
+        function panel(title, body, extra) {
+          return h(
+            'div',
+            { class: 'box panel' + (extra ? ' ' + extra : '') },
+            [h('h3', null, title)].concat(body),
+          );
+        }
+        function empty(note) {
+          return h(
+            'div',
+            { class: 'empty' },
+            'No impact' + (note ? ' — ' + note : ''),
+          );
+        }
+        function fmt(n) {
+          return Number(n).toLocaleString('en-US');
+        }
+        function short(n) {
+          return n >= 1000
+            ? [(n / 1000).toFixed(1).replace(/\.0$/, ''), 'k']
+            : [String(n), ''];
+        }
+
+        var meta = data.meta || {};
+        var files = arr(data.files);
+        var risks = arr(data.risks && data.risks.items);
+        var tasks = arr(data.plan && data.plan.tasks);
+        var unit = (data.plan && data.plan.unit) || 'units';
+        var questions = arr(data.questions && data.questions.items);
+        var contract = arr(data.contract && data.contract.changes);
+        var infra = arr(data.infra && data.infra.items);
+        var layers = arr(data.architecture && data.architecture.layers);
+        var stages = arr(data.dataFlow && data.dataFlow.stages);
+        var fields = arr(data.dataFlow && data.dataFlow.fields);
+        function sev(r) {
+          var s = num(r.likelihood, 1) * num(r.impact, 1);
+          return s >= 6 ? 'high' : s >= 3 ? 'medium' : 'low';
+        }
+        var totalLines = files.reduce(function (s, f) {
+          return s + (Number(f.lines) || 0);
+        }, 0);
+
+        // Plan schedule (critical path respecting dependsOn).
+        var byId = {},
+          start = {};
+        tasks.forEach(function (t) {
+          byId[t.id] = t;
+        });
+        function startOf(t, seen) {
+          if (start[t.id] !== undefined) return start[t.id];
+          seen = seen || {};
+          if (seen[t.id]) return 0;
+          seen[t.id] = true;
+          var s = 0;
+          arr(t.dependsOn).forEach(function (d) {
+            if (byId[d])
+              s = Math.max(s, startOf(byId[d], seen) + num(byId[d].effort, 1));
+          });
+          return (start[t.id] = s);
+        }
+        tasks.forEach(function (t) {
+          startOf(t);
+        });
+        var span = tasks.reduce(function (m, t) {
+          return Math.max(m, start[t.id] + num(t.effort, 1));
+        }, 0);
+
+        var app = document.getElementById('app');
+        document.title = 'Change Proposal — ' + (meta.title || 'Untitled');
+
+        // ---------- Title bar ----------
+        app.appendChild(
+          h('div', { class: 'row r-title' }, [
+            h('div', { class: 'box titlebar' }, [
+              h('h1', null, 'Change Proposal - ' + (meta.title || 'Untitled')),
+              h(
+                'div',
+                { class: 'sum', title: meta.summary || '' },
+                meta.summary || '',
+              ),
+              meta.taskType
+                ? h('span', { class: 'tag tt' }, meta.taskType)
+                : null,
+              meta.status ? pill('info', meta.status) : null,
+            ]),
+            h('div', { class: 'box logo' }, [
+              h('div', { class: 'mark' }, 'CP'),
+              h('div', null, [
+                h(
+                  'div',
+                  { class: 't1' },
+                  meta.workItem
+                    ? 'WORK ITEM #' + meta.workItem
+                    : 'CHANGE PROPOSAL',
+                ),
+                h(
+                  'div',
+                  { class: 't2' },
+                  [meta.author, meta.date].filter(Boolean).join(' · ') ||
+                    'Change Proposal',
+                ),
+              ]),
+            ]),
+          ]),
+        );
+
+        // ---------- KPI tiles ----------
+        function tile(label, value, color, dark) {
+          var parts =
+            typeof value === 'number' ? short(value) : [String(value), ''];
+          return h(
+            'div',
+            {
+              class: 'tile',
+            },
+            [
+              h('div', { class: 'tl' }, label),
+              h('div', { class: 'tv' }, [
+                parts[0],
+                parts[1] ? h('small', null, parts[1]) : null,
+              ]),
+            ],
+          );
+        }
+        var highRisks = risks.filter(function (r) {
+          return sev(r) === 'high';
+        }).length;
+        var blocking = questions.filter(function (q) {
+          return q.blocking;
+        }).length;
+        var effortSum = tasks.reduce(function (s, t) {
+          var e = Number(t.effort);
+          return s + (isFinite(e) && e > 0 ? e : 0);
+        }, 0);
+        var tileRow = [];
+        if (files.length)
+          tileRow.push(tile('Files Touched', files.length, 'var(--yellow)', true));
+        if (totalLines > 0)
+          tileRow.push(tile('Lines Changed', totalLines, 'var(--teal)'));
+        if (tasks.length)
+          tileRow.push(tile('Tasks', tasks.length, 'var(--blue)'));
+        if (effortSum > 0)
+          tileRow.push(tile('Total Effort', effortSum + ' ' + unit, 'var(--sky)'));
+        if (risks.length)
+          tileRow.push(
+            tile('High Risks', highRisks + '/' + risks.length, 'var(--salmon)'),
+          );
+        if (questions.length)
+          tileRow.push(
+            tile(
+              'Blocking Questions',
+              blocking + '/' + questions.length,
+              'var(--forest)',
+            ),
+          );
+        if (tileRow.length)
+          app.appendChild(h('div', { class: 'row r-tiles box' }, tileRow));
+
+        // ---------- Evidence panels (optional; each renders only when its data is present) ----------
+        var ev =
+          data.evidence && typeof data.evidence === 'object'
+            ? data.evidence
+            : {};
+        var SVG_NS = 'http://www.w3.org/2000/svg';
+        function svgEl(tag, attrs, text) {
+          var el = document.createElementNS(SVG_NS, tag);
+          Object.keys(attrs || {}).forEach(function (k) {
+            if (attrs[k] !== null && attrs[k] !== undefined)
+              el.setAttribute(k, attrs[k]);
+          });
+          if (text !== undefined) el.textContent = String(text);
+          return el;
+        }
+        function has(v) {
+          return v && typeof v === 'object';
+        }
+        function txt(v) {
+          return v === undefined || v === null ? '' : String(v);
+        }
+        function realText(v) {
+        var s = txt(v).trim();
+        return (
+          s.length > 0 &&
+          !/^(not run|pending|n\/a|tbd|—|-)$/i.test(s) &&
+          !/not committed/i.test(s)
+        );
+        }
+        // Each state maps to a colour class, a short symbol and a label.
+        function stateMap(entries) {
+          var m = {};
+          entries.forEach(function (e) {
+            m[e[0]] = { cls: e[1], sym: e[2], label: e[3] };
+          });
+          return m;
+        }
+        var TRACE = stateMap([
+          ['covered', 'st-good', '', 'Covered'],
+          ['partial', 'st-warn', '◐', 'Partial'],
+          ['missing', 'st-bad', '', 'Missing'],
+          ['na', 'st-na', '—', 'n/a'],
+        ]);
+        var OUTSTATE = stateMap([
+          ['new', 'st-good', '+', 'New'],
+          ['changed', 'st-warn', '~', 'Changed'],
+          ['unchanged', 'st-na', '', 'Unchanged'],
+        ]);
+        var BLAST = stateMap([
+          ['tested', 'st-good', '', 'Tested'],
+          ['untested', 'st-warn', '!', 'Untested gap'],
+          ['na', 'st-na', 'n/a', 'Does not exist'],
+        ]);
+        var FIELD = stateMap([
+          ['added', 'st-good', '+', 'Added'],
+          ['removed', 'st-bad st-strike', '−', 'Removed'],
+          ['modified', 'st-warn', '~', 'Modified'],
+          ['missing', 'st-bad', '?', 'Missing'],
+          ['na', 'st-na', '—', 'n/a'],
+        ]);
+        var ENVSTATE = stateMap([
+          ['pass', 'st-good', '', 'Pass'],
+          ['fail', 'st-bad', '', 'Fail'],
+          ['pending', 'st-warn', '…', 'Pending'],
+          ['na', 'st-na', '—', 'n/a'],
+        ]);
+        function legendOf(map, extra) {
+          return h(
+            'div',
+            { class: 'legend' },
+            Object.keys(map)
+              .map(function (k) {
+                return h('span', null, [
+                  h('span', { class: 'sw ' + map[k].cls }),
+                  map[k].label,
+                ]);
+              })
+              .concat(extra || []),
+          );
+        }
+        // Table cell for a state; detail goes to the tooltip.
+        function stateTd(map, state, tip, showLabel) {
+          var s = map[state];
+          if (!s)
+            return h('td', { class: 'st st-blank', title: tip || null }, '');
+          return h('td', { class: 'st ' + s.cls, title: tip || s.label }, [
+            s.sym || s.label,
+            showLabel && s.sym ? h('small', null, s.label) : null,
+          ]);
+        }
+        function colgroup(widths) {
+          return h(
+            'colgroup',
+            null,
+            widths.map(function (w) {
+              return h('col', w ? { class: w } : null);
+            }),
+          );
+        }
+        function evRow(panels, lead) {
+          var shown = panels.filter(Boolean);
+          if (!shown.length) return;
+          app.appendChild(
+            h(
+              'div',
+              {
+                class:
+                  'row ' +
+                  (shown.length === 1 ? 'r-ev1' : lead ? 'r-ev-lead' : 'r-ev2'),
+              },
+              shown,
+            ),
+          );
+        }
+
+        // S1 Requirement traceability
+        function traceabilityPanel() {
+          var rows = arr(ev.traceability);
+          if (!rows.length) return null;
+          var COLS = [
+            ['code', 'Code'],
+            ['test', 'Unit test'],
+            ['snapshot', 'XML snapshot'],
+            ['docs', 'Docs'],
+          ];
+          var covered = 0,
+            total = 0;
+          rows.forEach(function (r) {
+            COLS.forEach(function (c) {
+              if (r[c[0]] && r[c[0]] !== 'na') total++;
+              if (r[c[0]] === 'covered') covered++;
+            });
+          });
+          var table = h('table', { class: 'ev-table' }, [
+            colgroup(['w-spec', 'w-name', null, null, null, null]),
+            h(
+              'thead',
+              null,
+              h(
+                'tr',
+                null,
+                [h('th', null, 'Spec'), h('th', null, 'Requirement')].concat(
+                  COLS.map(function (c) {
+                    return h('th', { class: 'c' }, c[1]);
+                  }),
+                ),
+              ),
+            ),
+            h(
+              'tbody',
+              null,
+              rows.map(function (r) {
+                var proof = has(r.proof) ? r.proof : {};
+                return h(
+                  'tr',
+                  null,
+                  [
+                    h('td', { class: 'lbl' }, txt(r.spec)),
+                    h('td', null, txt(r.text)),
+                  ].concat(
+                    COLS.map(function (c) {
+                      var items = arr(proof[c[0]]);
+                      var label = TRACE[r[c[0]]]
+                        ? TRACE[r[c[0]]].label
+                        : 'Not stated';
+                      var tip =
+                        c[1] +
+                        ': ' +
+                        label +
+                        (items.length ? '\n' + items.join('\n') : '');
+                      return stateTd(TRACE, r[c[0]], tip, true);
+                    }),
+                  ),
+                );
+              }),
+            ),
+          ]);
+          return panel('Requirement Traceability', [
+            h(
+              'div',
+              { class: 'sub' },
+              covered +
+                '/' +
+                total +
+                ' applicable cells covered · hover a cell for the proving files or tests',
+            ),
+            h('div', { class: 'tw' }, table),
+            legendOf(TRACE),
+          ]);
+        }
+
+        // S10 Verification run
+        function verificationPanel() {
+          var v = ev.verification;
+          if (!has(v)) return null;
+          var checks = arr(v.checks),
+          rg = arr(v.redGreen);
+          var rgReal = rg.filter(function (r) {
+            return realText(r.red) || realText(r.green);
+          });
+          var hasFact =
+            checks.some(function (c) {
+              return c.status === 'pass' || c.status === 'fail';
+            }) || rgReal.length > 0;
+          if (!hasFact) return null;
+          var body = [];
+          if (realText(v.commit))
+            body.push(h('div', { class: 'commit' }, 'commit ' + v.commit));
+          if (checks.length)
+            body.push(
+              h(
+                'div',
+                { class: 'pipe' },
+                checks.map(function (c) {
+                  return h(
+                    'div',
+                    {
+                      class: 'stage st-' + c.status,
+                      title: txt(c.detail) || null,
+                    },
+                    [
+                      h(
+                        'div',
+                        { class: 'sn' },
+                        txt(c.name) + ' · ' + txt(c.status),
+                      ),
+                      c.detail
+                        ? h('div', { class: 'sd' }, txt(c.detail))
+                        : null,
+                    ],
+                  );
+                }),
+              ),
+            );
+          if (rg.length) {
+            body.push(h('div', { class: 'sec-t' }, 'RED → GREEN per task'));
+            rgReal.forEach(function (r) {
+              body.push(
+                h('div', { class: 'rg' }, [
+                  h('div', { class: 'rk' }, txt(r.task)),
+                  h('div', { class: 'red' }, [
+                    h('b', null, 'RED'),
+                    txt(r.red) || '—',
+                  ]),
+                  h('div', { class: 'green' }, [
+                    h('b', null, 'GREEN'),
+                    txt(r.green) || '—',
+                  ]),
+                ]),
+              );
+            });
+          }
+          return panel('Verification Run', body);
+        }
+
+        // S2 Bug reproduction
+        function highlighted(text, needle, cls) {
+          var value = txt(text);
+          if (!value)
+            return h(
+              'pre',
+              { class: 'snip ' + cls },
+              h('span', { class: 'absent' }, '(empty)'),
+            );
+          var parts = needle ? value.split(String(needle)) : [value];
+          var children = [];
+          parts.forEach(function (p, i) {
+            if (i > 0) children.push(h('mark', null, String(needle)));
+            if (p) children.push(p);
+          });
+          return h('pre', { class: 'snip ' + cls }, children);
+        }
+        function bugPanel() {
+          var b = ev.bug;
+          if (!has(b)) return null;
+          var STEP = {
+            symptom: 'Symptom',
+            reproduced: 'Reproduced',
+            rootCause: 'Root cause',
+            fix: 'Fix',
+            verified: 'Re-verified',
+          };
+          var body = [];
+          if (b.workItem)
+            body.push(h('div', { class: 'sub' }, 'Work item #' + b.workItem));
+          var chain = arr(b.chain);
+          if (chain.length)
+            body.push(
+              h(
+                'div',
+                { class: 'pipe' },
+                chain.map(function (c) {
+                  return h('div', { class: 'stage step-' + c.step }, [
+                    h('div', { class: 'sn' }, STEP[c.step] || txt(c.step)),
+                    h('div', { class: 'sd' }, txt(c.text)),
+                  ]);
+                }),
+              ),
+            );
+          if (!chain.length && !txt(b.expected) && !txt(b.before) && !txt(b.after))
+            return null;
+          var snippets = [];
+          if (txt(b.expected))
+            snippets.push(
+              h('div', null, [
+                h('div', { class: 'sec-t' }, 'Expected'),
+                highlighted(b.expected, b.highlight, 'x'),
+              ]),
+            );
+          if (txt(b.before))
+            snippets.push(
+              h('div', null, [
+                h('div', { class: 'sec-t' }, 'Before'),
+                highlighted(b.before, b.highlight, 'o'),
+              ]),
+            );
+          if (txt(b.after))
+            snippets.push(
+              h('div', null, [
+                h('div', { class: 'sec-t' }, 'After'),
+                highlighted(b.after, b.highlight, 'n'),
+              ]),
+            );
+          if (snippets.length)
+            body.push(
+              h('div', { class: 'row r-3', style: 'margin-top:10px' }, snippets),
+            );
+          return panel('Bug Reproduction & Root Cause', body);
+        }
+
+        // S3 Decision table before/after
+        function okPill(ok, text) {
+          if (ok === true) return pill('low', text || 'ok');
+          if (ok === false) return pill('high', text || 'rejected');
+          return pill('none', text || '—');
+        }
+        function decisionPanel() {
+          var d = ev.decisionTable;
+          if (!has(d) || !arr(d.rows).length) return null;
+          var inputs = arr(d.inputs);
+          var changed = 0;
+          var rows = arr(d.rows).map(function (r) {
+            var isChanged =
+              txt(r.before) !== txt(r.after) || r.beforeOk !== r.afterOk;
+            if (isChanged) changed++;
+            return h(
+              'tr',
+              { class: isChanged ? 'chg' : null },
+              arr(r.inputs)
+                .map(function (v) {
+                  return h('td', { class: 'mono' }, txt(v));
+                })
+                .concat([
+                  h('td', null, okPill(r.beforeOk, txt(r.before))),
+                  h('td', null, okPill(r.afterOk, txt(r.after))),
+                ]),
+            );
+          });
+          return panel('Decision Table — Before / After', [
+            h(
+              'div',
+              { class: 'sub' },
+              (d.title ? d.title + ' · ' : '') +
+                changed +
+                ' of ' +
+                rows.length +
+                ' rows change',
+            ),
+            h(
+              'div',
+              { class: 'tw' },
+              h('table', { class: 'ev-table' }, [
+                colgroup(
+                  inputs
+                    .map(function () {
+                      return null;
+                    })
+                    .concat(['w-out', 'w-out']),
+                ),
+                h(
+                  'thead',
+                  null,
+                  h(
+                    'tr',
+                    null,
+                    inputs
+                      .map(function (i) {
+                        return h('th', null, txt(i));
+                      })
+                      .concat([
+                        h('th', null, 'Before'),
+                        h('th', null, 'After'),
+                      ]),
+                  ),
+                ),
+                h('tbody', null, rows),
+              ]),
+            ),
+            h('div', { class: 'legend' }, [
+              h('span', null, [
+                h('span', {
+                  class: 'sw',
+                  style:
+                    'background:var(--warn-bg);border-left:3px solid var(--amber)',
+                }),
+                'Outcome changes',
+              ]),
+              h('span', null, [
+                h('span', { class: 'sw', style: 'background:var(--green)' }),
+                'Accepted',
+              ]),
+              h('span', null, [
+                h('span', { class: 'sw', style: 'background:var(--red)' }),
+                'Rejected',
+              ]),
+            ]),
+          ]);
+        }
+
+        // S4 Output evidence
+        function outputPanel() {
+          var o = ev.output;
+          if (!has(o)) return null;
+          var sections = arr(o.sections),
+            cases = arr(o.cases),
+            reqs = arr(o.requests);
+          if (!cases.length && !reqs.length) return null;
+          var body = [];
+          if (cases.length && sections.length) {
+            var cells = [h('div', { class: 'hh' }, 'Case')];
+            sections.forEach(function (s) {
+              cells.push(h('div', { class: 'hh' }, txt(s)));
+            });
+            cases.forEach(function (c) {
+              cells.push(h('div', { class: 'hn' }, txt(c.name)));
+              arr(c.cells).forEach(function (state, i) {
+                var s = OUTSTATE[state] || OUTSTATE.unchanged;
+                cells.push(
+                  h(
+                    'div',
+                    {
+                      class: 'hc ' + s.cls,
+                      title:
+                        txt(c.name) + ' · ' + txt(sections[i]) + ': ' + s.label,
+                    },
+                    s.sym,
+                  ),
+                );
+              });
+            });
+            body.push(
+              h(
+                'div',
+                {
+                  class: 'heat',
+                  style:
+                    'grid-template-columns:minmax(60px,1.3fr) repeat(' +
+                    sections.length +
+                    ',minmax(0,1fr))',
+                },
+                cells,
+              ),
+            );
+            body.push(legendOf(OUTSTATE));
+          }
+          reqs.forEach(function (r) {
+            body.push(
+              h('div', { class: 'req' }, [
+                h('div', { class: 'rt' }, txt(r.title)),
+                h('div', { class: 'ba' }, [
+                  h('pre', { class: 'snip o' }, txt(r.before) || '(none)'),
+                  h('div', { class: 'arr' }, '→'),
+                  h('pre', { class: 'snip n' }, txt(r.after) || '(none)'),
+                ]),
+              ]),
+            );
+          });
+          return panel('Output Evidence', body);
+        }
+
+// S6 Shared resources across PRs
+function sharedPanel() {
+var s = ev.sharedResources;
+if (!has(s)) return null;
+var sfiles = arr(s.files),
+order = arr(s.mergeOrder);
+if (!sfiles.length && !order.length) return null;
+var body = [];
+if (sfiles.length) {
+body.push(h('div', { class: 'sec-t' }, 'Shared files'));
+body.push(
+h(
+'div',
+{ class: 'tw' },
+h('table', { class: 'ev-table' }, [
+h(
+'thead',
+null,
+h('tr', null, [
+h('th', { style: 'width:55%' }, 'File'),
+h('th', null, 'Also touched by'),
+]),
+),
+h(
+'tbody',
+null,
+sfiles.map(function (f) {
+return h('tr', null, [
+h('td', { class: 'mono' }, txt(f.path)),
+h(
+'td',
+null,
+arr(f.others).map(function (o) {
+return pill('info', txt(o));
+}),
+),
+]);
+}),
+),
+]),
+),
+);
+}
+if (order.length) {
+body.push(h('div', { class: 'sec-t' }, 'Merge order'));
+var chain = [];
+order.forEach(function (o, idx) {
+if (idx) chain.push(h('span', { class: 'muted' }, '→'));
+chain.push(h('span', { class: 'mo' }, idx + 1 + '. ' + txt(o)));
+});
+body.push(h('div', { class: 'merge' }, chain));
+}
+return panel('Shared Resources Across PRs', body);
+}
+
+        // S5 Blast radius
+        function blastPanel() {
+          var b = ev.blastRadius;
+          if (!has(b)) return null;
+          var procs = arr(b.processes),
+            prods = arr(b.products);
+          if (!procs.length || !prods.length) return null;
+          var lookup = {},
+            gaps = 0,
+            tested = 0;
+          arr(b.cells).forEach(function (c) {
+            lookup[c.product + '|' + c.process] = c.state;
+            if (c.state === 'untested') gaps++;
+            if (c.state === 'tested') tested++;
+          });
+          var table = h('table', { class: 'ev-table' }, [
+            colgroup(
+              ['w-name'].concat(
+                procs.map(function () {
+                  return null;
+                }),
+              ),
+            ),
+            h(
+              'thead',
+              null,
+              h(
+                'tr',
+                null,
+                [h('th', null, 'Product \\ Process')].concat(
+                  procs.map(function (p) {
+                    return h('th', { class: 'c' }, txt(p));
+                  }),
+                ),
+              ),
+            ),
+            h(
+              'tbody',
+              null,
+              prods.map(function (prod) {
+                return h(
+                  'tr',
+                  null,
+                  [h('td', { class: 'lbl mono' }, txt(prod))].concat(
+                    procs.map(function (proc) {
+                      var st = lookup[prod + '|' + proc];
+                      return st
+                        ? stateTd(
+                            BLAST,
+                            st,
+                            txt(prod) +
+                              ' × ' +
+                              txt(proc) +
+                              ': ' +
+                              BLAST[st].label,
+                          )
+                        : h(
+                            'td',
+                            {
+                              class: 'st st-blank',
+                              title:
+                                txt(prod) +
+                                ' × ' +
+                                txt(proc) +
+                                ': not affected',
+                            },
+                            '',
+                          );
+                    }),
+                  ),
+                );
+              }),
+            ),
+          ]);
+          return panel('Blast Radius', [
+            h(
+              'div',
+              { class: 'sub' },
+              tested +
+                ' affected combinations tested · ' +
+                gaps +
+                ' untested gap' +
+                (gaps === 1 ? '' : 's'),
+            ),
+            h('div', { class: 'tw' }, table),
+            legendOf(BLAST, [
+              h('span', null, [
+                h('span', { class: 'sw st-blank' }),
+                'Not affected',
+              ]),
+            ]),
+          ]);
+        }
+
+        // S7 Field lifecycle trace
+        function fieldTracePanel() {
+          var f = ev.fieldTrace;
+          if (!has(f) || !arr(f.fields).length) return null;
+          var lays = arr(f.layers);
+          var table = h('table', { class: 'ev-table' }, [
+            colgroup(
+              ['w-name'].concat(
+                lays.map(function () {
+                  return null;
+                }),
+              ),
+            ),
+            h(
+              'thead',
+              null,
+              h(
+                'tr',
+                null,
+                [h('th', null, 'Field')].concat(
+                  lays.map(function (l) {
+                    return h('th', { class: 'c' }, txt(l));
+                  }),
+                ),
+              ),
+            ),
+            h(
+              'tbody',
+              null,
+              arr(f.fields).map(function (fd) {
+                var cellsMap = has(fd.cells) ? fd.cells : {};
+                return h(
+                  'tr',
+                  null,
+                  [
+                    h('td', { class: 'lbl mono' }, [
+                      txt(fd.name),
+                      fd.note ? h('small', null, txt(fd.note)) : null,
+                    ]),
+                  ].concat(
+                    lays.map(function (l) {
+                      var st = cellsMap[l] || 'na';
+                      return stateTd(
+                        FIELD,
+                        st,
+                        txt(fd.name) + ' · ' + txt(l) + ': ' + FIELD[st].label,
+                        true,
+                      );
+                    }),
+                  ),
+                );
+              }),
+            ),
+          ]);
+          return panel('Field Lifecycle Trace', [
+            h('div', { class: 'tw' }, table),
+            legendOf(FIELD),
+            realText(f.generatedNote)
+              ? h('div', { class: 'rollback' }, txt(f.generatedNote))
+              : null,
+          ]);
+        }
+
+        // S8 Call sequence before/after
+        function sequencePanel() {
+          var s = ev.sequence;
+          if (!has(s)) return null;
+          var parts = arr(s.participants),
+            msgs = arr(s.messages);
+          if (!parts.length || !msgs.length) return null;
+          var COL = 170,
+            TOP = 44,
+            STEP = 38,
+            BOX_W = 150;
+          var W = Math.max(520, parts.length * COL),
+            colW = W / parts.length,
+            H = TOP + 20 + msgs.length * STEP + 10;
+          function px(name) {
+            return parts.indexOf(name) * colW + colW / 2;
+          }
+          var root = svgEl('svg', {
+            class: 'seq',
+            viewBox: '0 0 ' + W + ' ' + H,
+            style: 'max-width:' + Math.round(W * 1.4) + 'px',
+            role: 'img',
+            'aria-label': 'Call sequence diagram',
+          });
+          var defs = svgEl('defs');
+          ['added', 'modified', 'removed', 'none'].forEach(function (k) {
+            var mk = svgEl('marker', {
+              id: 'seq-' + k,
+              viewBox: '0 0 10 10',
+              refX: 9,
+              refY: 5,
+              markerWidth: 7,
+              markerHeight: 7,
+              orient: 'auto-start-reverse',
+            });
+            mk.appendChild(
+              svgEl('path', {
+                d: 'M0,0 L10,5 L0,10 z',
+                fill: k === 'none' ? 'var(--muted)' : COLOR[k],
+              }),
+            );
+            defs.appendChild(mk);
+          });
+          root.appendChild(defs);
+          parts.forEach(function (p) {
+            var x = px(p);
+            root.appendChild(
+              svgEl('line', {
+                x1: x,
+                x2: x,
+                y1: TOP,
+                y2: H - 4,
+                stroke: 'var(--track)',
+                'stroke-dasharray': '4 4',
+              }),
+            );
+            root.appendChild(
+              svgEl('rect', {
+                x: x - BOX_W / 2,
+                y: 6,
+                width: BOX_W,
+                height: 30,
+                rx: 4,
+                fill: '#eef2f6',
+                stroke: 'var(--track)',
+              }),
+            );
+            var label = txt(p);
+            root.appendChild(
+              svgEl(
+                'text',
+                {
+                  x: x,
+                  y: 25,
+                  'text-anchor': 'middle',
+                  'font-size': 11,
+                  'font-weight': 700,
+                  fill: 'var(--text)',
+                },
+                label.length > 24 ? label.slice(0, 23) + '…' : label,
+              ),
+            );
+          });
+          var SIGN = { added: '+ ', removed: '− ', modified: '~ ', none: '' };
+          msgs.forEach(function (m, i) {
+            var c = change(m.change);
+            var stroke = c === 'none' ? 'var(--muted)' : COLOR[c];
+            var y = TOP + 26 + i * STEP;
+            var x1 = px(m.from),
+              x2 = px(m.to);
+            var g = svgEl('g');
+            var line;
+            if (m.from === m.to) {
+              line = svgEl('path', {
+                d: 'M' + x1 + ',' + (y - 6) + ' h40 v14 h-38',
+                fill: 'none',
+              });
+            } else {
+              line = svgEl('line', {
+                x1: x1,
+                x2: x2 + (x2 > x1 ? -2 : 2),
+                y1: y,
+                y2: y,
+              });
+            }
+            line.setAttribute('stroke', stroke);
+            line.setAttribute('stroke-width', c === 'none' ? 1.3 : 2.2);
+            line.setAttribute('marker-end', 'url(#seq-' + c + ')');
+            if (c === 'removed') line.setAttribute('stroke-dasharray', '6 4');
+            g.appendChild(line);
+            var label = SIGN[c] + txt(m.label);
+            var isSelf = m.from === m.to;
+            var lastCol = parts.indexOf(m.from) === parts.length - 1;
+            // About 5.6 viewBox units per bold 10px character; labels may run past the arrow ends.
+            var maxChars = Math.max(
+              18,
+              Math.floor((isSelf ? colW * 0.95 : Math.abs(x2 - x1) + colW * 0.6) / 5.6),
+            );
+            g.appendChild(
+              svgEl(
+                'text',
+                {
+                  x: isSelf ? (lastCol ? x1 - 6 : x1 + 6) : (x1 + x2) / 2,
+                  y: y - 10,
+                  'text-anchor': isSelf
+                    ? lastCol
+                      ? 'end'
+                      : 'start'
+                    : 'middle',
+                  'font-size': 11,
+                  'font-weight': c === 'none' ? 400 : 700,
+                  fill: stroke,
+                  stroke: 'var(--panel)',
+                  'stroke-width': 3,
+                  'paint-order': 'stroke',
+                },
+                label.length > maxChars
+                  ? label.slice(0, maxChars - 1) + '…'
+                  : label,
+              ),
+            );
+            g.appendChild(
+              svgEl(
+                'title',
+                {},
+                txt(m.from) +
+                  ' → ' +
+                  txt(m.to) +
+                  ': ' +
+                  label +
+                  ' (' +
+                  LABEL[c] +
+                  ')',
+              ),
+            );
+            root.appendChild(g);
+          });
+          return panel('Call Sequence — Before / After', [
+            h('div', { class: 'graph-wrap' }, root),
+            h(
+              'div',
+              { class: 'legend graph-legend' },
+              ['added', 'modified', 'removed', 'none'].map(function (k) {
+                return h('span', null, [
+                  h('span', {
+                    class: 'edge-sw',
+                    style:
+                      'border-top-color:' +
+                      (k === 'none' ? 'var(--muted)' : COLOR[k]) +
+                      (k === 'removed' ? ';border-top-style:dashed' : ''),
+                  }),
+                  LABEL[k],
+                ]);
+              }),
+            ),
+            s.note ? h('div', { class: 'note' }, txt(s.note)) : null,
+          ]);
+        }
+
+        // S9 Environments & permissions
+        function environmentsPanel() {
+          var e = ev.environments;
+          if (!has(e)) return null;
+          var envs = arr(e.envs).length
+            ? arr(e.envs)
+            : ['dev', 'staging', 'prod'];
+          var steps = arr(e.steps),
+            perms = arr(e.permissions);
+          if (!steps.length && !perms.length) return null;
+          var body = [];
+          if (steps.length)
+            body.push(
+              h(
+                'div',
+                { class: 'tw' },
+                h('table', { class: 'ev-table' }, [
+                  colgroup(
+                    ['w-name'].concat(
+                      envs.map(function () {
+                        return null;
+                      }),
+                    ),
+                  ),
+                  h(
+                    'thead',
+                    null,
+                    h(
+                      'tr',
+                      null,
+                      [h('th', null, 'Step')].concat(
+                        envs.map(function (en) {
+                          return h('th', { class: 'c' }, txt(en).toUpperCase());
+                        }),
+                      ),
+                    ),
+                  ),
+                  h(
+                    'tbody',
+                    null,
+                    steps.map(function (st) {
+                      var status = has(st.status) ? st.status : {},
+                        detail = has(st.detail) ? st.detail : {};
+                      return h(
+                        'tr',
+                        null,
+                        [h('td', { class: 'lbl' }, txt(st.name))].concat(
+                          envs.map(function (en) {
+                            var s = ENVSTATE[status[en]];
+                            var tip =
+                              txt(en) +
+                              ': ' +
+                              (s ? s.label : 'not run') +
+                              (detail[en] ? '\n' + detail[en] : '');
+                            return stateTd(ENVSTATE, status[en], tip, true);
+                          }),
+                        ),
+                      );
+                    }),
+                  ),
+                ]),
+              ),
+              legendOf(ENVSTATE),
+            );
+          if (perms.length) {
+            body.push(h('div', { class: 'sec-t' }, 'Permission diff'));
+            body.push(
+              h(
+                'div',
+                { class: 'tw' },
+                h('table', { class: 'ev-table' }, [
+                  colgroup(['w-name', null, null, 'w-out']),
+                  h(
+                    'thead',
+                    null,
+                    h('tr', null, [
+                      h('th', null, 'Principal'),
+                      h('th', null, 'Action'),
+                      h('th', null, 'Resource'),
+                      h('th', null, 'Change'),
+                    ]),
+                  ),
+                  h(
+                    'tbody',
+                    null,
+                    perms.map(function (p) {
+                      var c = change(p.change);
+                      var cls =
+                        c === 'added'
+                          ? 'st-good'
+                          : c === 'removed'
+                            ? 'st-bad st-strike'
+                            : c === 'modified'
+                              ? 'st-warn'
+                              : '';
+                      return h('tr', null, [
+                        h('td', { class: 'mono' }, txt(p.principal)),
+                        h('td', { class: 'mono ' + cls }, txt(p.action)),
+                        h('td', { class: 'mono' }, txt(p.resource)),
+                        h('td', null, pill(c)),
+                      ]);
+                    }),
+                  ),
+                ]),
+              ),
+            );
+          }
+          return panel('Environments & Permissions', body);
+        }
+
+        // Evidence a reviewer reads first: traceability, verification, bug reproduction.
+        evRow([traceabilityPanel()], true);
+        evRow([bugPanel()]);
+
+        // ---------- Module graph | Impact by module ----------
+        var LAYER_ORDER = [
+          'Contract',
+          'Controller',
+          'Application',
+          'Domain',
+          'Infrastructure',
+          'Assets',
+          'External',
+        ];
+        function buildGraph() {
+          if (data.graph && arr(data.graph.nodes).length) {
+            return {
+              nodes: arr(data.graph.nodes),
+              edges: arr(data.graph.edges),
+              derived: false,
+            };
+          }
+          // Fallback: components from the architecture view, without invented dependencies.
+          var derived = [];
+          layers.forEach(function (l) {
+            arr(l.components).forEach(function (c) {
+              derived.push({
+                id: l.name + ':' + c.name,
+                label: c.name,
+                module: c.module || 'components',
+                layer: l.name,
+                change: c.change,
+                note: c.note,
+                files: c.files,
+                riskIds: c.riskIds,
+              });
+            });
+          });
+          return { nodes: derived, edges: [], derived: true };
+        }
+function renderGraph(graph) {
+var NS = 'http://www.w3.org/2000/svg';
+var PAD = 40,
+GAP_X = 72,
+GAP_Y = 28,
+TOP = 48;
+function svg(tag, attrs, text) {
+var el = document.createElementNS(NS, tag);
+Object.keys(attrs || {}).forEach(function (k) {
+el.setAttribute(k, attrs[k]);
+});
+if (text !== undefined) el.textContent = text;
+return el;
+}
+var mctx = null;
+try {
+mctx = document.createElement('canvas').getContext('2d');
+} catch (e) {}
+function textW(s, font) {
+if (mctx) {
+mctx.font = font;
+return mctx.measureText(String(s)).width;
+}
+return String(s).length * 6.6;
+}
+var FONT_LBL = '700 11px ui-monospace, Menlo, monospace';
+function fitText(s, maxW, font) {
+s = String(s);
+if (textW(s, font) <= maxW) return s;
+while (s.length > 1 && textW(s + '…', font) > maxW) s = s.slice(0, -1);
+return s + '…';
+}
+function wrapLabel(s, maxW) {
+var words = String(s).split(/\s+/).filter(Boolean),
+lines = [],
+cur = '';
+words.forEach(function (w) {
+if (textW(w, FONT_LBL) > maxW) {
+if (cur) lines.push(cur);
+cur = '';
+while (textW(w, FONT_LBL) > maxW && w.length > 1) {
+var fit = w;
+while (fit.length > 1 && textW(fit, FONT_LBL) > maxW) fit = fit.slice(0, -1);
+lines.push(fit);
+w = w.slice(fit.length);
+}
+cur = w;
+} else if (!cur) cur = w;
+else if (textW(cur + ' ' + w, FONT_LBL) <= maxW) cur += ' ' + w;
+else {
+lines.push(cur);
+cur = w;
+}
+});
+if (cur) lines.push(cur);
+if (lines.length > 2) {
+lines = [lines[0], fitText(lines.slice(1).join(' '), maxW, FONT_LBL)];
+}
+return lines.length ? lines : [''];
+}
+function baseName(p) {
+var s = String(p),
+i = s.lastIndexOf('/');
+return i >= 0 ? s.slice(i + 1) : s;
+}
+var riskById = {};
+risks.forEach(function (r) {
+if (r.id) riskById[String(r.id)] = r;
+});
+var nodes = graph.nodes,
+edges = graph.edges;
+var T = {};
+['text', 'muted', 'track', 'edge', 'chip-bg', 'lane-a', 'lane-b', 'ok-bg', 'ok-ink', 'warn-bg', 'warn-ink', 'bad-bg', 'bad-ink', 'none-bg', 'none-ink', 'panel', 'green', 'amber', 'red'].forEach(function (k) {
+  T[k.replace(/-(.)/g, function (m, c) { return c.toUpperCase(); })] = getComputedStyle(document.documentElement).getPropertyValue('--' + k).trim();
+});
+var cols = [];
+function addCol(name) {
+if (cols.indexOf(name) < 0) cols.push(name);
+}
+LAYER_ORDER.forEach(addCol);
+layers.forEach(function (l) {
+addCol(l.name);
+});
+nodes.forEach(function (n) {
+addCol(n.layer || 'Other');
+});
+cols = cols.filter(function (name) {
+return nodes.some(function (n) {
+return (n.layer || 'Other') === name;
+});
+});
+function badgeLines(n, maxW) {
+var lines = [];
+var fs = arr(n.files);
+if (fs.length) {
+lines.push({
+text: fitText(
+fs
+.slice(0, 2)
+.map(baseName)
+.join(' · ') +
+(fs.length > 2 ? ' +' + (fs.length - 2) : ''),
+maxW,
+FONT_LBL,
+),
+fill: T.muted,
+});
+}
+var rids = arr(n.riskIds);
+if (rids.length) {
+var worst = 'low',
+parts = [];
+rids.forEach(function (id) {
+var r = riskById[String(id)],
+sv = r ? sev(r) : 'low';
+if (sv === 'high') worst = 'high';
+else if (sv === 'medium' && worst === 'low') worst = 'medium';
+parts.push(String(id) + (r ? ' ' + LABEL[sv] : ''));
+});
+lines.push({ text: fitText(parts.join(' · '), maxW, FONT_LBL), fill: worst === 'high' ? T.badInk : worst === 'medium' ? T.warnInk : T.muted });
+}
+return lines;
+}
+var pos = {},
+cursor = {},
+colW = {},
+colX = {};
+cols.forEach(function (c) {
+cursor[c] = TOP;
+colW[c] = 180;
+});
+nodes.forEach(function (n) {
+var ln = n.layer || 'Other',
+label = String(n.label || n.id),
+labelLines = wrapLabel(label, 296),
+maxLineW = Math.max.apply(null, labelLines.map(function (s) { return textW(s, FONT_LBL); })),
+chipW0 = String(ln).length * 7 + 16,
+subW = chipW0 + 8 + textW(String(n.module || 'core'), '11px Geist, Inter, sans-serif') + 20,
+w = Math.max(180, Math.min(320, Math.max(maxLineW + 24, subW)));
+colW[ln] = Math.max(colW[ln], w);
+var lh = labelLines.length,
+chipY = 19 + (lh - 1) * 14 + 7,
+lines = badgeLines(n, w - 20),
+badgeY0 = chipY + 16 + 14,
+lastBase = lines.length ? badgeY0 + (lines.length - 1) * 15 : chipY + 16,
+hh = lastBase + 8;
+pos[n.id] = {
+y: cursor[ln],
+w: w,
+h: hh,
+lines: lines,
+labelLines: labelLines,
+chipY: chipY,
+badgeY0: badgeY0,
+col: ln,
+};
+cursor[ln] += hh + GAP_Y;
+});
+var cx0 = PAD;
+cols.forEach(function (c) {
+colX[c] = cx0;
+cx0 += colW[c] + GAP_X;
+});
+nodes.forEach(function (n) {
+pos[n.id].x = colX[n.layer || 'Other'];
+});
+var maxBottom = TOP;
+Object.keys(pos).forEach(function (id) {
+maxBottom = Math.max(maxBottom, pos[id].y + pos[id].h);
+});
+var lastCol = cols[cols.length - 1];
+var W = colX[lastCol] + colW[lastCol] + PAD,
+chanY = maxBottom + 20,
+H = chanY + 44;
+var root = svg('svg', {
+class: 'graph',
+viewBox: '0 0 ' + W + ' ' + H,
+style: 'max-width:' + Math.round(W * 1.05) + 'px',
+role: 'img',
+'aria-label': 'Module flow diagram',
+});
+var defs = svg('defs');
+var mk = svg('marker', {
+  id: 'arrow-edge',
+  viewBox: '0 0 10 10',
+  refX: 9,
+  refY: 5,
+  markerWidth: 7,
+  markerHeight: 7,
+  orient: 'auto-start-reverse',
+});
+mk.appendChild(
+  svg('path', {
+    d: 'M0,0 L10,5 L0,10 z',
+    fill: T.edge,
+  }),
+);
+defs.appendChild(mk);
+root.appendChild(defs);
+// Layer flow columns.
+cols.forEach(function (c, i) {
+var x = colX[c],
+count = nodes.filter(function (n) {
+return (n.layer || 'Other') === c;
+}).length;
+root.appendChild(
+svg('rect', {
+x: x - 8,
+y: 34,
+width: colW[c] + 16,
+height: maxBottom + 12 - 34,
+rx: 8,
+fill: i % 2 ? T.laneA : T.laneB,
+}),
+);
+root.appendChild(
+svg(
+'text',
+{
+x: x + colW[c] / 2,
+y: 26,
+'text-anchor': 'middle',
+'font-size': 12,
+'font-weight': 700,
+fill: T.text,
+},
+c + ' (' + count + ')',
+),
+);
+});
+// Edges: orthogonal routing inside the channel, coloured by change.
+var edgeEls = [];
+function addEdge(e, d, lx, ly, anchor) {
+var c = change(e.change),
+group = svg('g', {
+class: 'ge',
+'data-from': e.from,
+'data-to': e.to,
+});
+var stroke = T.edge;
+var path = svg('path', {
+d: d,
+fill: 'none',
+stroke: stroke,
+'stroke-width': c === 'none' ? 1.3 : 2.4,
+'marker-end': 'url(#arrow-edge)',
+});
+if (c === 'removed') path.setAttribute('stroke-dasharray', '6 4');
+group.appendChild(path);
+group.appendChild(
+svg(
+'title',
+{},
+e.from +
+' → ' +
+e.to +
+(e.label ? ' (' + e.label + ')' : '') +
+' — ' +
+LABEL[c],
+),
+);
+root.appendChild(group);
+edgeEls.push(group);
+if (e.label && lx !== null) {
+var lg = svg('g', {
+class: 'ge',
+'data-from': e.from,
+'data-to': e.to,
+});
+lg.appendChild(
+svg(
+'text',
+{
+x: lx,
+y: ly,
+'text-anchor': anchor || 'middle',
+'font-size': 11,
+fill: c === 'none' ? T.muted : stroke,
+stroke: T.panel,
+'stroke-width': 3,
+'paint-order': 'stroke',
+'font-weight': 700,
+},
+e.label,
+),
+);
+root.appendChild(lg);
+edgeEls.push(lg);
+}
+}
+edges.forEach(function (e) {
+var a = pos[e.from],
+b = pos[e.to];
+if (!a || !b) return;
+var d, lx = null, ly = 0, anchor = 'middle',
+lw = e.label ? textW(e.label, FONT_LBL) : 0,
+ci = cols.indexOf(a.col),
+cj = cols.indexOf(b.col);
+if (e.from === e.to) {
+d =
+'M' +
+(a.x + a.w - 26) +
+',' +
+(a.y - 6) +
+' C' +
+(a.x + a.w - 26) +
+',' +
+(a.y - 26) +
+' ' +
+(a.x + 26) +
+',' +
+(a.y - 26) +
+' ' +
+(a.x + 26) +
+',' +
+(a.y - 6);
+if (lw <= a.w - 12) {
+lx = a.x + a.w / 2;
+ly = a.y - 30;
+}
+} else if (cj > ci) {
+if (cj === ci + 1) {
+  var sx = a.x + a.w + 6,
+  sy = a.y + a.h / 2,
+  tx = b.x - 6,
+  ty = b.y + b.h / 2,
+  midX = (sx + tx) / 2;
+  d = 'M' + sx + ',' + sy + ' H' + midX + ' V' + ty + ' H' + tx;
+  if (lw <= GAP_X - 12) {
+  lx = midX;
+  ly = Math.min(sy, ty) - 8;
+  }
+} else {
+  var acx2 = a.x + a.w / 2,
+  bcx2 = b.x + b.w / 2;
+  d =
+    'M' +
+    acx2 +
+    ',' +
+    (a.y + a.h + 6) +
+    ' V' +
+    chanY +
+    ' H' +
+    bcx2 +
+    ' V' +
+    (b.y + b.h + 6);
+  if (lw <= Math.abs(bcx2 - acx2) - 12) {
+    lx = (acx2 + bcx2) / 2;
+    ly = chanY + 16;
+  }
+}
+} else if (cj === ci) {
+if (b.y > a.y) {
+var chanXd = a.x + colW[a.col] + 16,
+ay3 = a.y + a.h / 2,
+by3 = b.y + b.h / 2;
+d =
+  'M' +
+  (a.x + a.w + 6) +
+  ',' +
+  ay3 +
+  ' H' +
+  chanXd +
+  ' V' +
+  by3 +
+  ' H' +
+  (b.x - 6);
+var limD = cj + 1 < cols.length ? colX[cols[cj + 1]] : W - PAD;
+if (lw <= limD - (chanXd + 4) - 4) {
+  lx = chanXd + 4;
+  ly = (ay3 + by3) / 2 + 4;
+  anchor = 'start';
+}
+} else {
+var chanX = a.x + colW[a.col] + 16,
+ay2 = a.y + a.h / 2,
+by2 = b.y + b.h / 2;
+d =
+'M' +
+(a.x + a.w + 6) +
+',' +
+ay2 +
+' H' +
+chanX +
+' V' +
+by2 +
+' H' +
+(b.x - 6);
+var lim2 = cj + 1 < cols.length ? colX[cols[cj + 1]] : W - PAD;
+if (lw <= lim2 - (chanX + 4) - 4) {
+lx = chanX + 4;
+ly = (ay2 + by2) / 2 + 4;
+anchor = 'start';
+}
+}
+} else {
+var acx = a.x + a.w / 2,
+bcx = b.x + b.w / 2;
+d =
+'M' +
+acx +
+',' +
+(a.y + a.h + 6) +
+' V' +
+chanY +
+' H' +
+bcx +
+' V' +
+(b.y + b.h + 6);
+if (lw <= Math.abs(bcx - acx) - 12) {
+lx = (acx + bcx) / 2;
+ly = chanY + 16;
+}
+}
+addEdge(e, d, lx, ly, anchor);
+});
+// Nodes.
+var FILL = {
+added: T.okBg,
+modified: T.warnBg,
+removed: T.badBg,
+none: T.panel,
+};
+var CHG = { added: T.green, modified: T.amber, removed: T.red, none: T.track };
+var SIGNBG = { added: T.okBg, modified: T.warnBg, removed: T.badBg };
+var SIGNINK = { added: T.okInk, modified: T.warnInk, removed: T.badInk };
+var SIGN = { added: '+', modified: '~', removed: '−' };
+var nodeEls = {};
+nodes.forEach(function (n) {
+var p = pos[n.id],
+c = change(n.change);
+var group = svg('g', {
+class: 'gn',
+'data-id': n.id,
+transform: 'translate(' + p.x + ',' + p.y + ')',
+});
+var rect = svg('rect', {
+width: p.w,
+height: p.h,
+rx: 8,
+fill: FILL[c],
+stroke: CHG[c],
+'stroke-width': c === 'none' ? 1 : 2,
+});
+if (c === 'removed') rect.setAttribute('stroke-dasharray', '5 3');
+group.appendChild(rect);
+var label = String(n.label || n.id);
+p.labelLines.forEach(function (ln, i) {
+group.appendChild(
+svg(
+'text',
+{
+x: 10,
+y: 19 + i * 14,
+'font-size': 11,
+'font-weight': c === 'none' ? 400 : 700,
+fill: T.text,
+'font-family': 'ui-monospace, Menlo, monospace',
+},
+ln,
+),
+);
+});
+var layerName = String(n.layer || 'Other'),
+chipW = layerName.length * 7 + 16;
+group.appendChild(
+svg('rect', {
+x: 10,
+y: p.chipY,
+width: chipW,
+height: 16,
+rx: 6,
+fill: T.chipBg,
+stroke: T.track,
+'stroke-width': 0.7,
+}),
+);
+group.appendChild(
+svg(
+'text',
+{
+x: 10 + chipW / 2,
+y: p.chipY + 12,
+'text-anchor': 'middle',
+'font-size': 11,
+fill: T.muted,
+},
+fitText(layerName, chipW - 8, '11px Geist, Inter, sans-serif'),
+),
+);
+group.appendChild(
+svg(
+'text',
+{x: 16 + chipW, y: p.chipY + 12, 'font-size': 11, fill: T.muted},
+fitText(n.module || 'core', p.w - chipW - 28, '11px Geist, Inter, sans-serif'),
+),
+);
+p.lines.forEach(function (ln, i) {
+group.appendChild(
+svg(
+'text',
+{
+x: 10,
+y: p.badgeY0 + i * 15,
+'font-size': 11,
+fill: ln.fill,
+'font-family': 'ui-monospace, Menlo, monospace',
+},
+ln.text,
+),
+);
+});
+if (SIGN[c]) {
+group.appendChild(
+svg('circle', { cx: p.w - 4, cy: 4, r: 8, fill: SIGNBG[c] }),
+);
+group.appendChild(
+svg(
+'text',
+{
+x: p.w - 4,
+y: 8,
+'text-anchor': 'middle',
+'font-size': 11,
+'font-weight': 700,
+fill: SIGNINK[c],
+},
+SIGN[c],
+),
+);
+}
+group.appendChild(
+svg(
+'title',
+{},
+label +
+' — ' +
+LABEL[c] +
+(n.note ? '\n' + n.note : '') +
+'\nModule: ' +
+(n.module || 'core') +
+' · Layer: ' +
+layerName +
+(arr(n.files).length ? '\nFiles: ' + arr(n.files).join(', ') : '') +
+(arr(n.riskIds).length ? '\nRisks: ' + arr(n.riskIds).join(', ') : ''),
+),
+);
+root.appendChild(group);
+nodeEls[n.id] = group;
+});
+// Hover: highlight a node with its direct dependencies and dependents.
+function clear() {
+root.classList.remove('dim');
+root.querySelectorAll('.hl').forEach(function (el) {
+el.classList.remove('hl');
+});
+}
+Object.keys(nodeEls).forEach(function (id) {
+var el = nodeEls[id];
+el.addEventListener('mouseenter', function () {
+clear();
+root.classList.add('dim');
+el.classList.add('hl');
+edgeEls.forEach(function (ge) {
+var from = ge.getAttribute('data-from'),
+to = ge.getAttribute('data-to');
+if (from === id || to === id) {
+ge.classList.add('hl');
+nodeEls[from === id ? to : from].classList.add('hl');
+}
+});
+});
+el.addEventListener('mouseleave', clear);
+});
+return root;
+}
+
+        var graph = buildGraph();
+        var graphBody = graph.nodes.length
+          ? h('div', null, [
+              h('div', { class: 'graph-wrap' }, renderGraph(graph)),
+              h('div', { class: 'legend graph-legend' }, [
+                h('span', null, [
+                  h('i', { style: 'background:' + COLOR.added }),
+                  'Added',
+                ]),
+                h('span', null, [
+                  h('i', { style: 'background:' + COLOR.modified }),
+                  'Modified',
+                ]),
+                h('span', null, [
+                  h('i', { style: 'background:' + COLOR.removed }),
+                  'Removed',
+                ]),
+                h('span', null, [
+                  h('i', { style: 'background:var(--panel);border:1px solid var(--track)' }),
+                  'Unchanged (context)',
+                ]),
+                h('span', null, [
+                  h('span', {
+                    class: 'edge-sw',
+                    style: 'border-color:' + COLOR.added,
+                  }),
+                  'New dependency',
+                ]),
+                h('span', null, [
+                  h('span', {
+                    class: 'edge-sw',
+                    style:
+                      'border-top-style:dashed;border-color:' + COLOR.removed,
+                  }),
+                  'Removed dependency',
+                ]),
+                h('span', null, 'Hover a node to trace it'),
+              ]),
+              graph.derived
+                ? h(
+                    'div',
+                    { class: 'note' },
+                    'Derived from the architecture view. Add graph.nodes and graph.edges to show dependencies between modules.',
+                  )
+                : null,
+            ])
+          : empty('no components touched');
+
+        function moduleOf(f) {
+          if (f.module) return f.module;
+          var s = String(f.path || '').split('/');
+          s.pop();
+          var i = s.indexOf('components');
+          if (i >= 0) s = s.slice(i + 1);
+          else if ((i = s.indexOf('src')) >= 0) s = s.slice(i + 1);
+          else if ((i = s.indexOf('tests')) >= 0) s = s.slice(i);
+          return s.length ? s.slice(0, 2).join('/') : '(root)';
+        }
+        // Binary-split treemap in a 100 x 60 virtual box, converted to percentages.
+        function layout(items, x, y, w, hh, out) {
+          if (!items.length) return;
+          if (items.length === 1) {
+            out.push({ item: items[0], x: x, y: y, w: w, h: hh });
+            return;
+          }
+          var total = items.reduce(function (s, it) {
+            return s + it.value;
+          }, 0);
+          var acc = items[0].value,
+            k = 1;
+          while (k < items.length - 1 && acc + items[k].value <= total / 2)
+            acc += items[k++].value;
+          var ratio = acc / total,
+            a = items.slice(0, k),
+            b = items.slice(k);
+          if (w >= hh) {
+            layout(a, x, y, w * ratio, hh, out);
+            layout(b, x + w * ratio, y, w * (1 - ratio), hh, out);
+          } else {
+            layout(a, x, y, w, hh * ratio, out);
+            layout(b, x, y + hh * ratio, w, hh * (1 - ratio), out);
+          }
+        }
+        function pct(r) {
+          return (
+            'left:' +
+            r.x +
+            '%;top:' +
+            (r.y / 60) * 100 +
+            '%;width:' +
+            r.w +
+            '%;height:' +
+            (r.h / 60) * 100 +
+            '%'
+          );
+        }
+        var modMap = {};
+        files.forEach(function (f) {
+          var m = moduleOf(f);
+          (modMap[m] = modMap[m] || []).push(f);
+        });
+        var modItems = Object.keys(modMap)
+          .map(function (m) {
+            var fs = modMap[m]
+              .map(function (f) {
+                return { f: f, value: Math.max(1, Number(f.lines) || 0) };
+              })
+              .sort(function (p, q) {
+                return q.value - p.value;
+              });
+            return {
+              name: m,
+              files: fs,
+              value: fs.reduce(function (s, x) {
+                return s + x.value;
+              }, 0),
+            };
+          })
+          .sort(function (p, q) {
+            return q.value - p.value;
+          });
+        var treemapBody;
+        if (modItems.length) {
+          var tm = h('div', {
+            class: 'treemap',
+            role: 'img',
+            'aria-label': 'Changed lines by module',
+          });
+          var outer = [];
+          layout(modItems, 0, 0, 100, 60, outer);
+          outer.forEach(function (r) {
+            var mod = h('div', {
+              class: 'tm-mod',
+              style: pct(r),
+              title: r.item.name + ' — ' + fmt(r.item.value) + ' lines',
+            });
+            // Inner box keeps the module's aspect ratio so tiles split along the long side.
+            var innerH = (100 * r.h) / r.w;
+            var inner = [];
+            layout(r.item.files, 0, 0, 100, innerH, inner);
+            inner.forEach(function (fr) {
+              var c = change(fr.item.f.change),
+                p = String(fr.item.f.path || ''),
+                name = p.slice(p.lastIndexOf('/') + 1),
+                // Tile size as a share of the whole treemap: only label tiles big enough to read.
+                tileW = (r.w * fr.w) / 100,
+                tileH = (r.h / 60) * (fr.h / innerH) * 100,
+                readable = tileW >= 16 && tileH >= 12;
+              mod.appendChild(
+                h(
+                  'div',
+                  {
+                    class: 'tm-file ' + c,
+                    style:
+                      'left:' +
+                      fr.x +
+                      '%;top:' +
+                      (fr.y / innerH) * 100 +
+                      '%;width:' +
+                      fr.w +
+                      '%;height:' +
+                      (fr.h / innerH) * 100 +
+                      '%',
+                    title:
+                      p +
+                      '\n' +
+                      LABEL[c] +
+                      ' · ' +
+                      fmt(Number(fr.item.f.lines) || 0) +
+                      ' lines' +
+                      (fr.item.f.reason ? '\n' + fr.item.f.reason : ''),
+                  },
+                  readable ? name : '',
+                ),
+              );
+            });
+            if (r.w >= 10 && r.h >= 5) {
+              mod.appendChild(
+                h(
+                  'div',
+                  { class: 'tm-label' },
+                  r.item.name + ' · ' + fmt(r.item.value),
+                ),
+              );
+            }
+            tm.appendChild(mod);
+          });
+          treemapBody = h('div', null, [
+            tm,
+            h('div', { class: 'legend' }, [
+              h('span', null, [
+                h('i', { style: 'background:var(--ok-bg)' }),
+                'Added',
+              ]),
+              h('span', null, [
+                h('i', { style: 'background:var(--warn-bg)' }),
+                'Modified',
+              ]),
+              h('span', null, [
+                h('i', { style: 'background:#ef9a9a' }),
+                'Removed',
+              ]),
+              h('span', null, 'Area = lines changed'),
+            ]),
+          ]);
+        } else treemapBody = empty();
+
+        app.appendChild(
+          h('div', { class: 'row r-graph' }, [
+            panel('Module Dependency Graph', graphBody),
+            panel('Impact by Module', treemapBody),
+          ]),
+        );
+        // ---------- Row: architecture | donut | size | health ----------
+        var arch = layers.length
+          ? h(
+              'div',
+              { class: 'arch' },
+              layers.map(function (l) {
+                var comps = arr(l.components);
+                return h('div', { class: 'arch-row ' + change(l.impact) }, [
+                  h('div', { class: 'ln' }, l.name),
+                  h(
+                    'div',
+                    { class: 'lc' },
+                    comps.length
+                      ? comps.map(function (c) {
+                          return h(
+                            'span',
+                            {
+                              class: 'chip ' + change(c.change),
+                              title:
+                                LABEL[change(c.change)] +
+                                (c.note ? ' — ' + c.note : ''),
+                            },
+                            c.name,
+                          );
+                        })
+                      : h(
+                          'span',
+                          {
+                            class: 'muted',
+                            style: 'font-size: 11px;padding-left:4px',
+                          },
+                          'untouched',
+                        ),
+                  ),
+                ]);
+              }),
+            )
+          : empty(data.architecture && data.architecture.notes);
+        var archNote =
+          data.architecture && data.architecture.notes && layers.length
+            ? h('div', { class: 'note' }, data.architecture.notes)
+            : null;
+
+        function donut(segments, centerValue, centerLabel) {
+          var NS = 'http://www.w3.org/2000/svg',
+            r = 54,
+            circ = 2 * Math.PI * r,
+            off = 0;
+          var total =
+            segments.reduce(function (s, x) {
+              return s + x.value;
+            }, 0) || 1;
+          var svg = document.createElementNS(NS, 'svg');
+          svg.setAttribute('viewBox', '0 0 160 160');
+          svg.setAttribute('width', '170');
+          svg.setAttribute('height', '170');
+          segments.forEach(function (sg) {
+            if (!sg.value) return;
+            var len = (circ * sg.value) / total,
+              c = document.createElementNS(NS, 'circle');
+            [
+              ['cx', 80],
+              ['cy', 80],
+              ['r', r],
+              ['fill', 'none'],
+              ['stroke', sg.color],
+              ['stroke-width', 40],
+              ['stroke-dasharray', len + ' ' + (circ - len)],
+              ['stroke-dashoffset', -off],
+              ['transform', 'rotate(-90 80 80)'],
+            ].forEach(function (a) {
+              c.setAttribute(a[0], a[1]);
+            });
+            var t = document.createElementNS(NS, 'title');
+            t.textContent = sg.label + ': ' + sg.value;
+            c.appendChild(t);
+            svg.appendChild(c);
+            off += len;
+          });
+          var bg = document.createElementNS(NS, 'circle');
+          bg.setAttribute('cx', 80);
+          bg.setAttribute('cy', 80);
+          bg.setAttribute('r', 34);
+          bg.setAttribute('fill', 'var(--panel)');
+          svg.appendChild(bg);
+          [
+            [centerValue, 84, 22, 700],
+            [centerLabel, 100, 9, 400],
+          ].forEach(function (x) {
+            var t = document.createElementNS(NS, 'text');
+            t.setAttribute('x', 80);
+            t.setAttribute('y', x[1]);
+            t.setAttribute('text-anchor', 'middle');
+            t.setAttribute('font-size', x[2]);
+            t.setAttribute('font-weight', x[3]);
+            t.setAttribute('fill', 'var(--text)');
+            t.textContent = String(x[0]);
+            svg.appendChild(t);
+          });
+          return svg;
+        }
+        var counts = { added: 0, modified: 0, removed: 0 };
+        var linesBy = { added: 0, modified: 0, removed: 0 };
+        files.forEach(function (f) {
+          var c = change(f.change);
+          if (counts[c] !== undefined) {
+            counts[c]++;
+            linesBy[c] += Number(f.lines) || 0;
+          }
+        });
+        var donutPanel = files.length
+          ? h('div', null, [
+              h(
+                'div',
+                { class: 'donut' },
+                donut(
+                  ['added', 'modified', 'removed'].map(function (k) {
+                    return {
+                      label: LABEL[k],
+                      value: counts[k],
+                      color: COLOR[k],
+                    };
+                  }),
+                  files.length,
+                  'Files',
+                ),
+              ),
+              h(
+                'div',
+                { class: 'legend' },
+                ['added', 'modified', 'removed'].map(function (k) {
+                  return h('span', null, [
+                    h('i', { style: 'background:' + COLOR[k] }),
+                    LABEL[k] + ' (' + counts[k] + ')',
+                  ]);
+                }),
+              ),
+            ])
+          : empty();
+
+        function stackbar(parts, total) {
+          return h(
+            'div',
+            { class: 'stackbar' },
+            parts.map(function (p) {
+              return h('i', {
+                style:
+                  'width:' +
+                  (total ? (100 * p.value) / total : 0) +
+                  '%;background:' +
+                  p.color,
+                title: p.label + ': ' + fmt(p.value),
+              });
+            }),
+          );
+        }
+        var effortParts = tasks.map(function (t, i) {
+          return {
+            label: t.id,
+            value: num(t.effort, 1),
+            color: SERIES[i % SERIES.length],
+          };
+        });
+        var effortSum = effortParts.reduce(function (s, p) {
+          return s + p.value;
+        }, 0);
+        var breaking = contract.filter(function (c) {
+          return c.breaking;
+        }).length;
+        var ac = arr(data.business && data.business.acceptanceCriteria).length;
+        var size = h('div', { class: 'fin' }, [
+          h('div', null, [
+            h('div', { class: 'fl' }, 'Lines by change type'),
+            h('div', { class: 'fr' }, [
+              stackbar(
+                ['added', 'modified', 'removed'].map(function (k) {
+                  return {
+                    label: LABEL[k],
+                    value: linesBy[k],
+                    color: COLOR[k],
+                  };
+                }),
+                totalLines,
+              ),
+              h('div', { class: 'fv' }, fmt(totalLines) + ' lines'),
+            ]),
+          ]),
+          h('div', null, [
+            h('div', { class: 'fl' }, 'Effort by task'),
+            h('div', { class: 'fr' }, [
+              stackbar(effortParts, effortSum),
+              h('div', { class: 'fv' }, fmt(effortSum) + ' ' + unit),
+            ]),
+          ]),
+          h('div', null, [
+            h('div', { class: 'fl' }, 'Critical path'),
+            h('div', { class: 'fr' }, [
+              stackbar(
+                [{ label: 'Critical path', value: span, color: 'var(--blue)' }],
+                effortSum || 1,
+              ),
+              h('div', { class: 'fv' }, fmt(span) + ' ' + unit),
+            ]),
+          ]),
+          h('div', null, [
+            h('div', { class: 'fl' }, 'Contract'),
+            h('div', { class: 'fr' }, [
+              h('div', null, [
+                pill(
+                  breaking ? 'high' : 'low',
+                  breaking ? breaking + ' breaking' : 'No breaking changes',
+                ),
+                ' ',
+                h('span', { class: 'muted' }, contract.length + ' change(s)'),
+              ]),
+              h('div', { class: 'fv' }, ac + ' criteria'),
+            ]),
+          ]),
+        ]);
+
+        function healthRow(label, segs) {
+          var total = segs.reduce(function (s, x) {
+            return s + x.value;
+          }, 0);
+          return h('div', { class: 'hrow' }, [
+            h('div', { class: 'hl' }, label),
+            h(
+              'div',
+              { class: 'hwrap' },
+              h(
+                'div',
+                { class: 'hbar' },
+                total
+                  ? segs
+                      .filter(function (s) {
+                        return s.value;
+                      })
+                      .map(function (s) {
+                        return h(
+                          'div',
+                          {
+                            class: 'hseg',
+                            style:
+                              'width:' +
+                              (100 * s.value) / total +
+                              '%;background:' +
+                              s.color,
+                            title: s.label + ': ' + s.value,
+                          },
+                          h('b', null, String(s.value)),
+                        );
+                      })
+                  : h('div', {
+                      class: 'hseg',
+                      style: 'width:100%;background:var(--chip-bg)',
+                      title: 'Nothing to show',
+                    }),
+              ),
+            ),
+          ]);
+        }
+        function byChange(items, key) {
+          return ['removed', 'modified', 'added', 'none'].map(function (k) {
+            return {
+              label: LABEL[k],
+              color: COLOR[k],
+              value: items.filter(function (i) {
+                return change(i[key]) === k;
+              }).length,
+            };
+          });
+        }
+        var comps = [];
+        layers.forEach(function (l) {
+          arr(l.components).forEach(function (c) {
+            comps.push(c);
+          });
+        });
+        var health = h('div', null, [
+          h('div', { class: 'health' }, [
+            healthRow('Architecture', byChange(comps, 'change')),
+            healthRow('Data flow', byChange(stages, 'impact')),
+            healthRow(
+              'Fields',
+              byChange(
+                fields.map(function (f) {
+                  return { c: f.change || 'added' };
+                }),
+                'c',
+              ),
+            ),
+            healthRow('Contract', byChange(contract, 'change')),
+            healthRow('Files', byChange(files, 'change')),
+            healthRow(
+              'Infra',
+              byChange(
+                infra.map(function (i) {
+                  return { c: i.change || 'modified' };
+                }),
+                'c',
+              ),
+            ),
+            healthRow(
+              'Risks',
+              ['high', 'medium', 'low'].map(function (k) {
+                return {
+                  label: LABEL[k],
+                  color: COLOR[k],
+                  value: risks.filter(function (r) {
+                    return sev(r) === k;
+                  }).length,
+                };
+              }),
+            ),
+            healthRow('Questions', [
+              { label: 'Blocking', color: 'var(--red)', value: blocking },
+              {
+                label: 'Non-blocking',
+                color: 'var(--green)',
+                value: questions.length - blocking,
+              },
+            ]),
+          ]),
+          h(
+            'div',
+            { class: 'legend' },
+            [
+              ['removed', 'Removed / high'],
+              ['modified', 'Modified / medium'],
+              ['added', 'Added / low'],
+              ['none', 'No change'],
+            ].map(function (x) {
+              return h('span', null, [
+                h('i', { style: 'background:' + COLOR[x[0]] }),
+                x[1],
+              ]);
+            }),
+          ),
+        ]);
+
+        app.appendChild(
+          h('div', { class: 'row r-4' }, [
+            panel('Architecture', h('div', null, [arch, archNote])),
+            panel('Files by Change', donutPanel),
+            panel('Size & Effort', size),
+            panel('Impact & Health', health),
+          ]),
+        );
+
+        // ---------- Business ----------
+        var b = data.business || {};
+        var bizBlocks = [];
+        if (txt(b.problem))
+          bizBlocks.push(
+            h('div', null, [
+              h('div', { class: 'k' }, 'Problem'),
+              h('div', null, b.problem),
+            ]),
+          );
+        if (txt(b.goal) || b.userStory) {
+          var goalBlock = [h('div', { class: 'k' }, 'Goal')];
+          if (txt(b.goal)) goalBlock.push(h('div', null, b.goal));
+          if (b.userStory) goalBlock.push(h('div', { class: 'story' }, b.userStory));
+          bizBlocks.push(h('div', null, goalBlock));
+        }
+        if (arr(b.before).length || arr(b.after).length)
+          bizBlocks.push(
+            h('div', null, [
+              h('div', { class: 'k' }, 'Before → After'),
+              h('div', { class: 'ba' }, [
+                h(
+                  'div',
+                  { class: 'b' },
+                  h(
+                    'ul',
+                    null,
+                    arr(b.before).map(function (x) {
+                      return h('li', null, x);
+                    }),
+                  ),
+                ),
+                h('div', { class: 'arr' }, '→'),
+                h(
+                  'div',
+                  { class: 'a' },
+                  h(
+                    'ul',
+                    null,
+                    arr(b.after).map(function (x) {
+                      return h('li', null, x);
+                    }),
+                  ),
+                ),
+              ]),
+            ]),
+          );
+        if (arr(b.acceptanceCriteria).length)
+          bizBlocks.push(
+            h('div', null, [
+              h('div', { class: 'k' }, 'Acceptance Criteria'),
+              h(
+                'ul',
+                { class: 'ac' },
+                arr(b.acceptanceCriteria).map(function (x) {
+                  return h('li', null, x);
+                }),
+              ),
+            ]),
+          );
+        app.appendChild(
+          h(
+            'div',
+            { class: 'row' },
+            panel('Business / Functional', h('div', { class: 'biz' }, bizBlocks)),
+          ),
+        );
+
+        // Evidence: decision outcomes, produced output and shared resources.
+        evRow([decisionPanel(), outputPanel()]);
+        evRow([blastPanel(), sharedPanel()]);
+
+        // ---------- Files table ----------
+        var maxLines = files.reduce(function (m, f) {
+          return Math.max(m, Number(f.lines) || 0);
+        }, 1);
+        var sortedFiles = files.slice().sort(function (x, y) {
+          return (Number(y.lines) || 0) - (Number(x.lines) || 0);
+        });
+        app.appendChild(
+          h(
+            'div',
+            { class: 'row' },
+            panel(
+              'Files Table',
+              files.length
+                ? h(
+                    'div',
+                    { class: 'tw' },
+                    h('table', { class: 'files-table' }, [
+                      h(
+                        'thead',
+                        null,
+                        h('tr', null, [
+                          h('th', null, 'Name'),
+                          h('th', null, 'Folder'),
+                          h('th', null, 'Change'),
+                          h('th', { class: 'num' }, 'Lines ↓'),
+                          h('th', null, 'Size'),
+                          h('th', null, 'Reason'),
+                        ]),
+                      ),
+                      h(
+                        'tbody',
+                        null,
+                        sortedFiles.map(function (f) {
+                          var p = String(f.path || ''),
+                            i = p.lastIndexOf('/'),
+                            c = change(f.change),
+                            lines = Number(f.lines) || 0;
+                          return h('tr', null, [
+                            h(
+                              'td',
+                              null,
+                              h(
+                                'span',
+                                { class: 'lnk', title: p },
+                                i >= 0 ? p.slice(i + 1) : p,
+                              ),
+                            ),
+                            h(
+                              'td',
+                              { class: 'mono muted' },
+                              i >= 0 ? p.slice(0, i) : '.',
+                            ),
+                            h('td', null, pill(c)),
+                            h('td', { class: 'num' }, fmt(lines)),
+                            h(
+                              'td',
+                              null,
+                              h(
+                                'div',
+                                { class: 'prog' },
+                                h('i', {
+                                  style:
+                                    'width:' +
+                                    Math.max(3, (100 * lines) / maxLines) +
+                                    '%;background:' +
+                                    (c === 'none'
+                                      ? 'var(--grey)'
+                                      : c === 'added'
+                                        ? '#81c784'
+                                        : c === 'removed'
+                                          ? '#e57373'
+                                          : 'var(--blue)'),
+                                }),
+                              ),
+                            ),
+                            h('td', null, f.reason || ''),
+                          ]);
+                        }),
+                      ),
+                    ]),
+                  )
+                : empty(),
+            ),
+          ),
+        );
+
+        // ---------- Data flow ----------
+        var flowBody =
+          stages.length || fields.length
+            ? h('div', null, [
+                stages.length
+                  ? h(
+                      'div',
+                      { class: 'pipe' },
+                      stages.map(function (s, i) {
+                        return h(
+                          'div',
+                          {
+                            class: 'stage ' + change(s.impact),
+                            title: LABEL[change(s.impact)],
+                          },
+                          [
+                            h('div', { class: 'sn' }, i + 1 + '. ' + s.name),
+                            s.description
+                              ? h('div', { class: 'sd' }, s.description)
+                              : null,
+                          ],
+                        );
+                      }),
+                    )
+                  : null,
+                fields.length
+                  ? h(
+                      'div',
+                      { class: 'tw', style: 'margin-top:10px' },
+                      h('table', { class: 'fields-table' }, [
+                        h(
+                          'thead',
+                          null,
+                          h(
+                            'tr',
+                            null,
+                            [
+                              'Field',
+                              'Source',
+                              'Target',
+                              'Transformation',
+                              'Change',
+                            ].map(function (t) {
+                              return h('th', null, t);
+                            }),
+                          ),
+                        ),
+                        h(
+                          'tbody',
+                          null,
+                          fields.map(function (f) {
+                            return h('tr', null, [
+                              h(
+                                'td',
+                                null,
+                                h('span', { class: 'lnk' }, f.name),
+                              ),
+                              h('td', { class: 'mono' }, f.from || '—'),
+                              h('td', { class: 'mono' }, f.to || '—'),
+                              h('td', null, f.transform || '—'),
+                              h('td', null, pill(change(f.change || 'added'))),
+                            ]);
+                          }),
+                        ),
+                      ]),
+                    )
+                  : null,
+                data.dataFlow.notes
+                  ? h('div', { class: 'note' }, data.dataFlow.notes)
+                  : null,
+                h(
+                  'div',
+                  { class: 'legend' },
+                  ['added', 'modified', 'removed', 'none'].map(function (k) {
+                    return h('span', null, [
+                      h('i', { style: 'background:' + COLOR[k] }),
+                      LABEL[k],
+                    ]);
+                  }),
+                ),
+              ])
+            : empty(data.dataFlow && data.dataFlow.notes);
+        app.appendChild(
+          h('div', { class: 'row' }, panel('Data Flow', flowBody)),
+        );
+
+        // Evidence: field lifecycle, call sequence, environments.
+        evRow([fieldTracePanel()]);
+        evRow([sequencePanel(), environmentsPanel()], true);
+
+        // ---------- Gantt | Risks ----------
+        var gantt;
+        if (tasks.length) {
+        var taskList = h(
+          'div',
+          { class: 'tlist' },
+          tasks.map(function (t) {
+            var cells = [
+              h('span', { class: 'mono', style: 'font-weight:700' }, t.id),
+              h('span', null, t.title),
+            ];
+            if (t.ref) cells.push(pill('info', String(t.ref)));
+            if (t.url && /^https:\/\//.test(String(t.url)))
+              cells.push(
+                h(
+                  'a',
+                  { href: String(t.url), target: '_blank', rel: 'noopener' },
+                  'Open ↗',
+                ),
+              );
+            return h('div', { class: 'trow' }, cells);
+          }),
+        );
+          var rows = [];
+          var ticks = Math.min(span, 12),
+            step = Math.ceil(span / ticks) || 1;
+          tasks.forEach(function (t, i) {
+            var e = num(t.effort, 1);
+            rows.push(
+              h('div', { class: 'gname' }, [
+                h('b', null, t.id),
+                t.title,
+                t.specs
+                  ? h(
+                      'div',
+                      { class: 'muted', style: 'font-size: 11px' },
+                      arr(t.specs).join(', '),
+                    )
+                  : null,
+              ]),
+            );
+            var track = h('div', { class: 'gtrack' });
+            for (var g = step; g < span; g += step)
+              track.appendChild(
+                h('div', {
+                  class: 'ggrid',
+                  style: 'left:' + (100 * g) / span + '%',
+                }),
+              );
+            track.appendChild(
+              h(
+                'div',
+                {
+                  class: 'gbar',
+                  style:
+                    'left:' +
+                    (100 * start[t.id]) / span +
+                    '%;width:' +
+                    (100 * e) / span +
+                    '%;background:' +
+                    SERIES[i % SERIES.length],
+                  title: t.id + ': ' + e + ' ' + unit,
+                },
+                e + ' ' + unit,
+              ),
+            );
+            rows.push(track);
+          });
+          var axis = h('div', { class: 'gaxis' });
+          for (var x = 0; x <= span; x += step)
+            axis.appendChild(
+              h('span', { style: 'left:' + (100 * x) / span + '%' }, x + unit),
+            );
+          rows.push(h('div', null, ''), axis);
+          gantt = h('div', null, [
+            taskList,
+            h('div', { class: 'gantt' }, rows),
+            h(
+              'div',
+              { class: 'legend' },
+              tasks.map(function (t, i) {
+                return h('span', null, [
+                  h('i', { style: 'background:' + SERIES[i % SERIES.length] }),
+                  t.id,
+                ]);
+              }),
+            ),
+          ]);
+        } else gantt = empty();
+
+        var riskBody;
+        if (risks.length) {
+          var groups = {},
+            order = [];
+          risks.forEach(function (r) {
+            var k = r.category || LABEL[sev(r)];
+            if (!groups[k]) {
+              groups[k] = [];
+              order.push(k);
+            }
+            groups[k].push(r);
+          });
+          var maxG = order.reduce(function (m, k) {
+            return Math.max(m, groups[k].length);
+          }, 1);
+          riskBody = h('div', null, [
+            h(
+              'div',
+              { class: 'vbars' },
+              order.map(function (k, i) {
+                return h(
+                  'div',
+                  {
+                    class: 'vb',
+                    title: groups[k]
+                      .map(function (r) {
+                        return r.title;
+                      })
+                      .join('\n'),
+                  },
+                  [
+                    h('b', null, String(groups[k].length)),
+                    h('i', {
+                      style:
+                        'height:' +
+                        ((100 * groups[k].length) / maxG) * 0.85 +
+                        '%;background:' +
+                        SERIES[i % SERIES.length],
+                    }),
+                  ],
+                );
+              }),
+            ),
+            h(
+              'div',
+              { class: 'vlabels' },
+              order.map(function (k) {
+                return h('span', null, k);
+              }),
+            ),
+            h(
+              'div',
+              { class: 'rlist' },
+              risks.map(function (r, i) {
+                return h('div', null, [
+                  pill(sev(r), r.id || 'R' + (i + 1)),
+                  ' ',
+                  h('b', null, r.title),
+                  r.mitigation
+                    ? h(
+                        'div',
+                        { class: 'muted', style: 'padding-left:4px' },
+                        'Mitigation: ' + r.mitigation,
+                      )
+                    : null,
+                ]);
+              }),
+            ),
+            realText(data.risks.rollback)
+              ? h('div', { class: 'rollback' }, [
+                  h('b', null, 'Rollback: '),
+                  data.risks.rollback,
+                ])
+              : null,
+          ]);
+        } else
+          riskBody = h('div', null, [
+            empty('no notable risks'),
+            realText(data.risks && data.risks.rollback)
+              ? h('div', { class: 'rollback' }, [
+                  h('b', null, 'Rollback: '),
+                  data.risks.rollback,
+                ])
+              : null,
+          ]);
+        app.appendChild(
+          h('div', { class: 'row r-gantt' }, [
+            panel('Plan & Tasks', gantt),
+            panel('Risks by Category', riskBody),
+          ]),
+        );
+
+        // ---------- Contract | Infra | Questions ----------
+        var contractBody = contract.length
+          ? h(
+              'div',
+              null,
+              contract.map(function (c) {
+                return h('div', { class: 'item' }, [
+                  h('div', { class: 'ih' }, [
+                    h('span', { class: 'tag' }, c.kind || 'change'),
+                    h('span', { class: 'nm mono' }, c.name),
+                    pill(change(c.change)),
+                    c.breaking
+                      ? h('span', { class: 'tag brk' }, 'BREAKING')
+                      : null,
+                  ]),
+                  c.description
+                    ? h('div', { class: 'muted' }, c.description)
+                    : null,
+                  c.before || c.after
+                    ? h('div', { class: 'diff' }, [
+                        h('pre', { class: 'o' }, c.before || '(none)'),
+                        h('pre', { class: 'n' }, c.after || '(none)'),
+                      ])
+                    : null,
+                ]);
+              }),
+            )
+          : empty(data.contract && data.contract.notes);
+        var ICONS = {
+          cdk: '•',
+          aws: '•',
+          config: '•',
+          pipeline: '•',
+          observability: '•',
+          security: '•',
+          docker: '•',
+        };
+        var infraBody = infra.length
+          ? h(
+              'div',
+              null,
+              infra.map(function (i) {
+                return h('div', { class: 'item' }, [
+                  h(
+                    'div',
+                    { class: 'ih' },
+                    [
+                      h(
+                        'span',
+                        null,
+                        ICONS[String(i.area || '').toLowerCase()] || '•',
+                      ),
+                      h('span', { class: 'nm' }, i.area || 'Infra'),
+                      pill(change(i.change || 'modified')),
+                      arr(i.environments).map(function (e) {
+                        return h('span', { class: 'tag' }, e);
+                      }),
+                    ].reduce(function (a, x) {
+                      return a.concat(x);
+                    }, []),
+                  ),
+                  i.description ? h('div', null, i.description) : null,
+                  i.impact ? h('div', { class: 'muted' }, i.impact) : null,
+                ]);
+              }),
+            )
+          : empty(data.infra && data.infra.notes);
+        var qBody = questions.length
+          ? h(
+              'div',
+              null,
+              questions.map(function (q, i) {
+                return h('div', { class: 'item' }, [
+                  h('div', { class: 'ih' }, [
+                    h('span', { class: 'nm' }, 'Q' + (i + 1) + '.'),
+                    q.blocking ? pill('high', 'Blocking') : pill('low', 'Open'),
+                    q.owner ? h('span', { class: 'tag' }, q.owner) : null,
+                  ]),
+                  h('div', null, q.question),
+                  q.proposal
+                    ? h('div', { class: 'muted' }, 'Proposal: ' + q.proposal)
+                    : null,
+                ]);
+              }),
+            )
+          : empty('nothing left to decide');
+        app.appendChild(
+          h('div', { class: 'row r-3' }, [
+            panel('API Contract', contractBody),
+            panel('Infra / Ops', infraBody),
+            panel('Open Questions', qBody),
+          ]),
+        );
+
+        evRow([verificationPanel()]);
+        
+        app.appendChild(
+          h(
+            'footer',
+            null,
+            'Generated by the change-proposal skill' +
+              (meta.date ? ' · ' + meta.date : '') +
+              (arr(meta.tags).length ? ' · #' + arr(meta.tags).join(' #') : ''),
+          ),
+        );
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,352 @@
+{
+  "meta": {
+    "title": "Remove OP_ERBSTRM from the source message contract",
+    "workItem": "420855",
+    "taskType": "schema",
+    "status": "Implemented — commit 8709c186 (PR 88483)",
+    "complexity": "S",
+    "author": "Example (work item 420855)",
+    "date": "2026-08-12",
+    "summary": "OP_ERBSTRM (deductible amount storm damage) exists in neither Package B nor Package A. Remove it from the shared source-message contract, generated output, Package A Building validator and error codes, error message registry, active Package A fixtures and XML baselines.",
+    "tags": [
+      "contract",
+      "contract-schema",
+      "package_a_building",
+      "validation"
+    ]
+  },
+  "business": {
+    "problem": "The contract declares OP_ERBSTRM and the Package A Building validator requires it, but the field exists in neither Package B nor Package A, so valid messages can be rejected with OP_ERBSTRM_REQUIRED_PACKAGE_A_BUILDING.",
+    "goal": "The contract and validators only describe fields that exist in the source packages.",
+    "userStory": "As a Package A sender, I want my Building messages accepted without a field that does not exist, so that documents are produced.",
+    "before": [
+      "OP_ERBSTRM?: float64 in source-message.model.ts",
+      "PACKAGE_A_BUILDING requires OP_ERBSTRM (400 OP_ERBSTRM_REQUIRED_PACKAGE_A_BUILDING)"
+    ],
+    "after": [
+      "OP_ERBSTRM is gone from Contract schema, generated Zod/OpenAPI, validator, error registry, fixtures and baselines"
+    ],
+    "acceptanceCriteria": [
+      "OP_ERBSTRM no longer appears in the Contract schema model or generated contract",
+      "PACKAGE_A_BUILDING no longer requires OP_ERBSTRM",
+      "Active Package A fixtures and baselines no longer carry OP_ERBSTRM"
+    ]
+  },
+  "architecture": {
+    "layers": [
+      {
+        "name": "Contract",
+        "impact": "removed",
+        "components": [
+          {
+            "name": "source-message.model.ts (OP model)",
+            "change": "removed",
+            "note": "OP_ERBSTRM?: float64"
+          },
+          {
+            "name": "zod.v1.ts / openapi.v1.yaml",
+            "change": "removed",
+            "note": "Regenerated"
+          },
+          {
+            "name": "package-a-building.validator.ts",
+            "change": "modified",
+            "note": "requiredField OP_ERBSTRM + error code removed"
+          }
+        ]
+      },
+      {
+        "name": "Controller",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Application",
+        "impact": "modified",
+        "components": [
+          {
+            "name": "validation-errors.ts",
+            "change": "modified",
+            "note": "OP_ERBSTRM_REQUIRED_PACKAGE_A_BUILDING message removed"
+          }
+        ]
+      },
+      {
+        "name": "Domain",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Infrastructure",
+        "impact": "none",
+        "components": []
+      }
+    ],
+    "notes": "Contract-first: edit the contract source and rebuild; never hand-edit generated output."
+  },
+  "dataFlow": {
+    "stages": [
+      {
+        "name": "source message request",
+        "impact": "removed",
+        "description": "OP_ERBSTRM no longer part of the contract"
+      },
+      {
+        "name": "Zod validation",
+        "impact": "modified",
+        "description": "Generated schema without the field"
+      },
+      {
+        "name": "Product validation",
+        "impact": "modified",
+        "description": "PACKAGE_A_BUILDING rule removed"
+      },
+      {
+        "name": "output XML",
+        "impact": "modified",
+        "description": "Baselines no longer carry the value"
+      }
+    ],
+    "fields": [
+      {
+        "name": "OP_ERBSTRM",
+        "from": "source message OP block",
+        "to": "—",
+        "transform": "Removed",
+        "change": "removed"
+      }
+    ]
+  },
+  "contract": {
+    "changes": [
+      {
+        "kind": "field",
+        "name": "OP.OP_ERBSTRM",
+        "change": "removed",
+        "breaking": false,
+        "description": "Optional field that no source package sends.",
+        "before": "OP_ERBSTRM?: float64; // deductible amount storm damage — mandatory for PACKAGE_A_BUILDING",
+        "after": "(removed)"
+      }
+    ],
+    "notes": "The contract build reformats ~3000 lines of generated/contract-zod.ts; keep only the field's hunk."
+  },
+  "files": [
+    {
+      "path": "contract/src/tsp/components/source-message.model.ts",
+      "change": "modified",
+      "lines": 1,
+      "reason": "Remove the field"
+    },
+    {
+      "path": "contract/generated/contract-zod.ts",
+      "change": "modified",
+      "lines": 1,
+      "reason": "Regenerated (field hunk only)"
+    },
+    {
+      "path": "contract/generated/openapi.v1.yaml",
+      "change": "modified",
+      "lines": 3,
+      "reason": "Regenerated"
+    },
+    {
+      "path": "contract/src/validation/products/package-a-building.validator.ts",
+      "change": "modified",
+      "lines": 11,
+      "reason": "Drop requiredField and error code"
+    },
+    {
+      "path": "contract/src/validation/products/package-a-building.validator.spec.ts",
+      "change": "modified",
+      "lines": 1,
+      "reason": "Fixture without the field"
+    },
+    {
+      "path": "src/components/message/utils/error-handlers/validation-errors.ts",
+      "change": "modified",
+      "lines": 4,
+      "reason": "Remove message"
+    },
+    {
+      "path": "tests/unit/message-validation.service.spec.ts",
+      "change": "modified",
+      "lines": 1,
+      "reason": "Fixture without the field"
+    },
+    {
+      "path": "tests/api/messages/package-a/new/digital/all_products.json",
+      "change": "modified",
+      "lines": 3,
+      "reason": "Active fixture"
+    },
+    {
+      "path": "tests/api/messages/package-a/new/customer-part/all_products.json",
+      "change": "modified",
+      "lines": 3,
+      "reason": "Active fixture"
+    },
+    {
+      "path": "tests/api/messages/package-a/offer/intermediary-part/all_products.json",
+      "change": "modified",
+      "lines": 3,
+      "reason": "Active fixture"
+    },
+    {
+      "path": "tests/api/messages/package-a/indication/intermediary-part/all_products.json",
+      "change": "modified",
+      "lines": 3,
+      "reason": "Active fixture"
+    },
+    {
+      "path": "tests/api/baseline/package-a/new/digital/all_products.xml",
+      "change": "modified",
+      "lines": 2,
+      "reason": "Baseline"
+    },
+    {
+      "path": "tests/api/baseline/package-a/new/customer-part/all_products.xml",
+      "change": "modified",
+      "lines": 2,
+      "reason": "Baseline"
+    },
+    {
+      "path": "tests/api/baseline/package-a/offer/intermediary-part/all_products.xml",
+      "change": "modified",
+      "lines": 2,
+      "reason": "Baseline"
+    },
+    {
+      "path": "tests/api/baseline/package-a/indication/intermediary-part/all_products.xml",
+      "change": "modified",
+      "lines": 2,
+      "reason": "Baseline"
+    }
+  ],
+  "risks": {
+    "items": [
+      {
+        "title": "Unrelated zod.v1.ts reformatting lands in the PR",
+        "category": "Review noise",
+        "likelihood": 3,
+        "impact": 1,
+        "mitigation": "Keep only the field's hunk of the regenerated file"
+      },
+      {
+        "title": "A sender still sends OP_ERBSTRM",
+        "category": "Regression",
+        "likelihood": 1,
+        "impact": 2,
+        "mitigation": "Field exists in neither Package B nor Package A"
+      }
+    ],
+    "rollback": "Revert the commit and rebuild the contract."
+  },
+  "infra": {
+    "items": [],
+    "notes": "No AWS, CDK, pipeline or configuration change."
+  },
+  "plan": {
+    "unit": "h",
+    "tasks": [
+      {
+        "id": "T1",
+        "title": "Remove from Contract schema and rebuild the contract (field hunk only)",
+        "specs": [
+          "S1"
+        ],
+        "effort": 1,
+        "dependsOn": []
+      },
+      {
+        "id": "T2",
+        "title": "Remove validator rule, error code and message",
+        "specs": [
+          "S2"
+        ],
+        "effort": 1,
+        "dependsOn": [
+          "T1"
+        ]
+      },
+      {
+        "id": "T3",
+        "title": "Clean fixtures and baselines",
+        "specs": [
+          "S3"
+        ],
+        "effort": 1,
+        "dependsOn": [
+          "T2"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "items": []
+  },
+  "evidence": {
+    "fieldTrace": {
+      "layers": [
+        "Source data",
+        "Contract schema",
+        "Zod generated",
+        "Validator",
+        "Error message",
+        "Extract/enrich",
+        "XML",
+        "Fixtures"
+      ],
+      "fields": [
+        {
+          "name": "OP_ERBSTRM",
+          "note": "Deductible amount storm damage",
+          "cells": {
+            "Contract schema": "removed",
+            "Zod generated": "removed",
+            "Validator": "removed",
+            "Error message": "removed",
+            "Extract/enrich": "na",
+            "XML": "removed",
+            "Fixtures": "removed",
+            "Source data": "na"
+          }
+        }
+      ],
+      "generatedNote": "The contract build reformats ~3000 lines of generated/contract-zod.ts. Keep only the OP_ERBSTRM hunk; discard the rest of the regenerated diff."
+    },
+    "blastRadius": {
+      "processes": [
+        "NEW digital",
+        "NEW customer-part",
+        "OFFER intermediary-part",
+        "INDICATION intermediary-part"
+      ],
+      "products": [
+        "Package A (all_products fixtures)"
+      ],
+      "cells": [
+        {
+          "product": "Package A (all_products fixtures)",
+          "process": "NEW digital",
+          "state": "tested"
+        },
+        {
+          "product": "Package A (all_products fixtures)",
+          "process": "NEW customer-part",
+          "state": "tested"
+        },
+        {
+          "product": "Package A (all_products fixtures)",
+          "process": "OFFER intermediary-part",
+          "state": "tested"
+        },
+        {
+          "product": "Package A (all_products fixtures)",
+          "process": "INDICATION intermediary-part",
+          "state": "tested"
+        }
+      ]
+    }
+  }
+}

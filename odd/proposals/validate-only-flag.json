@@ -1,0 +1,334 @@
+{
+  "meta": {
+    "title": "Add --validate-only flag to render-proposal.mjs",
+    "taskType": "feature",
+    "status": "Proposed",
+    "complexity": "S",
+    "author": "Pilot run (change-proposal skill)",
+    "date": "2026-12-15",
+    "summary": "Add a --validate-only flag that validates the proposal JSON and prints ok or the exact validation errors, exiting 0/1 with no HTML render and no browser open.",
+    "tags": [
+      "cli",
+      "validation",
+      "render-proposal"
+    ]
+  },
+  "business": {
+    "problem": "render-proposal.mjs always renders HTML (and opens a browser unless --no-open is passed), so there is no cheap validate-only path for CI or pre-flight checks; today the only way to validate is a full render.",
+    "goal": "A validate-only mode reuses the existing validator: print ok and exit 0 for a valid proposal, print the exact validation errors and exit 1 for an invalid one, writing no HTML and opening no browser.",
+    "userStory": "As a maintainer, I want to validate proposal JSON in CI without rendering HTML or opening a browser, so invalid proposals fail fast with the exact field path.",
+    "before": [
+      "Validation requires a full render (HTML written, browser opened unless --no-open)"
+    ],
+    "after": [
+      "--validate-only prints ok / validation errors and exits 0/1 with no HTML and no browser"
+    ],
+    "acceptanceCriteria": [
+      "With --validate-only, a valid proposal prints ok and exits 0",
+      "With --validate-only, an invalid proposal prints the exact validation error (same message as today) and exits 1",
+      "With --validate-only, no HTML file is written and no browser is opened, even without --no-open",
+      "Without the flag, behavior is unchanged (existing 30 tests pass)"
+    ]
+  },
+  "architecture": {
+    "layers": [
+      {
+        "name": "Contract",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Controller",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Application",
+        "impact": "modified",
+        "components": [
+          {
+            "name": "render-proposal.mjs (CLI entry)",
+            "change": "modified",
+            "note": "parseArgs gains --validate-only; main flow exits right after validate() when set"
+          }
+        ]
+      },
+      {
+        "name": "Domain",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Infrastructure",
+        "impact": "none",
+        "components": []
+      }
+    ],
+    "notes": "Change is confined to the CLI script: parseArgs plus an early exit right after validate(data); validator rules, template and renderer are untouched."
+  },
+  "dataFlow": {
+    "stages": [
+      {
+        "name": "CLI args",
+        "description": "--validate-only parsed alongside --no-open / --out",
+        "impact": "modified"
+      },
+      {
+        "name": "Read JSON",
+        "description": "Unchanged",
+        "impact": "none"
+      },
+      {
+        "name": "Validate",
+        "description": "Existing validate() including evidence and graph rules",
+        "impact": "none"
+      },
+      {
+        "name": "Exit (new)",
+        "description": "Print ok or errors, exit 0/1, no render",
+        "impact": "added"
+      },
+      {
+        "name": "Render + write HTML",
+        "description": "Skipped in validate-only mode",
+        "impact": "modified"
+      },
+      {
+        "name": "Open browser",
+        "description": "Skipped in validate-only mode",
+        "impact": "modified"
+      }
+    ],
+    "fields": [
+      {
+        "name": "--validate-only",
+        "from": "CLI argv",
+        "to": "args.validateOnly",
+        "change": "added",
+        "transform": "Boolean flag, default false"
+      },
+      {
+        "name": "exit code",
+        "from": "validate() result",
+        "to": "process exit",
+        "change": "modified",
+        "transform": "0 when valid; 1 via the existing fail() path when invalid"
+      }
+    ]
+  },
+  "contract": {
+    "changes": [
+      {
+        "name": "--validate-only (CLI flag)",
+        "kind": "cli",
+        "change": "added",
+        "breaking": false,
+        "before": "(absent)",
+        "after": "Validate-only mode: print ok or the exact errors, exit 0/1, no HTML written, no browser opened",
+        "description": "New optional flag on render-proposal.mjs; the existing exit-code contract (0 ok / 1 validation failure via fail()) is preserved."
+      }
+    ],
+    "notes": "Usage line in the script header and in parseArgs gain [--validate-only]. No proposal JSON schema change."
+  },
+  "files": [
+    {
+      "path": "skills/change-proposal/scripts/render-proposal.mjs",
+      "change": "modified",
+      "lines": 12,
+      "reason": "Parse --validate-only; exit after validate() printing ok/errors with codes 0/1, before template read and render"
+    },
+    {
+      "path": "skills/change-proposal/scripts/render-proposal.test.mjs",
+      "change": "modified",
+      "lines": 40,
+      "reason": "Tests: valid+flag exits 0 printing ok with no HTML; invalid+flag exits 1 with exact stderr and no HTML; flag without --no-open still opens no browser"
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "CliEntry",
+        "label": "CLI entry (parseArgs + main)",
+        "module": "scripts",
+        "layer": "Application",
+        "change": "modified",
+        "note": "Owns flag parsing and the validate-only early exit"
+      },
+      {
+        "id": "Validator",
+        "label": "validate() + validateEvidence()",
+        "module": "scripts",
+        "layer": "Application",
+        "change": "none",
+        "note": "Existing rules reused unchanged; fail() exits 1 with the exact path"
+      },
+      {
+        "id": "HtmlRenderer",
+        "label": "Template render + HTML write",
+        "module": "scripts",
+        "layer": "Infrastructure",
+        "change": "modified",
+        "note": "Skipped when --validate-only is set"
+      },
+      {
+        "id": "BrowserOpen",
+        "label": "openInBrowser()",
+        "module": "scripts",
+        "layer": "Infrastructure",
+        "change": "modified",
+        "note": "Never reached in validate-only mode"
+      }
+    ],
+    "edges": [
+      {
+        "from": "CliEntry",
+        "to": "Validator",
+        "change": "modified",
+        "label": "validate(data)"
+      },
+      {
+        "from": "Validator",
+        "to": "HtmlRenderer",
+        "change": "modified",
+        "label": "skipped with --validate-only"
+      },
+      {
+        "from": "CliEntry",
+        "to": "BrowserOpen",
+        "change": "modified",
+        "label": "skipped with --validate-only"
+      }
+    ]
+  },
+  "infra": {
+    "items": [],
+    "notes": "No AWS, CDK, pipeline or configuration change in this repo; the flag enables future CI use of the validator without a browser."
+  },
+  "evidence": {
+    "traceability": [
+      {
+        "spec": "S1",
+        "text": "Valid proposal: prints ok, exits 0, writes no HTML, opens no browser",
+        "code": "missing",
+        "test": "missing",
+        "snapshot": "na",
+        "docs": "na",
+        "proof": {
+          "code": [
+            "scripts/render-proposal.mjs parseArgs() has no --validate-only flag (observed)"
+          ],
+          "test": [
+            "scripts/render-proposal.test.mjs (no validate-only cases yet)"
+          ]
+        }
+      },
+      {
+        "spec": "S2",
+        "text": "Invalid proposal: prints the exact validation error, exits 1, writes no HTML",
+        "code": "missing",
+        "test": "missing",
+        "snapshot": "na",
+        "docs": "na",
+        "proof": {
+          "code": [
+            "scripts/render-proposal.mjs fail() writes 'render-proposal: <path> ...' to stderr and exits 1 (observed)"
+          ],
+          "test": [
+            "scripts/render-proposal.test.mjs assertFails pattern (status 1 + stderr match)"
+          ]
+        }
+      }
+    ],
+    "verification": {
+      "commit": "(not committed yet)",
+      "checks": [
+        {
+          "name": "node --test skills/change-proposal/scripts/render-proposal.test.mjs (baseline)",
+          "status": "pass",
+          "detail": "Observed during proposal exploration before any implementation: 30 pass / 0 fail"
+        }
+      ]
+    }
+  },
+  "plan": {
+    "unit": "h",
+    "tasks": [
+      {
+        "id": "T1",
+        "specs": [
+          "S1",
+          "S2"
+        ],
+        "title": "Add --validate-only to parseArgs and exit right after validate() in render-proposal.mjs",
+        "effort": 2,
+        "dependsOn": []
+      },
+      {
+        "id": "T2",
+        "specs": [
+          "S1",
+          "S2"
+        ],
+        "title": "Add tests: valid+flag exits 0 printing ok with no HTML; invalid+flag exits 1 with exact stderr and no HTML",
+        "effort": 2,
+        "dependsOn": [
+          "T1"
+        ]
+      },
+      {
+        "id": "T3",
+        "specs": [
+          "S1",
+          "S2"
+        ],
+        "title": "Run node --test (expect 32 pass) and smoke-render the base example without the flag to confirm unchanged behavior",
+        "effort": 1,
+        "dependsOn": [
+          "T2"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "items": [
+      {
+        "question": "Should --validate-only combined with --out be an error, or does the flag win and --out get ignored (no file written)?",
+        "owner": "Maintainer",
+        "blocking": true,
+        "proposal": "Flag wins: validate, print, exit; --out is ignored and the precedence is documented in the usage text"
+      },
+      {
+        "question": "Exact success output: 'ok' alone, or a fuller line such as 'ok: <file> is valid'?",
+        "owner": "Maintainer",
+        "blocking": false,
+        "proposal": "Print exactly 'ok' so CI output stays trivially greppable"
+      }
+    ]
+  },
+  "risks": {
+    "items": [
+      {
+        "title": "Early exit placed after template read/render, so --validate-only still writes HTML",
+        "likelihood": 1,
+        "impact": 3,
+        "category": "Regression",
+        "mitigation": "Exit immediately after validate(data), before the template read; T2 asserts no output file exists after a flagged run"
+      },
+      {
+        "title": "Errors printed to stdout instead of stderr, breaking existing CI capture",
+        "likelihood": 1,
+        "impact": 2,
+        "category": "Contract",
+        "mitigation": "Reuse fail() unchanged (stderr + exit 1); T2 asserts the exact stderr message"
+      },
+      {
+        "title": "Flag combined with --out silently writes a file, surprising CI users",
+        "likelihood": 2,
+        "impact": 1,
+        "category": "Usability",
+        "mitigation": "Resolve in blocking question Q1 before implementation; usage text documents the precedence"
+      }
+    ],
+    "rollback": "Revert the flag commit; the renderer returns to always-render behavior and no data or schema depends on the flag."
+  }
+}

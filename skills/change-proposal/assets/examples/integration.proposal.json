@@ -1,0 +1,473 @@
+{
+  "meta": {
+    "title": "Route RENEWAL via BatchPublishingService and set PriorityLevel per process",
+    "taskType": "integration",
+    "status": "Implemented — commit 96cd1732 (PR 109622)",
+    "complexity": "M",
+    "author": "Example (RENEWAL via BatchPublishingService)",
+    "date": "2026-11-20",
+    "summary": "CreateMessageUseCase routes RENEWAL (Package B and Package A) and MIGRATION (Package B only) through BatchPublishingService (OAuth2 client_credentials, SOAP envelope) and returns ACCEPTED with a documentTrackerId. BatchRequest is removed; OutputClientService.generateDocument always uses NearTimeRequest.",
+    "tags": [
+      "output-renderer",
+      "batch-publishing",
+      "renewal",
+      "priority-level"
+    ]
+  },
+  "business": {
+    "problem": "Package A RENEWAL still went to OutputRenderer directly, and the OutputRenderer client kept a BatchRequest path next to NearTimeRequest.",
+    "goal": "All batch publishing (RENEWAL on both packages, MIGRATION on Package B) uses BatchPublishingService; OutputRenderer is only called near-time; PriorityLevel follows the agreed table.",
+    "userStory": "As the output team, I want every renewal published through the batch publishing service, so that renewals follow one asynchronous, trackable route.",
+    "before": [
+      "BatchPublishingService only for Package B RENEWAL / MIGRATION",
+      "OutputClientService.generateDocument(base64Xml, serviceName) with BatchRequest option"
+    ],
+    "after": [
+      "BatchPublishingService for RENEWAL (Package B + Package A) and MIGRATION (Package B) → ACCEPTED + documentTrackerId",
+      "generateDocument(base64Xml) always uses NearTimeRequest",
+      "PriorityLevel (header-builder.service.ts): Low for batch processes (RENEWAL, MIGRATION); Highest for Package A OFFER and INDICATION; High for everything else"
+    ],
+    "acceptanceCriteria": [
+      "Package A RENEWAL returns ACCEPTED with a documentTrackerId",
+      "MIGRATION is routed via BatchPublishingService only for Package B",
+      "No code path calls OutputRenderer with BatchRequest",
+      "PriorityLevel matches the table for every process"
+    ]
+  },
+  "architecture": {
+    "layers": [
+      {
+        "name": "Contract",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Controller",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Application",
+        "impact": "modified",
+        "components": [
+          {
+            "name": "CreateMessageUseCase",
+            "change": "modified",
+            "note": "isRenewal || (isMigration && isPackageB)"
+          },
+          {
+            "name": "OutputProcessService",
+            "change": "modified",
+            "note": "Batch branch removed"
+          },
+          {
+            "name": "HeaderBuilderService",
+            "change": "modified",
+            "note": "PriorityLevel table"
+          },
+          {
+            "name": "BatchPublishingClientService",
+            "change": "none",
+            "note": "OAuth2 + SOAP envelope"
+          }
+        ]
+      },
+      {
+        "name": "Domain",
+        "impact": "none",
+        "components": []
+      },
+      {
+        "name": "Infrastructure",
+        "impact": "modified",
+        "components": [
+          {
+            "name": "OutputClientService",
+            "change": "modified",
+            "note": "BatchRequest removed"
+          }
+        ]
+      }
+    ],
+    "notes": "Fire-and-forget SOAP integration; see the batch-publishing notes."
+  },
+  "dataFlow": {
+    "stages": [
+      {
+        "name": "source message request",
+        "impact": "none",
+        "description": "Unchanged"
+      },
+      {
+        "name": "Routing",
+        "impact": "modified",
+        "description": "RENEWAL (any package) or MIGRATION (Package B) → BatchPublishingService"
+      },
+      {
+        "name": "output XML header",
+        "impact": "modified",
+        "description": "PriorityLevel per process"
+      },
+      {
+        "name": "Transport",
+        "impact": "modified",
+        "description": "SOAP (batch) or NearTimeRequest (everything else)"
+      },
+      {
+        "name": "Response",
+        "impact": "modified",
+        "description": "ACCEPTED + documentTrackerId for SOAP routes"
+      }
+    ],
+    "fields": [
+      {
+        "name": "PriorityLevel",
+        "from": "Package + TransmissionReason",
+        "to": "output header PriorityLevel",
+        "transform": "High default; Low for RENEWAL/MIGRATION; Highest for Package A OFFER/INDICATION",
+        "change": "modified"
+      }
+    ]
+  },
+  "contract": {
+    "changes": [],
+    "notes": "No Contract schema change; the ACCEPTED response already exists."
+  },
+  "files": [
+    {
+      "path": "src/components/message/use-cases/create-message.use-case.ts",
+      "change": "modified",
+      "lines": 8,
+      "reason": "Route Package A RENEWAL via SOAP"
+    },
+    {
+      "path": "src/components/message/application/services/output-renderer-process.service.ts",
+      "change": "modified",
+      "lines": 26,
+      "reason": "Remove batch branch"
+    },
+    {
+      "path": "src/components/message/application/services/output-xml/header-builder.service.ts",
+      "change": "modified",
+      "lines": 101,
+      "reason": "PriorityLevel table"
+    },
+    {
+      "path": "src/components/message/infrastructure/external/output-renderer-client.service.ts",
+      "change": "modified",
+      "lines": 11,
+      "reason": "Always NearTimeRequest"
+    },
+    {
+      "path": "src/components/message/types/message-state.type.ts",
+      "change": "modified",
+      "lines": 10,
+      "reason": "Drop batch state"
+    },
+    {
+      "path": "tests/unit/create-message.use-case.spec.ts",
+      "change": "modified",
+      "lines": 12,
+      "reason": "Routing tests"
+    },
+    {
+      "path": "tests/unit/header-builder-process-code.spec.ts",
+      "change": "modified",
+      "lines": 81,
+      "reason": "PriorityLevel tests"
+    },
+    {
+      "path": "tests/unit/output-renderer-process.service.spec.ts",
+      "change": "modified",
+      "lines": 21,
+      "reason": "Batch branch removed"
+    },
+    {
+      "path": "docs/batch-publishing.md",
+      "change": "modified",
+      "lines": 16,
+      "reason": "Routing docs"
+    }
+  ],
+  "risks": {
+    "items": [
+      {
+        "id": "R1",
+        "title": "XML baselines change in PriorityLevel only",
+        "category": "Regression",
+        "likelihood": 3,
+        "impact": 1,
+        "mitigation": "Review that baseline diffs are limited to PriorityLevel"
+      },
+      {
+        "id": "R2",
+        "title": "A caller still relies on BatchRequest",
+        "category": "Integration",
+        "likelihood": 1,
+        "impact": 3,
+        "mitigation": "generateDocument no longer accepts a service name; the compiler flags every caller"
+      }
+    ],
+    "rollback": "Revert the PR; Package A RENEWAL goes back to the OutputRenderer route."
+  },
+  "infra": {
+    "items": [],
+    "notes": "No AWS or CDK change; BatchPublishingService OAuth2 configuration already exists."
+  },
+  "plan": {
+    "unit": "h",
+    "tasks": [
+      {
+        "id": "T1",
+        "title": "Route RENEWAL (Package B+Package A) / MIGRATION (Package B) via SOAP",
+        "specs": [
+          "S1",
+          "S2"
+        ],
+        "effort": 2,
+        "dependsOn": [],
+        "ref": "TEAM-123",
+        "url": "https://tracker.example/issues/TEAM-123"
+      },
+      {
+        "id": "T2",
+        "title": "Remove BatchRequest",
+        "specs": [
+          "S3"
+        ],
+        "effort": 1,
+        "dependsOn": [
+          "T1"
+        ]
+      },
+      {
+        "id": "T3",
+        "title": "PriorityLevel table and baselines",
+        "specs": [
+          "S4"
+        ],
+        "effort": 2,
+        "dependsOn": [
+          "T2"
+        ],
+        "ref": "TEAM-123"
+      }
+    ]
+  },
+  "questions": {
+    "items": []
+  },
+  "evidence": {
+    "sequence": {
+      "participants": [
+        "Client",
+        "CreateMessageUseCase",
+        "OutputClientService",
+        "BatchPublishingService"
+      ],
+      "messages": [
+        {
+          "from": "Client",
+          "to": "CreateMessageUseCase",
+          "label": "POST /v1/messages (RENEWAL)",
+          "change": "none"
+        },
+        {
+          "from": "CreateMessageUseCase",
+          "to": "OutputClientService",
+          "label": "Package A RENEWAL via OutputRenderer",
+          "change": "removed"
+        },
+        {
+          "from": "OutputClientService",
+          "to": "OutputClientService",
+          "label": "name=BatchRequest",
+          "change": "removed"
+        },
+        {
+          "from": "CreateMessageUseCase",
+          "to": "BatchPublishingService",
+          "label": "OAuth2 client_credentials + SOAP envelope",
+          "change": "added"
+        },
+        {
+          "from": "BatchPublishingService",
+          "to": "CreateMessageUseCase",
+          "label": "documentTrackerId",
+          "change": "added"
+        },
+        {
+          "from": "CreateMessageUseCase",
+          "to": "Client",
+          "label": "201 → ACCEPTED + documentTrackerId",
+          "change": "modified"
+        },
+        {
+          "from": "CreateMessageUseCase",
+          "to": "OutputClientService",
+          "label": "other processes: NearTimeRequest",
+          "change": "none"
+        }
+      ],
+      "note": "RENEWAL on any package and MIGRATION on Package B take the SOAP route; MIGRATION does not exist for Package A."
+    },
+    "decisionTable": {
+      "title": "Publishing route (CreateMessageUseCase)",
+      "inputs": [
+        "Package",
+        "TransmissionReason"
+      ],
+      "rows": [
+        {
+          "inputs": [
+            "Package B",
+            "RENEWAL"
+          ],
+          "before": "BatchPublishingService → ACCEPTED",
+          "after": "BatchPublishingService → ACCEPTED",
+          "beforeOk": true,
+          "afterOk": true
+        },
+        {
+          "inputs": [
+            "Package B",
+            "MIGRATION"
+          ],
+          "before": "BatchPublishingService → ACCEPTED",
+          "after": "BatchPublishingService → ACCEPTED",
+          "beforeOk": true,
+          "afterOk": true
+        },
+        {
+          "inputs": [
+            "Package A",
+            "RENEWAL"
+          ],
+          "before": "OutputRenderer",
+          "after": "BatchPublishingService → ACCEPTED"
+        },
+        {
+          "inputs": [
+            "Package A",
+            "MIGRATION"
+          ],
+          "before": "n/a (does not exist)",
+          "after": "n/a (does not exist)"
+        },
+        {
+          "inputs": [
+            "any",
+            "other"
+          ],
+          "before": "OutputRenderer NearTimeRequest",
+          "after": "OutputRenderer NearTimeRequest"
+        }
+      ]
+    }
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "Client",
+        "label": "Client",
+        "module": "client",
+        "layer": "Controller",
+        "change": "none"
+      },
+      {
+        "id": "CreateMessageUseCase",
+        "label": "CreateMessageUseCase",
+        "module": "message",
+        "layer": "Application",
+        "change": "modified",
+        "note": "Renewal/migration routing",
+        "files": [
+          "src/components/message/use-cases/create-message.use-case.ts"
+        ],
+        "riskIds": [
+          "R2"
+        ]
+      },
+      {
+        "id": "OutputProcessService",
+        "label": "OutputProcessService",
+        "module": "message",
+        "layer": "Application",
+        "change": "modified",
+        "note": "Batch branch removed",
+        "files": [
+          "src/components/message/application/services/output-renderer-process.service.ts"
+        ]
+      },
+      {
+        "id": "HeaderBuilderService",
+        "label": "HeaderBuilderService",
+        "module": "output-xml",
+        "layer": "Application",
+        "change": "modified",
+        "note": "PriorityLevel table",
+        "files": [
+          "src/components/message/application/services/output-xml/header-builder.service.ts"
+        ],
+        "riskIds": [
+          "R1"
+        ]
+      },
+      {
+        "id": "BatchPublishingClientService",
+        "label": "BatchPublishingClientService",
+        "module": "message",
+        "layer": "Application",
+        "change": "none",
+        "note": "OAuth2 + SOAP envelope"
+      },
+      {
+        "id": "BatchPublishingService",
+        "label": "BatchPublishingService",
+        "module": "external",
+        "layer": "External",
+        "change": "none"
+      },
+      {
+        "id": "OutputClientService",
+        "label": "OutputClientService",
+        "module": "message",
+        "layer": "Infrastructure",
+        "change": "modified",
+        "note": "BatchRequest removed; near-time only",
+        "files": [
+          "src/components/message/infrastructure/external/output-renderer-client.service.ts"
+        ],
+        "riskIds": [
+          "R2"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "Client",
+        "to": "CreateMessageUseCase",
+        "change": "none",
+        "label": "POST /v1/messages"
+      },
+      {
+        "from": "CreateMessageUseCase",
+        "to": "BatchPublishingService",
+        "change": "added",
+        "label": "OAuth2 + SOAP envelope"
+      },
+      {
+        "from": "CreateMessageUseCase",
+        "to": "OutputClientService",
+        "change": "modified",
+        "label": "near-time generateDocument"
+      },
+      {
+        "from": "OutputProcessService",
+        "to": "HeaderBuilderService",
+        "change": "modified",
+        "label": "builds output header"
+      }
+    ]
+  }
+}
