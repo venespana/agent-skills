@@ -441,3 +441,94 @@ test('ships one example per task type and each renders with its evidence embedde
     'schema',
   ]);
 });
+
+// ---------- --validate-only (validate and exit: no render, no browser) ----------
+
+test('accepts --validate-only without rejecting it as an unexpected argument', () => {
+  const dir = tempDir();
+  const input = join(dir, 'p.json');
+  writeFileSync(input, readFileSync(example));
+
+  const stdout = execFileSync(
+    'node',
+    [script, input, '--validate-only', '--no-open'],
+    { encoding: 'utf8' },
+  );
+
+  assert.match(stdout, /\bok\b/);
+});
+
+test('with --validate-only a valid proposal exits 0, prints ok and writes no HTML', () => {
+  const dir = tempDir();
+  const input = join(dir, 'p.json');
+  writeFileSync(input, readFileSync(example));
+
+  const result = spawnSync('node', [script, input, '--validate-only', '--no-open'], {
+    encoding: 'utf8',
+  });
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /\bok\b/);
+  assert.ok(!existsSync(join(dir, 'p.html')));
+});
+
+test('with --validate-only an invalid proposal exits 1 with the exact validation error and writes no HTML', () => {
+  const dir = tempDir();
+  const input = join(dir, 'bad.json');
+  writeFileSync(input, JSON.stringify({ meta: { title: 'x' } }));
+
+  const result = spawnSync('node', [script, input, '--validate-only', '--no-open'], {
+    encoding: 'utf8',
+  });
+
+  assert.equal(result.status, 1);
+  assert.match(
+    result.stderr,
+    /Missing required section\(s\): business, architecture, dataFlow, contract, files, risks, infra, plan, questions/,
+  );
+  assert.ok(!existsSync(join(dir, 'bad.html')));
+});
+
+test('with --validate-only and no --no-open still writes no HTML and opens no browser', () => {
+  const dir = tempDir();
+  const input = join(dir, 'p.json');
+  writeFileSync(input, readFileSync(example));
+
+  const result = spawnSync('node', [script, input, '--validate-only'], {
+    encoding: 'utf8',
+  });
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /\bok\b/);
+  assert.ok(!existsSync(join(dir, 'p.html')));
+  assert.doesNotMatch(result.stderr, /could not open a browser/);
+});
+
+test('with --validate-only, --out is ignored: the report notes it and no file is written', () => {
+  const dir = tempDir();
+  const input = join(dir, 'p.json');
+  writeFileSync(input, readFileSync(example));
+  const out = join(dir, 'custom.html');
+
+  const result = spawnSync(
+    'node',
+    [script, input, '--validate-only', '--out', out, '--no-open'],
+    { encoding: 'utf8' },
+  );
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /\bok\b/);
+  assert.match(result.stdout, /--out/);
+  assert.match(result.stdout, /ignored/);
+  assert.ok(!existsSync(out));
+  assert.ok(!existsSync(join(dir, 'p.html')));
+});
+
+test('the usage text documents --validate-only and that --out is ignored', () => {
+  const result = spawnSync('node', [script], { encoding: 'utf8' });
+
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Usage: render-proposal\.mjs <proposal\.json>/);
+  assert.match(result.stderr, /--validate-only/);
+  assert.match(result.stderr, /--out is ignored/);
+});

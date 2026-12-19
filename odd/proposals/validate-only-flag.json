@@ -6,6 +6,7 @@
     "complexity": "S",
     "author": "Pilot run (change-proposal skill)",
     "date": "2026-12-15",
+    "oddTaskDoc": "odd/tasks/validate-only-flag.md",
     "summary": "Add a --validate-only flag that validates the proposal JSON and prints ok or the exact validation errors, exiting 0/1 with no HTML render and no browser open.",
     "tags": [
       "cli",

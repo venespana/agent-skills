@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Render a change-proposal JSON into a self-contained HTML page and open it.
-// Usage: node render-proposal.mjs <proposal.json> [--out <file.html>] [--no-open]
+// Usage: node render-proposal.mjs <proposal.json> [--out <file.html>] [--no-open] [--validate-only]
+//   --validate-only validates the proposal and exits (no HTML written, no browser);
+//   it wins over --out, which is ignored.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve, basename, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,17 +27,24 @@ function fail(message) {
 }
 
 function parseArgs(argv) {
-  const args = { input: undefined, out: undefined, open: true };
+  const args = {
+    input: undefined,
+    out: undefined,
+    open: true,
+    validateOnly: false,
+  };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--no-open') args.open = false;
     else if (arg === '--out') args.out = argv[++i];
+    else if (arg === '--validate-only') args.validateOnly = true;
     else if (!args.input) args.input = arg;
     else fail(`Unexpected argument: ${arg}`);
   }
   if (!args.input) {
     fail(
-      'Usage: render-proposal.mjs <proposal.json> [--out <file.html>] [--no-open]',
+      'Usage: render-proposal.mjs <proposal.json> [--out <file.html>] [--no-open] [--validate-only]\n' +
+        '  --validate-only validates and exits (no HTML written, no browser); --out is ignored when both are given.',
     );
   }
   return args;
@@ -324,26 +333,35 @@ try {
 }
 validate(data);
 
-const templatePath = join(
-  dirname(fileURLToPath(import.meta.url)),
-  '..',
-  'assets',
-  'template.html',
-);
-const template = readFileSync(templatePath, 'utf8');
-if (!template.includes(PLACEHOLDER))
-  fail(`Template has no ${PLACEHOLDER} placeholder.`);
+if (args.validateOnly) {
+  process.stdout.write('ok\n');
+  if (args.out) {
+    process.stdout.write(
+      `note: --out '${args.out}' ignored (--validate-only wins; no file written)\n`,
+    );
+  }
+} else {
+  const templatePath = join(
+    dirname(fileURLToPath(import.meta.url)),
+    '..',
+    'assets',
+    'template.html',
+  );
+  const template = readFileSync(templatePath, 'utf8');
+  if (!template.includes(PLACEHOLDER))
+    fail(`Template has no ${PLACEHOLDER} placeholder.`);
 
-// Escape "<" so user text can never close the <script> block that holds the data.
-const payload = JSON.stringify(data).replace(/</g, '\\u003c');
-const html = template.split(PLACEHOLDER).join(payload);
+  // Escape "<" so user text can never close the <script> block that holds the data.
+  const payload = JSON.stringify(data).replace(/</g, '\\u003c');
+  const html = template.split(PLACEHOLDER).join(payload);
 
-const outPath = resolve(
-  args.out ??
-    join(dirname(inputPath), `${basename(inputPath, extname(inputPath))}.html`),
-);
-mkdirSync(dirname(outPath), { recursive: true });
-writeFileSync(outPath, html, 'utf8');
-process.stdout.write(`Change proposal written to ${outPath}\n`);
+  const outPath = resolve(
+    args.out ??
+      join(dirname(inputPath), `${basename(inputPath, extname(inputPath))}.html`),
+  );
+  mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, html, 'utf8');
+  process.stdout.write(`Change proposal written to ${outPath}\n`);
 
-if (args.open) openInBrowser(outPath);
+  if (args.open) openInBrowser(outPath);
+}

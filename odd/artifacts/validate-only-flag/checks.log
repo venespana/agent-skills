@@ -1,0 +1,104 @@
+# checks.log — validate-only flag (odd/tasks/validate-only-flag.md)
+
+Environment: node v24.15.0, repo HEAD 373cd55, branch develop. Date: 2026-12-19.
+
+## RED (tests added first, before implementation)
+
+Command: `node --test skills/change-proposal/scripts/render-proposal.test.mjs`
+
+```
+ℹ tests 36
+ℹ pass 30
+ℹ fail 6
+```
+
+All 6 new tests failed for the expected reason:
+
+```
+AssertionError [ERR_ASSERTION]: render-proposal: Unexpected argument: --validate-only
+Error: Command failed: node .../render-proposal.mjs /tmp/change-proposal-.../p.json --validate-only --no-open
+```
+
+(5 tests died on `Unexpected argument: --validate-only`; the usage-text test failed
+because the old usage line had no `--validate-only` mention.)
+
+## GREEN (after T1 implementation)
+
+Command: `node --test skills/change-proposal/scripts/render-proposal.test.mjs`
+
+```
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+```
+
+## Observed precedence behavior (manual run)
+
+`--validate-only` + `--out` together → flag wins, `--out` ignored, no file:
+
+```
+$ node render-proposal.mjs assets/example.proposal.json --validate-only --out /tmp/.../should-not-exist.html
+ok
+note: --out '/tmp/.../should-not-exist.html' ignored (--validate-only wins; no file written)
+exit=0
+$ ls /tmp/.../should-not-exist.html
+ls: cannot access '...': No such file or directory
+```
+
+Invalid proposal → exact validation error on stderr, exit 1, no HTML:
+
+```
+$ echo '{"meta":{"title":"x"}}' > bad.json && node render-proposal.mjs bad.json --validate-only
+render-proposal: Missing required section(s): business, architecture, dataFlow, contract, files, risks, infra, plan, questions. Every viewpoint must be present; use empty arrays plus "notes" when a view has no impact.
+exit=1
+```
+
+Usage text documents flag + precedence:
+
+```
+$ node render-proposal.mjs
+render-proposal: Usage: render-proposal.mjs <proposal.json> [--out <file.html>] [--no-open] [--validate-only]
+  --validate-only validates and exits (no HTML written, no browser); --out is ignored when both are given.
+exit=1
+```
+
+## No-flag regression (S4)
+
+The 6 shipped examples (`example.proposal.json` + `assets/examples/{bug,docs,infra,integration,schema}.proposal.json`)
+plus the pilot (`odd/proposals/validate-only-flag.json`) rendered WITHOUT `--validate-only`
+before and after the change; `cmp` byte-comparison:
+
+```
+IDENTICAL bug.proposal.html
+IDENTICAL docs.proposal.html
+IDENTICAL example.html
+IDENTICAL infra.proposal.html
+IDENTICAL integration.proposal.html
+IDENTICAL schema.proposal.html
+IDENTICAL validate-only-flag.html
+```
+
+Pre-change baseline sanity: the committed `odd/proposals/validate-only-flag.html`
+matched a fresh baseline render byte-for-byte.
+
+N/A — screenshots: no UI change (CLI flag); the observable output is the CLI
+report quoted above. N/A — app logs: no runtime beyond these CLI runs.
+
+## Forbidden-terms grep
+
+```
+$ grep -rnE 'Communications Manager|Exstream|AFD|ZPZ|baReconciliation|volgNummer|docset' --exclude-dir=.git --exclude-dir=.taste-skill . | wc -l
+0
+```
+
+(Scope note: the only raw-grep hits in the worktree are binary JPGs under
+`.taste-skill/`, which is git-ignored and untouched by this task.)
+
+## Proposal JSON cross-link
+
+`meta.oddTaskDoc` set to `odd/tasks/validate-only-flag.md` (odd-doc-shape rule);
+proposal re-rendered with `--no-open`; `JSON.parse` of the proposal OK;
+`oddTaskDoc` present exactly once in the re-rendered HTML.
