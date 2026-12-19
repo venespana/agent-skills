@@ -1,0 +1,112 @@
+=== checks.log 2026-12-19T00:45:33Z ===
+=== inventory.test.mjs ===
+✔ generates axes, one preset and behavior from the frozen artifact (37.59545ms)
+✔ preserves an implemented status and its parity evidence (75.25966ms)
+✔ marks stale components when tokens.css changes (69.136864ms)
+✔ --check passes after generation and fails when the file drifts (113.756361ms)
+✔ output is deterministic across runs (70.438901ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 416.310513
+=== render-proposal.test.mjs (pre-existing suite) ===
+✔ renders the example proposal next to its JSON and embeds the data (34.678022ms)
+✔ honours --out and neutralises </script> in user text (30.686945ms)
+✔ fails with exit code 1 and lists missing viewpoints (30.365234ms)
+✔ fails with exit code 1 when meta.title is missing (25.239315ms)
+✔ example proposal ships a module graph with nodes and edges (0.265111ms)
+✔ fails with exit code 1 when a graph edge points to an unknown node (30.397438ms)
+✔ fails with exit code 1 when graph node ids are duplicated (28.676215ms)
+✔ renders without a graph section (graph is optional) (35.03674ms)
+✔ renders a proposal with every evidence panel and embeds the data (35.980446ms)
+✔ renders a proposal without evidence (evidence is optional) (29.386368ms)
+✔ fails when meta.taskType is unknown (26.301738ms)
+✔ fails when evidence is not an object (28.438659ms)
+✔ fails when a traceability state is unknown (28.852517ms)
+✔ fails when a verification check status is unknown (27.856544ms)
+✔ fails when an output cell state is unknown (28.308048ms)
+✔ fails when a blast radius state is unknown (27.46464ms)
+✔ fails when a bug chain step is unknown (27.099726ms)
+✔ fails when a field trace state is unknown (32.408129ms)
+✔ fails when a field trace cell names an unknown layer (29.363447ms)
+✔ fails when a field trace has no layers (35.434665ms)
+✔ renders environments against the default dev/staging/prod set (29.555309ms)
+✔ fails when a sequence message change is unknown (26.892509ms)
+✔ fails when a permission change is unknown (28.689928ms)
+✔ fails when an environment status is unknown (32.805602ms)
+✔ fails when a decision table row has the wrong number of inputs (28.36621ms)
+✔ fails when an output case has the wrong number of cells (30.596796ms)
+✔ fails when a sequence message references an unknown participant (32.965613ms)
+✔ fails when a blast radius cell references an unlisted product or process (62.215946ms)
+✔ fails when an environment step names an unknown environment (29.074428ms)
+✔ ships one example per task type and each renders with its evidence embedded (155.433903ms)
+✔ accepts --validate-only without rejecting it as an unexpected argument (27.232497ms)
+✔ with --validate-only a valid proposal exits 0, prints ok and writes no HTML (32.381649ms)
+✔ with --validate-only an invalid proposal exits 1 with the exact validation error and writes no HTML (27.033037ms)
+✔ with --validate-only and no --no-open still writes no HTML and opens no browser (27.140626ms)
+✔ with --validate-only, --out is ignored: the report notes it and no file is written (33.325339ms)
+✔ the usage text documents --validate-only and that --out is ignored (35.490486ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1281.945673
+=== parity.mjs syntax ===
+OK
+=== frontmatter of new skills ===
+-- skills/design-flow/SKILL.md
+---
+name: design-flow
+description: "Trigger: generating a frozen HTML design artifact for a screen, or running the design half of the HTML-first agentic flow. Orchestrates the design skills and gates, then stops."
+license: Apache-2.0
+disable-model-invocation: true
+metadata:
+  author: venespana
+  version: "1.0"
+  opencode/autoinvoke: false
+---
+
+-- skills/html-react-bridge/SKILL.md
+---
+name: html-react-bridge
+description: "Trigger: implementing a React component from a frozen HTML design artifact, or translating a designed component into React with a visual parity gate."
+license: Apache-2.0
+disable-model-invocation: true
+metadata:
+  author: venespana
+  version: "1.0"
+  opencode/autoinvoke: false
+---
+
+=== README rows ===
+17:| [design-flow](skills/design-flow/) | Orchestrates the frozen-HTML design flow: loads the design skills, runs the gates, freezes the artifact set |
+19:| [html-react-bridge](skills/html-react-bridge/) | Inventory-first React implementation from a frozen artifact, with a visual parity gate |
+=== new files ===
+.opencode/commands/design.md
+.opencode/commands/implement.md
+skills/design-flow/SKILL.md
+skills/design-flow/references/output-contract.md
+skills/html-react-bridge/SKILL.md
+skills/html-react-bridge/references/inventory-schema.md
+skills/html-react-bridge/scripts/inventory.mjs
+skills/html-react-bridge/scripts/inventory.test.mjs
+skills/html-react-bridge/scripts/parity.mjs
+=== git status ===
+ M README.md
+ M skills/change-proposal/scripts/render-proposal.mjs
+ M skills/change-proposal/scripts/render-proposal.test.mjs
+?? .opencode/
+?? odd/artifacts/design-react-handoff/
+?? odd/proposals/design-react-handoff.html
+?? odd/proposals/design-react-handoff.json
+?? odd/tasks/design-react-handoff.md
+?? odd/tasks/validate-only-flag.md
+?? skills/design-flow/
+?? skills/html-react-bridge/
