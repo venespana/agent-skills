@@ -40,7 +40,7 @@ Panels/type: `references/evidence-schema.md`.
 | ID(s) + notes | Both; notes=intent, code=facts |
 
 2. Copy `assets/example.proposal.json` (or per-type match) to `odd/proposals/<feature-slug>.json`; fill sections, `graph`, evidence.
-3. Run `node <skill-dir>/scripts/render-proposal.mjs odd/proposals/<feature-slug>.json --no-open`. Display: (1) inline if offered (serve `odd/` over HTTP, iframe); (2) else browser (re-run w/o `--no-open`); (3) CI: file only.
+3. Run `node <skill-dir>/scripts/render-proposal.mjs odd/proposals/<feature-slug>.json --no-open`. Display, in order: (1) file panel if the runtime offers one (e.g., OpenChamber `file.open` on the absolute HTML path) — preferred: full width, no local server; (2) inline if offered (serve `odd/` over HTTP, iframe); (3) else browser (re-run w/o `--no-open`); (4) CI: file only.
 4. Exit 1 → fix reported section/field/reference; rerun.
 5. Ask user to review first.
 6. After approval: create/reuse `odd/tasks/<feature-slug>.md` per `references/odd-doc-shape.md`; set `meta.oddTaskDoc`.
@@ -51,7 +51,7 @@ Panels/type: `references/evidence-schema.md`.
 - Panels filled; static blockers remaining
 - After review: ODD path, `S#`/`T#` counts, carried blockers
 - Tracker IDs read/failed + questionnaire resolutions
-- Display path used (inline/browser/`--no-open`)
+- Display path used (file panel/inline/browser/`--no-open`)
 
 ## References
 - `<skill-dir>` is the directory containing this SKILL.md.
