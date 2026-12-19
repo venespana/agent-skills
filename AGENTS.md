@@ -38,6 +38,9 @@ logs, diagrams, green check output) → user validation → commit
   evidence; non-applicable categories are reported `N/A — <reason>`.
 - Validation and delegation methodology: the `validation-flow` skill
   (`skills/validation-flow/SKILL.md`).
+- Design → React handoff: `/design` runs `skills/design-flow` (gated, frozen
+  artifact set) and `/implement` runs `skills/html-react-bridge`
+  (inventory-first, parity gate); both commands live in `.opencode/commands/`.
 - History: the retired SDD workflow's `openspec/` directory was removed
   (recoverable from git history).
 

@@ -31,7 +31,8 @@
       "inventory.json models variants as axes plus verified presets, with data-* selectors, status, tokens.sha256 and stale.",
       "The parity gate compares screenshots at 375, 768 and 1440; a failed diff sets status divergent and no completion is claimed.",
       "The existing 30 render-proposal tests stay green and no existing skill is modified.",
-      "README.md lists both new skills."
+      "README.md lists both new skills and documents global and project-local installation plus manual copy.",
+      "The commands are bundled under skills/<id>/commands/ and scripts/install.sh installs the kit into ~/.config/opencode or a --target project's .opencode directory."
     ]
   },
   "architecture": {
@@ -190,7 +191,8 @@
       { "spec": "S3", "text": "Inventory runs before any write and an implemented component is reused", "code": "missing", "test": "missing", "snapshot": "na", "docs": "na", "proof": { "code": ["README.md lists six skills and none covers this bridge (observed)"] } },
       { "spec": "S4", "text": "Variants are one component with axes and presets, keyed by data-* selectors", "code": "missing", "test": "missing", "snapshot": "na", "docs": "na", "proof": { "code": ["No inventory schema file exists (observed)"] } },
       { "spec": "S5", "text": "Parity gate compares 375, 768 and 1440 and sets divergent on failure", "code": "missing", "test": "missing", "snapshot": "na", "docs": "na", "proof": { "code": ["No parity script exists (observed)"] } },
-      { "spec": "S6", "text": "Existing repo behavior is unchanged and both skills are documented", "code": "missing", "test": "covered", "snapshot": "na", "docs": "na", "proof": { "code": ["skills/change-proposal and skills/validation-flow are untouched by this proposal"], "test": ["node --test skills/change-proposal/scripts/render-proposal.test.mjs: 30 pass / 0 fail (observed 2026-12-19)"] } }
+      { "spec": "S6", "text": "Existing repo behavior is unchanged and both skills are documented", "code": "missing", "test": "covered", "snapshot": "na", "docs": "na", "proof": { "code": ["skills/change-proposal and skills/validation-flow are untouched by this proposal"], "test": ["node --test skills/change-proposal/scripts/render-proposal.test.mjs: 30 pass / 0 fail (observed 2026-12-19)"] } },
+      { "spec": "S7", "text": "Commands are bundled with their skills and installable or copyable into any OpenCode site", "code": "covered", "test": "covered", "snapshot": "na", "docs": "covered", "proof": { "code": ["skills/design-flow/commands/design.md and skills/html-react-bridge/commands/implement.md (observed)"], "test": ["bash -n scripts/install.sh: OK; --target smoke install copied both commands and four skills into a temp .opencode directory"], "docs": ["README.md documents global install, --target install and manual copy"] } }
       ],
     "verification": {
       "commit": "(not committed yet)",
@@ -198,6 +200,7 @@
         { "name": "node --test skills/change-proposal/scripts/render-proposal.test.mjs", "status": "pass", "detail": "Baseline before implementation: 30 pass / 0 fail, node v24.15.0" },
         { "name": "node --test skills/html-react-bridge/scripts/inventory.test.mjs", "status": "pass", "detail": "5 pass / 0 fail: axes, presets, behavior, reuse, stale, drift and determinism" },
         { "name": "node --check skills/html-react-bridge/scripts/parity.mjs", "status": "pass", "detail": "Syntax OK" },
+        { "name": "bash -n scripts/install.sh + --target smoke install", "status": "pass", "detail": "Both commands and four skills copied into a temp .opencode directory; layout recorded in odd/artifacts/design-react-handoff/checks.log" },
         { "name": "parity gate end-to-end run", "status": "skipped", "detail": "No playwright/playwright-core and no rendered React harness in this repo; the script fails closed with an explicit message" }
       ]
     }

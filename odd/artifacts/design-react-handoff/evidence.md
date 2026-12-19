@@ -14,7 +14,10 @@ New files, no existing source modified except `README.md`:
 | `skills/html-react-bridge/scripts/inventory.mjs` | 165 | added |
 | `skills/html-react-bridge/scripts/parity.mjs` | 92 | added |
 | `skills/html-react-bridge/scripts/inventory.test.mjs` | 95 | added |
-| `README.md` | 2 rows | modified (Available Skills table) |
+| `skills/design-flow/commands/design.md` | 4 | added (portable command, T5) |
+| `skills/html-react-bridge/commands/implement.md` | 4 | added (portable command, T5) |
+| `scripts/install.sh` | 55 | added (global and `--target` install, T5) |
+| `README.md` | 2 rows + install section | modified (Available Skills table and installation instructions) |
 | `odd/proposals/design-react-handoff.json` / `.html` | — | added earlier, proposal phase |
 | `odd/tasks/design-react-handoff.md` | — | added earlier, ODD phase |
 
@@ -22,6 +25,7 @@ New files, no existing source modified except `README.md`:
 - `node --test skills/html-react-bridge/scripts/inventory.test.mjs` → **5 pass / 0 fail**.
 - `node --test skills/change-proposal/scripts/render-proposal.test.mjs` → **36 pass / 0 fail**. The earlier baseline observed 30 pass; the difference comes from pre-existing staged/unstaged work in the worktree, not from this work unit.
 - `node --check skills/html-react-bridge/scripts/parity.mjs` → **OK**.
+- `bash -n scripts/install.sh` → **OK**; `bash scripts/install.sh --target <tmp>` → both commands and four skills copied into `<tmp>/.opencode` (layout listed in `checks.log`).
 - Frontmatter inspection of both new `SKILL.md` files → present and consistent with repo convention.
 - README grep → both skills listed.
 - Raw output: `odd/artifacts/design-react-handoff/checks.log`.

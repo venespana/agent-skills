@@ -110,3 +110,17 @@ skills/html-react-bridge/scripts/parity.mjs
 ?? odd/tasks/validate-only-flag.md
 ?? skills/design-flow/
 ?? skills/html-react-bridge/
+
+## Post-collision verification (2026-12-19, after duplicate-writer restore)
+A duplicate background writer overwrote six canonical files from f730275 (both
+SKILL.md, both references, parity.mjs, both .opencode/commands) plus this log.
+All eight restored via `git checkout --`. Files kept additively: README.md
+(install section from T5 + two skill rows the commit lacked), AGENTS.md
+(design->React handoff line), inventory.mjs / inventory.test.mjs
+(byte-identical to HEAD, 6 tests). Re-verified after restore:
+ℹ pass 6
+ℹ fail 0
+ℹ pass 36
+ℹ fail 0
+parity.mjs: syntax OK
+install.sh: syntax OK
